@@ -1,0 +1,488 @@
+[gd_scene format=3 uid="uid://0u282xkklsyx"]
+
+[ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="1_rgbi7"]
+[ext_resource type="Script" uid="uid://buka56hhkjhjx" path="res://_Entities/Enemies/SawCentipede/saw_centipede.gd" id="2_rgbi7"]
+[ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="3_yjmio"]
+[ext_resource type="Texture2D" uid="uid://drwm1n48js8bk" path="res://_Entities/Enemies/LaserDragonfly/Dragonfly-Sheet.png" id="4_syo2e"]
+[ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="5_r5akg"]
+[ext_resource type="Texture2D" uid="uid://60l83oyy6o7p" path="res://_Entities/Enemies/FX/Lock_On_Big.png" id="11_rpajy"]
+[ext_resource type="Script" uid="uid://ck3jmrtugop87" path="res://_Entities/Enemies/FX/lock_on_sprite.gd" id="12_8bfmr"]
+[ext_resource type="Script" uid="uid://b4vq2cb5q3jmf" path="res://_Entities/Enemies/SawCentipede/lunge.gd" id="13_edc4l"]
+[ext_resource type="Script" uid="uid://dcg5m71ibsmgl" path="res://_Utilities/enhanced_animated_sprite2d.gd" id="13_h1owb"]
+[ext_resource type="SpriteFrames" uid="uid://bpp1t8xnti03r" path="res://_Entities/Enemies/SawCentipede/Segment_A.tres" id="13_le2ww"]
+[ext_resource type="Script" uid="uid://b2scbqbhvnasp" path="res://_Entities/Enemies/SawCentipede/hunt.gd" id="13_o8v61"]
+[ext_resource type="Texture2D" uid="uid://brq22po4xfp6i" path="res://_Entities/Enemies/HealthBars/BigHealthBarUnder.png" id="13_rx0ot"]
+[ext_resource type="Texture2D" uid="uid://ce04uf225iovj" path="res://_Entities/Enemies/HealthBars/BigHealthBarOver.png" id="14_hykg3"]
+[ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="15_iw3x7"]
+[ext_resource type="Texture2D" uid="uid://deeynqlty166m" path="res://_Entities/Enemies/SawCentipede/Centipede_Split-Sheet.png" id="16_edc4l"]
+[ext_resource type="Script" uid="uid://bxf40e4r3hdqi" path="res://_Entities/Enemies/SawCentipede/segement_area.gd" id="16_o8v61"]
+[ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_1tdg6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
+shader = ExtResource("1_rgbi7")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
+size = Vector2(20, 47)
+
+[sub_resource type="Shader" id="Shader_6cgmn"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6cgmn"]
+shader = SubResource("Shader_6cgmn")
+shader_parameter/color_to_change = Color(0.6, 0.8980392, 0.3137255, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1owb"]
+atlas = ExtResource("4_syo2e")
+region = Rect2(0, 0, 127, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aqg6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1owb")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[sub_resource type="Shader" id="Shader_ee0eg"]
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6sa5f"]
+shader = SubResource("Shader_ee0eg")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oavr8"]
+atlas = ExtResource("11_rpajy")
+region = Rect2(0, 0, 168, 168)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ee0eg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oavr8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wl22g"]
+shader = ExtResource("1_rgbi7")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqg6t"]
+size = Vector2(20, 48)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_le2ww"]
+shader = ExtResource("1_rgbi7")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8v61"]
+shader = ExtResource("1_rgbi7")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edc4l"]
+shader = ExtResource("1_rgbi7")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx0ot"]
+atlas = ExtResource("16_edc4l")
+region = Rect2(0, 695, 267, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hykg3"]
+atlas = ExtResource("16_edc4l")
+region = Rect2(267, 695, 267, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iw3x7"]
+atlas = ExtResource("16_edc4l")
+region = Rect2(534, 695, 267, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pb4sm"]
+atlas = ExtResource("16_edc4l")
+region = Rect2(801, 695, 267, 139)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o8v61"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx0ot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hykg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iw3x7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pb4sm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Saw_Centipede" type="CharacterBody2D" unique_id=1430921197 node_paths=PackedStringArray("all_hurtboxes", "head", "nav_agent", "segments_container", "head_sprite", "segment_sprites") groups=["ContactDMG"]]
+z_index = 1
+material = SubResource("ShaderMaterial_ebrqp")
+collision_layer = 16
+collision_mask = 0
+input_pickable = true
+script = ExtResource("2_rgbi7")
+this_knockback_force_val = 1000
+all_hurtboxes = [NodePath("SegementContainer/Segement_0/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_1/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_2/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_3/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_4/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_5/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_6/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_7/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_8/AnimSegment/HurtboxArea"), NodePath("SegementContainer/Segement_9/AnimSegment/HurtboxArea"), NodePath("HeadSprite/HeadSprite2/HurtboxArea")]
+head = NodePath(".")
+nav_agent = NodePath("NavigationAgent2D")
+segments_container = NodePath("SegementContainer")
+base_speed = 300.0
+attack_weave_amplitude = 0.1
+head_sprite = NodePath("HeadSprite")
+segment_sprites = [NodePath("SegementContainer/Segement_0/AnimSegment"), NodePath("SegementContainer/Segement_1/AnimSegment"), NodePath("SegementContainer/Segement_2/AnimSegment"), NodePath("SegementContainer/Segement_3/AnimSegment"), NodePath("SegementContainer/Segement_4/AnimSegment"), NodePath("SegementContainer/Segement_5/AnimSegment"), NodePath("SegementContainer/Segement_6/AnimSegment"), NodePath("SegementContainer/Segement_7/AnimSegment"), NodePath("SegementContainer/Segement_8/AnimSegment"), NodePath("SegementContainer/Segement_9/AnimSegment")]
+debug_draw_curve = true
+health = 100.0
+max_health = 100.0
+
+[node name="HealthComp" type="Node" parent="." unique_id=1315959525]
+script = ExtResource("3_yjmio")
+
+[node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1929287173]
+position = Vector2(58, -0.5)
+shape = SubResource("RectangleShape2D_enfal")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834635314 node_paths=PackedStringArray("animations_to_speed_up")]
+visible = false
+z_index = 1
+material = SubResource("ShaderMaterial_6cgmn")
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_aqg6t")
+animation = &"walk"
+autoplay = "walk"
+script = ExtResource("5_r5akg")
+animations_to_speed_up = [NodePath("../SegementContainer/Segement_0/AnimSegment"), NodePath("../SegementContainer/Segement_1/AnimSegment"), NodePath("../SegementContainer/Segement_2/AnimSegment"), NodePath("../SegementContainer/Segement_3/AnimSegment"), NodePath("../SegementContainer/Segement_4/AnimSegment"), NodePath("../SegementContainer/Segement_5/AnimSegment"), NodePath("../SegementContainer/Segement_6/AnimSegment"), NodePath("../SegementContainer/Segement_7/AnimSegment"), NodePath("../SegementContainer/Segement_8/AnimSegment"), NodePath("../SegementContainer/Segement_9/AnimSegment")]
+original_base_color = Color(0.003921569, 1, 1, 1)
+ignore_swap = true
+
+[node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
+visible = false
+material = SubResource("ShaderMaterial_6sa5f")
+sprite_frames = SubResource("SpriteFrames_ee0eg")
+script = ExtResource("12_8bfmr")
+ignore_swap = true
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="EnemyHealthBar" type="TextureProgressBar" parent="." unique_id=1490631138]
+visible = false
+offset_left = -84.0
+offset_top = -84.0
+offset_right = 84.0
+offset_bottom = 84.0
+mouse_filter = 2
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("13_rx0ot")
+texture_progress = ExtResource("14_hykg3")
+
+[node name="ProjectileSpawnPoint" type="Node2D" parent="." unique_id=1089393309]
+position = Vector2(17, 0)
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1824033255 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("15_iw3x7")
+initial_state = NodePath("Hunt")
+metadata/_custom_type_script = "uid://doejhfgthu4ky"
+
+[node name="Hunt" type="Node" parent="FiniteStateMachine" unique_id=1078746648]
+script = ExtResource("13_o8v61")
+activate_lunge_distance = 400.0
+lunge_overshoot_distance = 750.0
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Stun" type="Node" parent="FiniteStateMachine" unique_id=1926251798 node_paths=PackedStringArray("enemy_sprite_comp")]
+script = ExtResource("20_1tdg6")
+enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Stun" type="Timer" parent="FiniteStateMachine/Stun" unique_id=163064257]
+wait_time = 5.0
+one_shot = true
+
+[node name="Lunge" type="Node" parent="FiniteStateMachine" unique_id=2002549766]
+script = ExtResource("13_edc4l")
+lunge_speed = 900.0
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="SegementContainer" type="Node2D" parent="." unique_id=548943416]
+
+[node name="Segement_0" type="Node2D" parent="SegementContainer" unique_id=1511278461]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_0" unique_id=1220970040]
+material = SubResource("ShaderMaterial_wl22g")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_0/AnimSegment" unique_id=831016268 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_0/AnimSegment/HurtboxArea" unique_id=212380129]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_1" type="Node2D" parent="SegementContainer" unique_id=476102194]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_1" unique_id=1063803299]
+visible = false
+material = SubResource("ShaderMaterial_le2ww")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_1/AnimSegment" unique_id=1996175074 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_1/AnimSegment/HurtboxArea" unique_id=566281161]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_2" type="Node2D" parent="SegementContainer" unique_id=1035959181]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_2" unique_id=604594188]
+material = SubResource("ShaderMaterial_o8v61")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_2/AnimSegment" unique_id=1870249022 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_2/AnimSegment/HurtboxArea" unique_id=684624582]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_3" type="Node2D" parent="SegementContainer" unique_id=399699915]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_3" unique_id=1856826037]
+material = SubResource("ShaderMaterial_o8v61")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_3/AnimSegment" unique_id=2015477895 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_3/AnimSegment/HurtboxArea" unique_id=1953553663]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_4" type="Node2D" parent="SegementContainer" unique_id=396069320]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_4" unique_id=2078141217]
+material = SubResource("ShaderMaterial_o8v61")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_4/AnimSegment" unique_id=330897133 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_4/AnimSegment/HurtboxArea" unique_id=1779183412]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_5" type="Node2D" parent="SegementContainer" unique_id=1849848234]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_5" unique_id=542355797]
+material = SubResource("ShaderMaterial_o8v61")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_5/AnimSegment" unique_id=1919940740 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_5/AnimSegment/HurtboxArea" unique_id=1487353886]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_6" type="Node2D" parent="SegementContainer" unique_id=800784346]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_6" unique_id=133769971]
+material = SubResource("ShaderMaterial_o8v61")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_6/AnimSegment" unique_id=172525395 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_6/AnimSegment/HurtboxArea" unique_id=1389766933]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_7" type="Node2D" parent="SegementContainer" unique_id=1947585695]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_7" unique_id=963381261]
+material = SubResource("ShaderMaterial_o8v61")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_7/AnimSegment" unique_id=1755380979 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_7/AnimSegment/HurtboxArea" unique_id=46360832]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_8" type="Node2D" parent="SegementContainer" unique_id=1121130612]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_8" unique_id=1124990703]
+material = SubResource("ShaderMaterial_o8v61")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_8/AnimSegment" unique_id=610873048 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_8/AnimSegment/HurtboxArea" unique_id=1870963322]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Segement_9" type="Node2D" parent="SegementContainer" unique_id=2031540259]
+
+[node name="AnimSegment" type="AnimatedSprite2D" parent="SegementContainer/Segement_9" unique_id=1304468927]
+material = SubResource("ShaderMaterial_o8v61")
+sprite_frames = ExtResource("13_le2ww")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="SegementContainer/Segement_9/AnimSegment" unique_id=422529231 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SegementContainer/Segement_9/AnimSegment/HurtboxArea" unique_id=98552864]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="HeadSprite" type="AnimatedSprite2D" parent="." unique_id=1829877676]
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_edc4l")
+sprite_frames = SubResource("SpriteFrames_o8v61")
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HeadSprite2" type="AnimatedSprite2D" parent="HeadSprite" unique_id=1878420433]
+material = SubResource("ShaderMaterial_edc4l")
+position = Vector2(-22, 0)
+sprite_frames = SubResource("SpriteFrames_o8v61")
+autoplay = "default"
+script = ExtResource("13_h1owb")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="HurtboxArea" type="Area2D" parent="HeadSprite/HeadSprite2" unique_id=268326009 groups=["ContactDMG"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_o8v61")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeadSprite/HeadSprite2/HurtboxArea" unique_id=1689651681]
+position = Vector2(58, 0)
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=442448432]
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]

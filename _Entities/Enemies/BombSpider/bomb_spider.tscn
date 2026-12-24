@@ -1,0 +1,370 @@
+[gd_scene format=3 uid="uid://dqcwx67nat0yc"]
+
+[ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="1_byfta"]
+[ext_resource type="Script" uid="uid://06hdyl31eeu2" path="res://_Entities/Enemies/BombSpider/bomb_spider.gd" id="2_j3rdf"]
+[ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="3_r3b1b"]
+[ext_resource type="Texture2D" uid="uid://c05u3i2hh3i80" path="res://_Entities/Enemies/BombSpider/OrbWeaver-Sheet.png" id="4_j3rdf"]
+[ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="5_ikq8r"]
+[ext_resource type="Texture2D" uid="uid://cfqsmppq3cbp6" path="res://_Entities/Enemies/FX/GiantLockOn.png" id="6_j0uim"]
+[ext_resource type="Texture2D" uid="uid://cep5qjqb7as4c" path="res://_Entities/Enemies/FX/GiantLockHealthBarUnder.png" id="8_dbxu6"]
+[ext_resource type="Texture2D" uid="uid://bbyynfo5cweyu" path="res://_Entities/Enemies/FX/GiantLockHealthBarOver.png" id="9_83a3m"]
+[ext_resource type="Script" uid="uid://ck3jmrtugop87" path="res://_Entities/Enemies/FX/lock_on_sprite.gd" id="12_5y7lk"]
+[ext_resource type="Script" uid="uid://b6hd8w17yy2dn" path="res://_Entities/Enemies/BombSpider/hunt.gd" id="13_j0uim"]
+[ext_resource type="Script" uid="uid://cr4yr8ymcloku" path="res://_Entities/Enemies/BombSpider/explode.gd" id="14_dbxu6"]
+[ext_resource type="Script" uid="uid://i3rprwblv271" path="res://_Entities/Enemies/BombSpider/prime_explosion.gd" id="15_60ocy"]
+[ext_resource type="Script" uid="uid://d2g3byo0dndn3" path="res://_Entities/Enemies/BombSpider/explode_area.gd" id="15_83a3m"]
+[ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="15_a6c34"]
+[ext_resource type="Shader" uid="uid://b2xi6yhv5g0xp" path="res://_Entities/Enemies/BombSpider/shockwave_ring.gdshader" id="16_gyi01"]
+[ext_resource type="Script" uid="uid://b2jv71ov3pdqf" path="res://_Entities/Enemies/Scripts/idle.gd" id="16_q2mt2"]
+[ext_resource type="Script" uid="uid://bnofu7e1eyftu" path="res://_Entities/Enemies/BombSpider/shockwave.gd" id="17_gyi01"]
+[ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_jysi1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
+shader = ExtResource("1_byfta")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
+size = Vector2(85, 139)
+
+[sub_resource type="Shader" id="Shader_6cgmn"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6cgmn"]
+shader = SubResource("Shader_6cgmn")
+shader_parameter/color_to_change = Color(0.6, 0.8980392, 0.3137255, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83a3m"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(0, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmgoa"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(176, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gyi01"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(352, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60ocy"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(528, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxhjk"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(704, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4n7o"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(880, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8uj2"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(1056, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pbsq"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(1232, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdg0a"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(1408, 176, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlqq1"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(0, 0, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pclqd"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(176, 0, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kolph"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(352, 0, 176, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5agw"]
+atlas = ExtResource("4_j3rdf")
+region = Rect2(528, 0, 176, 176)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ieou"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83a3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmgoa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gyi01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60ocy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxhjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4n7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8uj2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pbsq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdg0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8uj2")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlqq1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pclqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kolph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e5agw")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[sub_resource type="Shader" id="Shader_ee0eg"]
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6sa5f"]
+shader = SubResource("Shader_ee0eg")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vd1h"]
+atlas = ExtResource("6_j0uim")
+region = Rect2(0, 0, 250, 250)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ts1h1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vd1h")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aqg6t"]
+radius = 83.21658
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rxhjk"]
+shader = ExtResource("16_gyi01")
+shader_parameter/pixels = 1000
+shader_parameter/frames = 30
+shader_parameter/dither = 0.35
+shader_parameter/ring_radius = 0.3
+shader_parameter/progress = 0.150000007125
+shader_parameter/fade_end = 0.99000004539506
+shader_parameter/thickness = 0.00999999977648
+shader_parameter/trail = 0.0
+shader_parameter/streaks = 0.0
+shader_parameter/streak_count = 8.0
+shader_parameter/wobble = 0.0
+shader_parameter/wobble_count = 34
+shader_parameter/seed = 0.0
+shader_parameter/ring_color = Color(1, 0.95, 0.8, 1)
+shader_parameter/mid_color = Color(0.003921569, 1, 1, 1)
+shader_parameter/trail_color = Color(0, 0.27, 0.27, 1)
+shader_parameter/dark_color = Color(0.48, 0.12959999, 0.15880005, 0)
+shader_parameter/intensity = 1.5
+
+[sub_resource type="Gradient" id="Gradient_60ocy"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_aqg6t"]
+gradient = SubResource("Gradient_60ocy")
+width = 1000
+height = 1000
+
+[node name="Bomb_Spyder" type="CharacterBody2D" unique_id=1430921197 groups=["ContactDMG"]]
+z_index = 1
+material = SubResource("ShaderMaterial_ebrqp")
+collision_layer = 16
+collision_mask = 0
+input_pickable = true
+script = ExtResource("2_j3rdf")
+extreme_knockback_force_val = 5000.0
+health = 500.0
+max_health = 500.0
+enemy_type = 2
+debug = true
+
+[node name="HealthComp" type="Node" parent="." unique_id=1315959525]
+script = ExtResource("3_r3b1b")
+
+[node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1887940957]
+position = Vector2(1.5, -1.5)
+shape = SubResource("RectangleShape2D_enfal")
+
+[node name="HitboxArea" type="Area2D" parent="." unique_id=1038760900]
+
+[node name="HitboxCollisionShape" type="CollisionShape2D" parent="HitboxArea" unique_id=1929287173]
+position = Vector2(1.5, -1.5)
+shape = SubResource("RectangleShape2D_enfal")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834635314]
+z_index = 1
+material = SubResource("ShaderMaterial_6cgmn")
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_4ieou")
+animation = &"explode"
+script = ExtResource("5_ikq8r")
+original_base_color = Color(0.003921569, 1, 1, 1)
+ignore_swap = true
+
+[node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
+material = SubResource("ShaderMaterial_6sa5f")
+position = Vector2(16, -10)
+sprite_frames = SubResource("SpriteFrames_ts1h1")
+script = ExtResource("12_5y7lk")
+ignore_swap = true
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="EnemyHealthBar" type="TextureProgressBar" parent="." unique_id=1490631138]
+offset_left = -109.0
+offset_top = -135.0
+offset_right = 141.0
+offset_bottom = 115.0
+mouse_filter = 2
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("8_dbxu6")
+texture_progress = ExtResource("9_83a3m")
+
+[node name="ProjectileSpawnPoint" type="Node2D" parent="." unique_id=1089393309]
+position = Vector2(17, 0)
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1824033255 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("15_a6c34")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://doejhfgthu4ky"
+
+[node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=126239318]
+script = ExtResource("16_q2mt2")
+primary_state = "Hunt"
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Stun" type="Node" parent="FiniteStateMachine" unique_id=1926251798 node_paths=PackedStringArray("enemy_sprite_comp")]
+script = ExtResource("20_jysi1")
+enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Stun" type="Timer" parent="FiniteStateMachine/Stun" unique_id=163064257]
+wait_time = 5.0
+one_shot = true
+
+[node name="Hunt" type="Node" parent="FiniteStateMachine" unique_id=1032353962]
+script = ExtResource("13_j0uim")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Explode" type="Node" parent="FiniteStateMachine" unique_id=200086220]
+script = ExtResource("14_dbxu6")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="PrimeExplosion" type="Node" parent="FiniteStateMachine" unique_id=1722896309]
+script = ExtResource("15_60ocy")
+priming_wait_time = 2
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="PrimingTimer" type="Timer" parent="FiniteStateMachine/PrimeExplosion" unique_id=365869442]
+one_shot = true
+
+[node name="ExplodeArea" type="Area2D" parent="." unique_id=173019688 groups=["Parryable"]]
+collision_layer = 16
+script = ExtResource("15_83a3m")
+explosion_final_radius = 500
+expansion_speed = 200
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplodeArea" unique_id=633086576]
+shape = SubResource("CircleShape2D_aqg6t")
+
+[node name="Shockwave" type="Sprite2D" parent="." unique_id=1315744313]
+material = SubResource("ShaderMaterial_rxhjk")
+position = Vector2(6, 1)
+texture = SubResource("GradientTexture2D_aqg6t")
+script = ExtResource("17_gyi01")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="body_entered" from="HitboxArea" to="." method="_on_hitbox_area_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="FiniteStateMachine/Explode" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="ExplodeArea" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/PrimeExplosion/PrimingTimer" to="FiniteStateMachine/PrimeExplosion" method="_on_priming_timer_timeout"]
+[connection signal="body_entered" from="ExplodeArea" to="ExplodeArea" method="_on_body_entered"]

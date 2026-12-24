@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dv53y5b766svq"]
+
+[ext_resource type="Texture2D" uid="uid://bp8i7bo38rgad" path="res://_Entities/Player/PileBunker_Attack.png" id="1_shkf5"]
+[ext_resource type="Script" uid="uid://dmquakobocmk0" path="res://_Entities/Player/pile_bunker.gd" id="2_3xgp6"]
+[ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="3_3xgp6"]
+[ext_resource type="Script" uid="uid://cwm6a7rgjgpb3" path="res://_Entities/Player/impact_fx.gd" id="3_shkf5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq2wx"]
+atlas = ExtResource("1_shkf5")
+region = Rect2(0, 0, 127, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjed7"]
+atlas = ExtResource("1_shkf5")
+region = Rect2(0, 0, 127, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxmh2"]
+atlas = ExtResource("1_shkf5")
+region = Rect2(127, 0, 127, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cexd"]
+atlas = ExtResource("1_shkf5")
+region = Rect2(254, 0, 127, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5oap"]
+atlas = ExtResource("1_shkf5")
+region = Rect2(381, 0, 127, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2x4y"]
+atlas = ExtResource("1_shkf5")
+region = Rect2(508, 0, 127, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vphin"]
+atlas = ExtResource("1_shkf5")
+region = Rect2(635, 0, 127, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_enfal"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bq2wx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.75,
+"texture": SubResource("AtlasTexture_hjed7")
+}, {
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_fxmh2")
+}, {
+"duration": 1.75,
+"texture": SubResource("AtlasTexture_5cexd")
+}, {
+"duration": 0.75,
+"texture": SubResource("AtlasTexture_y5oap")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_s2x4y")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_vphin")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_vphin")
+}],
+"loop": 0,
+"name": &"stab",
+"speed": 11.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shkf5"]
+shader = ExtResource("3_3xgp6")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[node name="PileBunker" type="AnimatedSprite2D" unique_id=502909431]
+rotation = 3.1415927
+sprite_frames = SubResource("SpriteFrames_enfal")
+animation = &"stab"
+autoplay = "idle"
+script = ExtResource("2_3xgp6")
+return_tween_duration = 0.4
+
+[node name="ImpactFX" type="AnimatedSprite2D" parent="." unique_id=411376620]
+z_index = 5
+material = SubResource("ShaderMaterial_shkf5")
+position = Vector2(-10, -0.5)
+scale = Vector2(2, 1)
+script = ExtResource("3_shkf5")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="DisableHitbox" type="Timer" parent="." unique_id=1902590014]
+wait_time = 0.75
+one_shot = true
+
+[connection signal="frame_changed" from="." to="." method="_on_frame_changed"]

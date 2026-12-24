@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://2wdeucm03hqx"]
+
+[ext_resource type="Texture2D" uid="uid://deeynqlty166m" path="res://_Entities/Enemies/SawCentipede/Centipede_Split-Sheet.png" id="1_gcbdx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t1hq"]
+atlas = ExtResource("1_gcbdx")
+region = Rect2(801, 417, 267, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34t67"]
+atlas = ExtResource("1_gcbdx")
+region = Rect2(534, 417, 267, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hueve"]
+atlas = ExtResource("1_gcbdx")
+region = Rect2(267, 417, 267, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0di50"]
+atlas = ExtResource("1_gcbdx")
+region = Rect2(0, 417, 267, 139)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t1hq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34t67")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hueve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0di50")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

@@ -1,0 +1,568 @@
+[gd_scene format=3 uid="uid://cc3jppuq8unae"]
+
+[ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="1_opy87"]
+[ext_resource type="Script" uid="uid://bd3758b8lyhkt" path="res://_Entities/Enemies/LaserDragonfly/laser_dragonfly.gd" id="2_aaipj"]
+[ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="3_sktou"]
+[ext_resource type="Texture2D" uid="uid://drwm1n48js8bk" path="res://_Entities/Enemies/LaserDragonfly/Dragonfly-Sheet.png" id="4_8bknq"]
+[ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="5_ka0pb"]
+[ext_resource type="Texture2D" uid="uid://dwy7j1m847708" path="res://_Entities/Enemies/FX/Laser-Sheet.png" id="6_llni4"]
+[ext_resource type="Script" uid="uid://bt6hy22fjgao" path="res://_Entities/Enemies/LaserDragonfly/laser.gd" id="7_u5jve"]
+[ext_resource type="Script" uid="uid://de3jpss66xjfh" path="res://addons/curved_lines_2d/scalable_vector_shape_2d.gd" id="8_0ooto"]
+[ext_resource type="Script" uid="uid://dlbv4pit17dnu" path="res://addons/curved_lines_2d/scalable_arc.gd" id="9_tp41j"]
+[ext_resource type="Script" uid="uid://dl1t88tthmwts" path="res://addons/curved_lines_2d/scalable_arc_list.gd" id="10_1g3w1"]
+[ext_resource type="Texture2D" uid="uid://60l83oyy6o7p" path="res://_Entities/Enemies/FX/Lock_On_Big.png" id="11_uoi6g"]
+[ext_resource type="Script" uid="uid://ck3jmrtugop87" path="res://_Entities/Enemies/FX/lock_on_sprite.gd" id="12_yek84"]
+[ext_resource type="Texture2D" uid="uid://brq22po4xfp6i" path="res://_Entities/Enemies/HealthBars/BigHealthBarUnder.png" id="13_72o6p"]
+[ext_resource type="Texture2D" uid="uid://ce04uf225iovj" path="res://_Entities/Enemies/HealthBars/BigHealthBarOver.png" id="14_gpkjb"]
+[ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="15_japfj"]
+[ext_resource type="Script" uid="uid://b2jv71ov3pdqf" path="res://_Entities/Enemies/Scripts/idle.gd" id="16_2sjuq"]
+[ext_resource type="Script" uid="uid://bhxnu7nh6qyih" path="res://_Entities/Enemies/LaserDragonfly/charge.gd" id="17_lcy0o"]
+[ext_resource type="Script" uid="uid://b44o2nexwciwx" path="res://_Entities/Enemies/TeleportSpyder/teleport.gd" id="18_cyliy"]
+[ext_resource type="Script" uid="uid://ba7ixcy7iv38w" path="res://_Entities/Enemies/LaserDragonfly/laser_shoot.gd" id="19_6lns4"]
+[ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_slocu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
+shader = ExtResource("1_opy87")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
+size = Vector2(33, 37)
+
+[sub_resource type="Shader" id="Shader_6cgmn"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6cgmn"]
+shader = SubResource("Shader_6cgmn")
+shader_parameter/color_to_change = Color(0.6, 0.8980392, 0.3137255, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcfss"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(0, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dr6w5"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(127, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_duk3a"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(254, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mmpj"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(381, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dmpe"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(508, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obtpj"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(635, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdpnk"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(762, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnjgo"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(889, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0y12"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(1016, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq7sx"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(1143, 160, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5f5i"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(0, 0, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ggrp"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(127, 0, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03sf1"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(254, 0, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j237g"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(381, 0, 127, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f88a3"]
+atlas = ExtResource("4_8bknq")
+region = Rect2(508, 0, 127, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aqg6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcfss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dr6w5")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_duk3a")
+}, {
+"duration": 0.75,
+"texture": SubResource("AtlasTexture_6mmpj")
+}, {
+"duration": 0.55,
+"texture": SubResource("AtlasTexture_0dmpe")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_obtpj")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_bdpnk")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_qnjgo")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_w0y12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq7sx")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5f5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ggrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03sf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j237g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f88a3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dn8i1"]
+shader = ExtResource("1_opy87")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfjuc"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 22, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5hrx"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 33, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebrqp"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 44, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bocdw"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 55, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2atf"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 66, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3a10"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 77, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_el2fc"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 88, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhpqy"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 99, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72bbl"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 110, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c73f7"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 121, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icqbl"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 132, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shw8t"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 143, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2bws"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 154, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx2el"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 165, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf7nu"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 176, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjskq"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 187, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_joy1t"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 198, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5atd"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 209, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa5s0"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 220, 1075, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cegp7"]
+atlas = ExtResource("6_llni4")
+region = Rect2(0, 231, 1075, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_enfal"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfjuc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5hrx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebrqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bocdw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2atf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3a10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_el2fc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhpqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72bbl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c73f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icqbl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shw8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2bws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx2el")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uf7nu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjskq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_joy1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5atd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa5s0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cegp7")
+}],
+"loop": 0,
+"name": &"new_animation",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2ir5"]
+size = Vector2(6.000045, 1998)
+
+[sub_resource type="Curve2D" id="Curve2D_y3a10"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 8.34465e-07, 0, 0, 0, 0, 0, 2.0000868, 0, 0, 0, 0, 0, 2.0000868, 1997, 0, 0, 0, 0, 8.34465e-07, 1997, 0, 0, 0, 0, 8.34465e-07, 0)
+}
+point_count = 5
+
+[sub_resource type="Resource" id="Resource_el2fc"]
+resource_local_to_scene = true
+script = ExtResource("10_1g3w1")
+
+[sub_resource type="Shader" id="Shader_ee0eg"]
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6sa5f"]
+shader = SubResource("Shader_ee0eg")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oavr8"]
+atlas = ExtResource("11_uoi6g")
+region = Rect2(0, 0, 168, 168)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ee0eg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oavr8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Laser_Dragonfly" type="CharacterBody2D" unique_id=1430921197 groups=["ContactDMG"]]
+z_index = 1
+material = SubResource("ShaderMaterial_ebrqp")
+collision_layer = 16
+collision_mask = 0
+input_pickable = true
+script = ExtResource("2_aaipj")
+health = 200.0
+max_health = 200.0
+enemy_type = 1
+
+[node name="HealthComp" type="Node" parent="." unique_id=1315959525]
+script = ExtResource("3_sktou")
+
+[node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1929287173]
+visible = false
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_enfal")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834635314]
+z_index = 1
+material = SubResource("ShaderMaterial_6cgmn")
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_aqg6t")
+animation = &"shoot"
+autoplay = "walk"
+script = ExtResource("5_ka0pb")
+original_base_color = Color(0.003921569, 1, 1, 1)
+ignore_swap = true
+
+[node name="Laser" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=1187719425]
+visible = false
+z_as_relative = false
+material = SubResource("ShaderMaterial_dn8i1")
+position = Vector2(-2.5000236, -541)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_enfal")
+animation = &"new_animation"
+frame = 7
+script = ExtResource("7_u5jve")
+
+[node name="Laser2" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=546732937]
+visible = false
+material = SubResource("ShaderMaterial_dn8i1")
+position = Vector2(-2.5000658, -1508)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_enfal")
+animation = &"new_animation"
+frame = 7
+script = ExtResource("7_u5jve")
+
+[node name="LaserDMGArea" type="Area2D" parent="AnimatedSprite2D" unique_id=397053081]
+visible = false
+position = Vector2(0.500001, 23)
+collision_layer = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/LaserDMGArea" unique_id=1050962410]
+position = Vector2(-1.0000237, -1023)
+shape = SubResource("RectangleShape2D_b2ir5")
+
+[node name="LaserWarning" type="Node2D" parent="AnimatedSprite2D" unique_id=227298907 node_paths=PackedStringArray("polygon", "line")]
+visible = false
+position = Vector2(-1.5001211, -2000)
+script = ExtResource("8_0ooto")
+fill_color = Color(0, 1, 1, 0.5529412)
+polygon = NodePath("Fill")
+stroke_color = Color(1, 1, 1, 0)
+line = NodePath("Stroke")
+curve = SubResource("Curve2D_y3a10")
+update_curve_at_runtime = true
+arc_list = SubResource("Resource_el2fc")
+shape_type = 1
+offset = Vector2(1.0000439, 998.5)
+size = Vector2(2.000086, 1997)
+
+[node name="Fill" type="Polygon2D" parent="AnimatedSprite2D/LaserWarning" unique_id=452327227]
+color = Color(0, 1, 1, 0.5529412)
+polygon = PackedVector2Array(8.34465e-07, 0, 2.0000868, 0, 2.0000868, 1997, 8.34465e-07, 1997)
+metadata/_edit_lock_ = true
+
+[node name="Stroke" type="Line2D" parent="AnimatedSprite2D/LaserWarning" unique_id=1761552492]
+points = PackedVector2Array(8.34465e-07, 0, 2.0000868, 0, 2.0000868, 1997, 8.34465e-07, 1997)
+closed = true
+default_color = Color(1, 1, 1, 0)
+sharp_limit = 90.0
+metadata/_edit_lock_ = true
+
+[node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
+material = SubResource("ShaderMaterial_6sa5f")
+position = Vector2(10, -4)
+sprite_frames = SubResource("SpriteFrames_ee0eg")
+script = ExtResource("12_yek84")
+ignore_swap = true
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="EnemyHealthBar" type="TextureProgressBar" parent="." unique_id=1490631138]
+offset_left = -74.0
+offset_top = -88.0
+offset_right = 94.0
+offset_bottom = 80.0
+mouse_filter = 2
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("13_72o6p")
+texture_progress = ExtResource("14_gpkjb")
+
+[node name="ProjectileSpawnPoint" type="Node2D" parent="." unique_id=1089393309]
+position = Vector2(17, 0)
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1824033255 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("15_japfj")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://doejhfgthu4ky"
+
+[node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=126239318]
+script = ExtResource("16_2sjuq")
+primary_state = "Charge"
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Charge" type="Node" parent="FiniteStateMachine" unique_id=664891966]
+script = ExtResource("17_lcy0o")
+charge_per_second = 34
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="ChargeTimer" type="Timer" parent="FiniteStateMachine/Charge" unique_id=300097147]
+one_shot = true
+
+[node name="Teleport" type="Node" parent="FiniteStateMachine" unique_id=1953213989 node_paths=PackedStringArray("enemy_sprite_comp")]
+script = ExtResource("18_cyliy")
+enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+before_teleport_wait_time = 1.0
+after_teleport_wait_time = 0.3
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Timer" type="Timer" parent="FiniteStateMachine/Teleport" unique_id=1472033604]
+
+[node name="Shoot" type="Node" parent="FiniteStateMachine" unique_id=2036199349]
+script = ExtResource("19_6lns4")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="HoldLaserTimer" type="Timer" parent="FiniteStateMachine/Shoot" unique_id=1860885730]
+wait_time = 2.0
+one_shot = true
+
+[node name="Stun" type="Node" parent="FiniteStateMachine" unique_id=1926251798 node_paths=PackedStringArray("enemy_sprite_comp")]
+script = ExtResource("20_slocu")
+enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Stun" type="Timer" parent="FiniteStateMachine/Stun" unique_id=163064257]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="FiniteStateMachine/Shoot" method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="animation_finished" from="AnimatedSprite2D/Laser" to="FiniteStateMachine/Shoot" method="_on_laser_animation_finished"]
+[connection signal="body_entered" from="AnimatedSprite2D/LaserDMGArea" to="FiniteStateMachine/Shoot" method="_on_laser_dmg_area_body_entered"]
+[connection signal="timeout" from="FiniteStateMachine/Charge/ChargeTimer" to="FiniteStateMachine/Charge" method="_on_charge_timer_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/Teleport/Timer" to="FiniteStateMachine/Teleport" method="_on_timer_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/Shoot/HoldLaserTimer" to="FiniteStateMachine/Shoot" method="_on_hold_laser_timer_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]

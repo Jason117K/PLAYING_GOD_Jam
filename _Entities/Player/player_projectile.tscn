@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://5ecph32vef6q"]
+
+[ext_resource type="Script" uid="uid://vojw7r5lkn4w" path="res://_Entities/Player/player_projectile.gd" id="1_8m0q3"]
+[ext_resource type="Texture2D" uid="uid://cmb1bh0ufq7nb" path="res://_Entities/Player/Spritesheets/Projectile.png" id="1_vey3j"]
+[ext_resource type="Script" uid="uid://cnenhlky1pt2o" path="res://_Entities/Player/player_proj_sprite.gd" id="3_a7j4h"]
+
+[sub_resource type="Shader" id="Shader_a7j4h"]
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jv647"]
+shader = SubResource("Shader_a7j4h")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0y3b"]
+atlas = ExtResource("1_vey3j")
+region = Rect2(0, 0, 16, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aqg6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0y3b")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8m0q3"]
+
+[node name="PlayerProjectile" type="Area2D" unique_id=399264711 groups=["Parryable"]]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_8m0q3")
+
+[node name="PlayerProjSprite" type="AnimatedSprite2D" parent="." unique_id=1865787017]
+material = SubResource("ShaderMaterial_jv647")
+sprite_frames = SubResource("SpriteFrames_aqg6t")
+script = ExtResource("3_a7j4h")
+new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1843760538]
+shape = SubResource("CircleShape2D_8m0q3")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

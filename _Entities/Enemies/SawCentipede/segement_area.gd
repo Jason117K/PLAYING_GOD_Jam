@@ -1,0 +1,27 @@
+extends Area2D
+
+@export var debug := false
+
+var contact_damage : float 
+var this_knockback_force_val : float
+
+signal segment_take_damage(damage : float)
+
+func _ready() -> void:
+	debug = true
+	body_entered.connect(_on_body_entered)
+	set_collision_mask_value(1,true)
+
+func take_damage(damage)->void:
+	segment_take_damage.emit(damage)
+	
+func get_damage()->float:
+	return contact_damage
+	
+func _on_body_entered(body: Node2D) -> void:
+	print("BODY WAS ENTERED ", body)
+	if body.is_in_group("player"):
+		if debug:
+			print("Player Made Contact With : ",body)
+		body.knockback_hit(self,this_knockback_force_val,(global_transform.x).orthogonal())
+		body.take_damage(contact_damage)

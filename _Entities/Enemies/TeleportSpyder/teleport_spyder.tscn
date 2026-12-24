@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://c8bn76ucp3xky"]
+
+[ext_resource type="Script" uid="uid://c1t6b041q72as" path="res://_Entities/Enemies/TeleportSpyder/teleport_spyder.gd" id="1_g8cve"]
+[ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="2_k13ou"]
+[ext_resource type="Texture2D" uid="uid://c2cjr6pot8aoc" path="res://_Entities/Enemies/TeleportSpyder/Spydyr-MT-Sheet.png" id="3_8vqqq"]
+[ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="4_l0t33"]
+[ext_resource type="Texture2D" uid="uid://cpgn3e7aobtmv" path="res://_Entities/Enemies/FX/Lock_On32x32.png" id="5_fa87f"]
+[ext_resource type="Script" uid="uid://ck3jmrtugop87" path="res://_Entities/Enemies/FX/lock_on_sprite.gd" id="6_xt4hn"]
+[ext_resource type="Texture2D" uid="uid://n4g6g1yueixn" path="res://_Entities/Enemies/HealthBars/HealthBarUnder32x32.png" id="7_63iel"]
+[ext_resource type="Texture2D" uid="uid://bga5tp8awoa10" path="res://_Entities/Enemies/HealthBars/HealthBarOver32x32.png" id="8_y2nop"]
+[ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="9_v61wu"]
+[ext_resource type="Script" uid="uid://bbriviqq012u6" path="res://_Entities/Enemies/Scripts/burst_shoot.gd" id="10_g13nd"]
+[ext_resource type="Script" uid="uid://b44o2nexwciwx" path="res://_Entities/Enemies/TeleportSpyder/teleport.gd" id="11_obtrj"]
+[ext_resource type="Script" uid="uid://b2jv71ov3pdqf" path="res://_Entities/Enemies/Scripts/idle.gd" id="12_ry7jv"]
+[ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="13_6wimc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
+size = Vector2(33, 37)
+
+[sub_resource type="Shader" id="Shader_6cgmn"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6cgmn"]
+shader = SubResource("Shader_6cgmn")
+shader_parameter/color_to_change = Color(0.6, 0.8980392, 0.3137255, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cgmn"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(0, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_856oy"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(50, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ee0eg"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(100, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alpsf"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(150, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiogu"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(200, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpx5p"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(250, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tr3ig"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(0, 0, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rnr3"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(50, 0, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esgeu"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(100, 0, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xskgd"]
+atlas = ExtResource("3_8vqqq")
+region = Rect2(150, 0, 50, 52)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aqg6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cgmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_856oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ee0eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alpsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiogu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xpx5p")
+}],
+"loop": 1,
+"name": &"shoot",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tr3ig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rnr3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esgeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xskgd")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="Shader" id="Shader_ee0eg"]
+code = "shader_type canvas_item;
+ 
+// The color to look for in the sprite, and the color to replace it with.
+uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+ 
+// How close a pixel must be to color_to_change to count as a match.
+// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
+uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
+uniform bool enabled = false;
+varying vec4 modulate;
+ 
+void vertex() {
+	modulate = COLOR;
+}
+ 
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+ 
+	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
+		// Swap the color but keep the pixel's original transparency.
+		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
+	} else {
+		COLOR = tex * modulate;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6sa5f"]
+shader = SubResource("Shader_ee0eg")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jt1q"]
+atlas = ExtResource("5_fa87f")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ee0eg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jt1q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SpyderMT" type="CharacterBody2D" unique_id=1430921197 groups=["ContactDMG", "Enemy"]]
+z_index = 1
+collision_layer = 16
+collision_mask = 0
+input_pickable = true
+script = ExtResource("1_g8cve")
+health = 100.0
+max_health = 100.0
+debug = true
+
+[node name="HealthComp" type="Node" parent="." unique_id=1315959525]
+script = ExtResource("2_k13ou")
+
+[node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1929287173]
+visible = false
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_enfal")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834635314]
+z_index = 1
+material = SubResource("ShaderMaterial_6cgmn")
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_aqg6t")
+animation = &"shoot"
+script = ExtResource("4_l0t33")
+
+[node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
+material = SubResource("ShaderMaterial_6sa5f")
+sprite_frames = SubResource("SpriteFrames_ee0eg")
+script = ExtResource("6_xt4hn")
+metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
+
+[node name="EnemyHealthBar" type="TextureProgressBar" parent="." unique_id=1490631138]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("7_63iel")
+texture_progress = ExtResource("8_y2nop")
+
+[node name="ProjectileSpawnPoint" type="Node2D" parent="." unique_id=1089393309]
+position = Vector2(17, 0)
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1824033255 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("9_v61wu")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://doejhfgthu4ky"
+
+[node name="Shoot" type="Node" parent="FiniteStateMachine" unique_id=2036199349 node_paths=PackedStringArray("enemy_sprite_comp", "projectile_spawn_point")]
+script = ExtResource("10_g13nd")
+enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+projectile_spawn_point = NodePath("../../ProjectileSpawnPoint")
+max_volleys = 2
+fire_rate = 360
+damage = 5
+bullet_velocity = 900
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="BurstDelay" type="Timer" parent="FiniteStateMachine/Shoot" unique_id=1918718231]
+wait_time = 0.35
+one_shot = true
+
+[node name="Teleport" type="Node" parent="FiniteStateMachine" unique_id=1953213989 node_paths=PackedStringArray("enemy_sprite_comp")]
+script = ExtResource("11_obtrj")
+enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+stand_still_debug = true
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Timer" type="Timer" parent="FiniteStateMachine/Teleport" unique_id=1472033604]
+
+[node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=126239318]
+script = ExtResource("12_ry7jv")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Stun" type="Node" parent="FiniteStateMachine" unique_id=1926251798 node_paths=PackedStringArray("enemy_sprite_comp")]
+script = ExtResource("13_6wimc")
+enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Stun" type="Timer" parent="FiniteStateMachine/Stun" unique_id=163064257]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="FiniteStateMachine/Shoot/BurstDelay" to="FiniteStateMachine/Shoot" method="_on_burst_delay_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/Teleport/Timer" to="FiniteStateMachine/Teleport" method="_on_timer_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]

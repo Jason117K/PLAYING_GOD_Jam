@@ -1,0 +1,1 @@
+extends EnhancedAnimatedSprite2D

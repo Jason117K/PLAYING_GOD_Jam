@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c3tlravd6q25n"]
+
+[ext_resource type="Script" uid="uid://bkqfd4hnajwuh" path="res://_Entities/Enemies/Projectiles/enemy_projectile.gd" id="1_cf80g"]
+[ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="2_a3wd7"]
+[ext_resource type="Texture2D" uid="uid://cmb1bh0ufq7nb" path="res://_Entities/Player/Spritesheets/Projectile.png" id="3_8p1wh"]
+[ext_resource type="Texture2D" uid="uid://cppsftlesyq5b" path="res://_Entities/Enemies/Projectiles/Skull_Proj.png" id="4_cf80g"]
+[ext_resource type="Script" uid="uid://cm48q2rrdht3y" path="res://_Entities/Enemies/Projectiles/enemy_proj_sprite.gd" id="5_2ddof"]
+[ext_resource type="Script" uid="uid://d3d3g1qe5ekar" path="res://_Entities/Enemies/Scripts/parry_area.gd" id="6_jdcst"]
+[ext_resource type="Script" uid="uid://3b7lsnom5r6d" path="res://_Entities/Enemies/FX/trail.gd" id="7_noepl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u86vj"]
+shader = ExtResource("2_a3wd7")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8m1w"]
+atlas = ExtResource("3_8p1wh")
+region = Rect2(0, 0, 16, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qikl"]
+atlas = ExtResource("4_cf80g")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aqg6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8m1w")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qikl")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8m0q3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aqg6t"]
+radius = 24.0
+
+[node name="EnemyProjectile" type="Area2D" unique_id=399264711 groups=["Parryable"]]
+collision_layer = 0
+script = ExtResource("1_cf80g")
+
+[node name="EnemyProjSprite" type="AnimatedSprite2D" parent="." unique_id=914229522]
+material = SubResource("ShaderMaterial_u86vj")
+position = Vector2(5, -0.5)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_aqg6t")
+animation = &"new_animation"
+script = ExtResource("5_2ddof")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1843760538]
+position = Vector2(5, -0.5)
+shape = SubResource("CircleShape2D_8m0q3")
+
+[node name="ParryArea" type="Area2D" parent="." unique_id=314391885 groups=["Parryable"]]
+position = Vector2(5, 0)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("6_jdcst")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParryArea" unique_id=1807040364]
+shape = SubResource("CircleShape2D_aqg6t")
+
+[node name="Trail" type="Line2D" parent="." unique_id=326658992]
+width = 5.0
+script = ExtResource("7_noepl")
+trail_color = Color(0.003921569, 1, 1, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

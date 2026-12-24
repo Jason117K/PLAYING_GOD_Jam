@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://c8bn76ucp3xky"]
+
+[ext_resource type="Script" uid="uid://c1t6b041q72as" path="res://_Entities/Enemies/spyder_mt.gd" id="1_knbkf"]
+[ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/health_comp.gd" id="2_3hsmu"]
+[ext_resource type="Texture2D" uid="uid://c2cjr6pot8aoc" path="res://_Entities/Enemies/Spydyr-MT-Sheet.png" id="3_5ps3s"]
+[ext_resource type="Texture2D" uid="uid://cpgn3e7aobtmv" path="res://_Entities/Enemies/Lock_On32x32.png" id="4_3hsmu"]
+[ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="5_cj28c"]
+[ext_resource type="Script" uid="uid://bbriviqq012u6" path="res://_Entities/Enemies/shoot.gd" id="6_5ps3s"]
+[ext_resource type="Script" uid="uid://b44o2nexwciwx" path="res://_Entities/Enemies/teleport.gd" id="7_6cgmn"]
+[ext_resource type="Script" uid="uid://b2jv71ov3pdqf" path="res://_Entities/Enemies/idle.gd" id="8_5ps3s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
+size = Vector2(33, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cgmn"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(0, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_856oy"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(50, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ee0eg"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(100, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alpsf"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(150, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiogu"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(200, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpx5p"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(250, 52, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tr3ig"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(0, 0, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rnr3"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(50, 0, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esgeu"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(100, 0, 50, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xskgd"]
+atlas = ExtResource("3_5ps3s")
+region = Rect2(150, 0, 50, 52)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aqg6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cgmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_856oy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ee0eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alpsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiogu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xpx5p")
+}],
+"loop": 1,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tr3ig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rnr3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esgeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xskgd")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="SpyderMT" type="CharacterBody2D" unique_id=1430921197]
+collision_layer = 16
+collision_mask = 0
+input_pickable = true
+script = ExtResource("1_knbkf")
+
+[node name="HealthComp" type="Node" parent="." unique_id=1315959525]
+script = ExtResource("2_3hsmu")
+
+[node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1929287173]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_enfal")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834635314]
+sprite_frames = SubResource("SpriteFrames_aqg6t")
+animation = &"shoot"
+
+[node name="Lock_On" type="Sprite2D" parent="." unique_id=1984051490]
+visible = false
+texture = ExtResource("4_3hsmu")
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1824033255 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_cj28c")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://doejhfgthu4ky"
+
+[node name="Shoot" type="Node" parent="FiniteStateMachine" unique_id=2036199349 node_paths=PackedStringArray("enemy_sprite_comp", "projectile_spawn_point")]
+script = ExtResource("6_5ps3s")
+enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+projectile_spawn_point = NodePath("ProjectileSpawnPoint")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="ProjectileSpawnPoint" type="Node2D" parent="FiniteStateMachine/Shoot" unique_id=1089393309]
+position = Vector2(0, -19)
+
+[node name="Teleport" type="Node" parent="FiniteStateMachine" unique_id=1953213989]
+script = ExtResource("7_6cgmn")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Timer" type="Timer" parent="FiniteStateMachine/Teleport" unique_id=1472033604]
+
+[node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=126239318]
+script = ExtResource("8_5ps3s")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="animation_looped" from="AnimatedSprite2D" to="FiniteStateMachine/Shoot" method="_on_animated_sprite_2d_animation_looped"]
+[connection signal="timeout" from="FiniteStateMachine/Teleport/Timer" to="FiniteStateMachine/Teleport" method="_on_timer_timeout"]

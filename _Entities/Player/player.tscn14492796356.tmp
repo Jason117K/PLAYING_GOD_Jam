@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://mt60u7ut4dm8"]
+
+[ext_resource type="Script" uid="uid://b7x1577jcmxsy" path="res://_Entities/Player/Player.gd" id="1_dxi64"]
+[ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="2_fb006"]
+[ext_resource type="Script" uid="uid://cn7w6oi66n1rt" path="res://_Entities/Player/idle.gd" id="3_n0iyb"]
+[ext_resource type="Script" uid="uid://cf7cysoskq5vd" path="res://_Entities/Player/move.gd" id="4_8s5it"]
+[ext_resource type="Script" uid="uid://c4bu0yy8u07vb" path="res://_Entities/Player/dash.gd" id="5_bq2wx"]
+[ext_resource type="Texture2D" uid="uid://bf2hihfxy4u8f" path="res://_Assets/_89649395_instagram_logo_976.jpg" id="6_fb006"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_enfal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqg6t"]
+
+[node name="Player" type="CharacterBody2D" unique_id=756180040]
+script = ExtResource("1_dxi64")
+dash_distance = null
+dash_time = null
+dash_cooldown = null
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=58951267]
+sprite_frames = SubResource("SpriteFrames_enfal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225081129]
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1926594833 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_fb006")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://doejhfgthu4ky"
+
+[node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=1201000137]
+script = ExtResource("3_n0iyb")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Move" type="Node" parent="FiniteStateMachine" unique_id=1799660854]
+script = ExtResource("4_8s5it")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Dash" type="Node" parent="FiniteStateMachine" unique_id=145286572]
+script = ExtResource("5_bq2wx")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="89649395InstagramLogo976" type="Sprite2D" parent="." unique_id=849006798]
+scale = Vector2(0.035, 0.035)
+texture = ExtResource("6_fb006")

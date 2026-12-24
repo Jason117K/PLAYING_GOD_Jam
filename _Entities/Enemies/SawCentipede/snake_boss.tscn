@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dy5bwco53wrof"]
+
+[ext_resource type="Script" uid="uid://cmf8hm5s270gr" path="res://_Entities/Enemies/SawCentipede/snake_boss.gd" id="1_boisp"]
+[ext_resource type="Texture2D" uid="uid://cuusuk4bi2wch" path="res://_Assets/icon.svg" id="2_keayp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boisp"]
+
+[node name="SnakeBoss" type="Node2D" unique_id=1534644469 node_paths=PackedStringArray("head", "nav_agent", "segments_container", "repath_timer", "attack_cooldown_timer", "attack_duration_timer", "shot_timer", "head_sprite", "segment_sprites")]
+script = ExtResource("1_boisp")
+head = NodePath("Head")
+nav_agent = NodePath("Head/NavigationAgent2D")
+segments_container = NodePath("SegementContainer")
+repath_timer = NodePath("RepathTimer")
+attack_cooldown_timer = NodePath("AttackCooldownTimer")
+attack_duration_timer = NodePath("AttackDurationTimer")
+shot_timer = NodePath("ShotTimer")
+head_sprite = NodePath("Head/Sprite2D")
+segment_sprites = [NodePath("SegementContainer/Segement_0/Sprite2D"), NodePath("SegementContainer/Segement_1/Sprite2D"), NodePath("SegementContainer/Segement_2/Sprite2D")]
+
+[node name="Head" type="CharacterBody2D" parent="." unique_id=23553684]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Head" unique_id=1390452441]
+shape = SubResource("RectangleShape2D_boisp")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Head" unique_id=500936156]
+
+[node name="Sprite2D" type="Sprite2D" parent="Head" unique_id=1533734184]
+texture = ExtResource("2_keayp")
+
+[node name="SegementContainer" type="Node2D" parent="." unique_id=1422569070]
+position = Vector2(-135, 0)
+
+[node name="Segement_0" type="Node2D" parent="SegementContainer" unique_id=264853062]
+
+[node name="Sprite2D" type="Sprite2D" parent="SegementContainer/Segement_0" unique_id=1527893233]
+texture = ExtResource("2_keayp")
+
+[node name="Segement_1" type="Node2D" parent="SegementContainer" unique_id=496911695]
+position = Vector2(-132, -1)
+
+[node name="Sprite2D" type="Sprite2D" parent="SegementContainer/Segement_1" unique_id=779690890]
+texture = ExtResource("2_keayp")
+
+[node name="Segement_2" type="Node2D" parent="SegementContainer" unique_id=1644933017]
+position = Vector2(-266, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="SegementContainer/Segement_2" unique_id=915050968]
+texture = ExtResource("2_keayp")
+
+[node name="RepathTimer" type="Timer" parent="." unique_id=984174112]
+
+[node name="AttackCooldownTimer" type="Timer" parent="." unique_id=1013525878]
+
+[node name="AttackDurationTimer" type="Timer" parent="." unique_id=1533744705]
+
+[node name="ShotTimer" type="Timer" parent="." unique_id=2102552636]

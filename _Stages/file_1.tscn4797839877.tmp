@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cvj08k303miwe"]
+
+[ext_resource type="PackedScene" uid="uid://mt60u7ut4dm8" path="res://_Entities/Player/player.tscn" id="1_43uer"]
+[ext_resource type="Texture2D" uid="uid://cuusuk4bi2wch" path="res://_Assets/icon.svg" id="2_ppwgb"]
+[ext_resource type="PackedScene" uid="uid://c8bn76ucp3xky" path="res://_Entities/Enemies/spyder_mt.tscn" id="3_hbjlh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqg6t"]
+size = Vector2(100, 100)
+
+[node name="File_1" type="Node2D" unique_id=899957748]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1282846206]
+offset_left = -4933.0
+offset_top = -3348.0
+offset_right = 5363.0
+offset_bottom = 3521.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SpyderMT" parent="." unique_id=1430921197 instance=ExtResource("3_hbjlh")]
+position = Vector2(151, 48)
+
+[node name="Player" parent="." unique_id=756180040 instance=ExtResource("1_43uer")]
+knockback_force = 100.0
+
+[node name="TestKnockBackHazard" type="StaticBody2D" parent="." unique_id=1958864049 groups=["ContactDMG"]]
+position = Vector2(223, -82)
+
+[node name="Icon" type="Sprite2D" parent="TestKnockBackHazard" unique_id=1570474767]
+texture = ExtResource("2_ppwgb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestKnockBackHazard" unique_id=1426478533]
+shape = SubResource("RectangleShape2D_aqg6t")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1565034792]
+zoom = Vector2(2, 2)

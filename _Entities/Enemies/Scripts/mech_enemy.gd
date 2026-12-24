@@ -1,0 +1,111 @@
+class_name MechEnemy extends CharacterBody2D
+
+
+@export var health : float = 10
+@export var max_health : float = 10
+@export var knockback_force_val = 150.0
+@export var knockback_duration = 0.12 
+@export var speed_mult := 1.0
+@export var stun_amount := 0.0
+@export var stun_threshold := 1.0
+@export var enemy_type : Global.Enemy_Types 
+@export var debug := false
+
+@onready var health_comp := $HealthComp
+@onready var lock_on_sprite := $Lock_On_Sprite
+@onready var health_bar :TextureProgressBar = $EnemyHealthBar
+@onready var fsm := $FiniteStateMachine
+@onready var anim_sprite_comp : EnhancedAnimatedSprite2D = $AnimatedSprite2D
+
+var player
+var knockback : Vector2 = Vector2.ZERO
+var knockback_timer : float = 0.0
+var knockback_active : bool = false 
+
+
+signal this_enemy_died(dead_enemy : CharacterBody2D)
+signal lock_on_requested(requesting_enemy : CharacterBody2D)
+signal break_lock_on(requesting_enemy : CharacterBody2D)
+
+
+func _ready() -> void:
+	Global.register_enemy(self)
+	lock_on_sprite.visibility_changed.connect(adjust_health_bar_visibility)
+	lock_on_sprite.hide()
+	
+	health_comp.health_bar = health_bar
+	
+func adjust_health_bar_visibility()->void:
+	health_bar.visible = lock_on_sprite.visible
+	
+	
+func _physics_process(delta: float) -> void:
+	if knockback_active && knockback_timer > 0.0:
+		velocity = knockback
+		move_and_slide()
+		knockback_timer -= delta 
+		if knockback_timer <= 0.0:
+			knockback = Vector2.ZERO
+			knockback_active = false
+
+
+func add_lock_on_reticle()->void:
+	lock_on_sprite.show()
+
+
+func remove_lock_on_reticle()->void:
+	lock_on_sprite.hide()
+
+
+func take_damage(damage : float)->void:
+	health_comp.take_damage(damage)
+	
+
+func hit(knockback_source, this_knockback_force_val = knockback_force_val)->void:
+	if not is_instance_valid(knockback_source):
+		return
+	var knockback_direction = (knockback_source.global_position - global_position).normalized()
+	apply_knockback(-1 * knockback_direction, this_knockback_force_val, knockback_duration)
+
+
+func apply_knockback(direction : Vector2, force : float, current_knockback_duration:float)->void:
+	if debug:
+		print("Knock back force is ", force)
+	knockback_active = true 
+	knockback = direction * force 
+	knockback_timer = current_knockback_duration
+
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton && event.is_pressed():
+		if event.is_action_pressed("lock_on"):
+			lock_on_requested.emit(self)
+
+ 
+
+func add_stun(stun_to_add : float)->void:
+	speed_mult += stun_to_add
+	stun_amount += stun_to_add
+	if stun_amount >= stun_threshold:
+		stun()
+
+
+func stun()->void:
+	if debug:
+		print(self.name , " is stunned, current state is : ", fsm.current_state)
+	fsm.current_state.exit_state("Stun")
+	anim_sprite_comp.set_new_base_color(Color.WHITE)
+	
+
+func reset_stun()->void:
+	speed_mult = 1.0
+	stun_amount = 0.0
+	anim_sprite_comp.set_new_base_color(anim_sprite_comp.original_base_color)
+
+
+func die()->void:
+	break_lock_on.emit(self)
+	if debug:
+		print(self , " : is dying should emit signal")
+	this_enemy_died.emit(self)
+	queue_free()
