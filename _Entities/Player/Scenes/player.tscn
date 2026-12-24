@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://mt60u7ut4dm8"]
 
-[ext_resource type="Script" uid="uid://b7x1577jcmxsy" path="res://_Entities/Player/Player.gd" id="1_dxi64"]
+[ext_resource type="Script" uid="uid://b7x1577jcmxsy" path="res://_Entities/Player/Scripts/Player.gd" id="1_dxi64"]
 [ext_resource type="Texture2D" uid="uid://ooxrriwbsya8" path="res://_Entities/Player/Spritesheets/621-Idle.png" id="2_bq2wx"]
 [ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="2_fb006"]
 [ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="2_vphin"]
 [ext_resource type="Texture2D" uid="uid://ciebppqqns6dh" path="res://_Entities/Player/Spritesheets/621-AllBoosts.png" id="3_6l715"]
 [ext_resource type="Texture2D" uid="uid://cuusuk4bi2wch" path="res://_Assets/icon.svg" id="3_fxmh2"]
-[ext_resource type="Script" uid="uid://cn7w6oi66n1rt" path="res://_Entities/Player/idle.gd" id="3_n0iyb"]
-[ext_resource type="Script" uid="uid://cf7cysoskq5vd" path="res://_Entities/Player/move.gd" id="4_8s5it"]
-[ext_resource type="PackedScene" uid="uid://dv53y5b766svq" path="res://_Entities/Player/pile_bunker.tscn" id="4_hjed7"]
-[ext_resource type="Script" uid="uid://nwejg350ykrw" path="res://_Entities/Player/body_sprite.gd" id="4_tj0cd"]
+[ext_resource type="Script" uid="uid://cn7w6oi66n1rt" path="res://_Entities/Player/Scripts/idle.gd" id="3_n0iyb"]
+[ext_resource type="Script" uid="uid://cf7cysoskq5vd" path="res://_Entities/Player/Scripts/move.gd" id="4_8s5it"]
+[ext_resource type="PackedScene" uid="uid://dv53y5b766svq" path="res://_Entities/Player/Scenes/pile_bunker.tscn" id="4_hjed7"]
+[ext_resource type="Script" uid="uid://nwejg350ykrw" path="res://_Entities/Player/Scripts/body_sprite.gd" id="4_tj0cd"]
 [ext_resource type="Texture2D" uid="uid://n514h1i3efkn" path="res://_Entities/Player/Spritesheets/621-Shoot.png" id="5_6l715"]
-[ext_resource type="Script" uid="uid://c4bu0yy8u07vb" path="res://_Entities/Player/dash.gd" id="5_bq2wx"]
-[ext_resource type="Script" uid="uid://b28mq178bncvb" path="res://_Entities/Player/melee_hitbox.gd" id="6_hjed7"]
-[ext_resource type="Script" uid="uid://c5nr7cshh8pr1" path="res://_Entities/Player/gun.gd" id="7_5cexd"]
-[ext_resource type="Script" uid="uid://dd2dreujpcl5y" path="res://_Entities/Player/dash_sprites.gd" id="7_l0obf"]
-[ext_resource type="Script" uid="uid://d1butpdymh1o3" path="res://_Entities/Player/shoot_component.gd" id="11_hjed7"]
-[ext_resource type="Script" uid="uid://bgc1iths0l45a" path="res://_Entities/Player/health_component.gd" id="17_tj0cd"]
+[ext_resource type="Script" uid="uid://c4bu0yy8u07vb" path="res://_Entities/Player/Scripts/dash.gd" id="5_bq2wx"]
+[ext_resource type="Script" uid="uid://b28mq178bncvb" path="res://_Entities/Player/Scripts/melee_hitbox.gd" id="6_hjed7"]
+[ext_resource type="Script" uid="uid://c5nr7cshh8pr1" path="res://_Entities/Player/Scripts/gun.gd" id="7_5cexd"]
+[ext_resource type="Script" uid="uid://dd2dreujpcl5y" path="res://_Entities/Player/Scripts/dash_sprites.gd" id="7_l0obf"]
+[ext_resource type="Script" uid="uid://d1butpdymh1o3" path="res://_Entities/Player/Scripts/shoot_component.gd" id="11_hjed7"]
+[ext_resource type="Script" uid="uid://bgc1iths0l45a" path="res://_Entities/Player/Scripts/health_component.gd" id="17_tj0cd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pkqft"]
 shader = ExtResource("2_vphin")
@@ -639,7 +639,6 @@ shape = SubResource("RectangleShape2D_aqg6t")
 material = SubResource("ShaderMaterial_np7ww")
 position = Vector2(2, -30)
 rotation = -2.815216
-new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 
 [node name="PB_Hitbox" type="Area2D" parent="." unique_id=32894944 node_paths=PackedStringArray("pile_bunker")]
 position = Vector2(6, -2)
@@ -708,6 +707,14 @@ polygon = PackedVector2Array(525, -425, 525, 425, 0, 0)
 
 [node name="RayCast2D" type="RayCast2D" parent="LockOnArea" unique_id=2029972412]
 target_position = Vector2(521, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1513545004]
+rotation = -1.5707964
+zoom = Vector2(0.4, 0.4)
+limit_left = -4800
+limit_top = -3182
+limit_right = 5266
+limit_bottom = 3394
 
 [connection signal="area_entered" from="PB_Hitbox" to="PB_Hitbox" method="_on_area_entered"]
 [connection signal="body_entered" from="PB_Hitbox" to="PB_Hitbox" method="_on_body_entered"]

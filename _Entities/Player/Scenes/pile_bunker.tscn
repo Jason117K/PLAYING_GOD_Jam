@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dv53y5b766svq"]
 
-[ext_resource type="Texture2D" uid="uid://bp8i7bo38rgad" path="res://_Entities/Player/PileBunker_Attack.png" id="1_shkf5"]
-[ext_resource type="Script" uid="uid://dmquakobocmk0" path="res://_Entities/Player/pile_bunker.gd" id="2_3xgp6"]
+[ext_resource type="Texture2D" uid="uid://bp8i7bo38rgad" path="res://_Entities/Player/Spritesheets/PileBunker_Attack.png" id="1_shkf5"]
+[ext_resource type="Script" uid="uid://dmquakobocmk0" path="res://_Entities/Player/Scripts/pile_bunker.gd" id="2_3xgp6"]
 [ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="3_3xgp6"]
-[ext_resource type="Script" uid="uid://cwm6a7rgjgpb3" path="res://_Entities/Player/impact_fx.gd" id="3_shkf5"]
+[ext_resource type="Script" uid="uid://cwm6a7rgjgpb3" path="res://_Entities/Player/Scripts/impact_fx.gd" id="3_shkf5"]
+[ext_resource type="Texture2D" uid="uid://cy1cwf65idrg" path="res://_Entities/Player/Sprites/Bunk_Impact_Link.png" id="4_rmprp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bq2wx"]
 atlas = ExtResource("1_shkf5")
@@ -77,6 +78,21 @@ shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wu5b7"]
+atlas = ExtResource("4_rmprp")
+region = Rect2(0, 0, 1000, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ff8d0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wu5b7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="PileBunker" type="AnimatedSprite2D" unique_id=502909431]
 rotation = 3.1415927
 sprite_frames = SubResource("SpriteFrames_enfal")
@@ -84,12 +100,14 @@ animation = &"stab"
 autoplay = "idle"
 script = ExtResource("2_3xgp6")
 return_tween_duration = 0.4
+new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 
 [node name="ImpactFX" type="AnimatedSprite2D" parent="." unique_id=411376620]
 z_index = 5
 material = SubResource("ShaderMaterial_shkf5")
 position = Vector2(-10, -0.5)
 scale = Vector2(2, 1)
+sprite_frames = SubResource("SpriteFrames_ff8d0")
 script = ExtResource("3_shkf5")
 metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
 

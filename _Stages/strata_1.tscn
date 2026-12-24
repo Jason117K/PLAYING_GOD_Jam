@@ -1,21 +1,15 @@
 [gd_scene format=4 uid="uid://cvj08k303miwe"]
 
-[ext_resource type="Script" uid="uid://d1ojvowwpdhy2" path="res://_Stages/strata_1.gd" id="1_5e7mj"]
-[ext_resource type="Shader" uid="uid://badxknjp8jg3b" path="res://_Stages/pixel_trail.gdshader" id="1_7540x"]
-[ext_resource type="Script" uid="uid://b6vmt70horcbt" path="res://_Stages/pixel_trail_layer.gd" id="2_5e7mj"]
+[ext_resource type="Script" uid="uid://d1ojvowwpdhy2" path="res://_Stages/Scripts/strata_1.gd" id="1_5e7mj"]
 [ext_resource type="Texture2D" uid="uid://ch8clcyjegs13" path="res://_Assets/map.png" id="2_sficf"]
-[ext_resource type="Shader" uid="uid://bjcr4r6ym7gw7" path="res://_Stages/fisheye.gdshader" id="3_repuo"]
+[ext_resource type="Shader" uid="uid://bjcr4r6ym7gw7" path="res://_Stages/Scripts/fisheye.gdshader" id="3_repuo"]
 [ext_resource type="Script" uid="uid://hr678jh1ftaw" path="res://_Utilities/enemy_spawn_threshold.gd" id="3_sficf"]
-[ext_resource type="FontFile" uid="uid://0ms1gsq1xl78" path="res://_Assets/Fonts/monogram.ttf" id="3_x4brg"]
-[ext_resource type="Resource" uid="uid://2w1npo6s1b5" path="res://_Stages/Strata_1/wave_2_spawn.tres" id="4_ecnxk"]
-[ext_resource type="Script" uid="uid://b0ickp060dvdl" path="res://_Entities/Player/player_health_bar.gd" id="4_ya2xn"]
-[ext_resource type="PackedScene" uid="uid://mt60u7ut4dm8" path="res://_Entities/Player/player.tscn" id="6_ftdeg"]
-[ext_resource type="Script" uid="uid://djvkk4msseq6p" path="res://_Utilities/fps_label.gd" id="7_ya2xn"]
+[ext_resource type="Resource" uid="uid://2w1npo6s1b5" path="res://_Stages/Strata_1_Resources/wave_2_spawn.tres" id="4_ecnxk"]
 [ext_resource type="Script" uid="uid://b1fabufbqkxff" path="res://_Stages/all_spawn_points_stage_1.gd" id="9_x4brg"]
 [ext_resource type="Script" uid="uid://cxqsiu7xer6we" path="res://_Utilities/spawn_manager.gd" id="11_pcajk"]
 [ext_resource type="Texture2D" uid="uid://rhwb8dvnj3sj" path="res://_Assets/StageAssets/TerrainBlock.png" id="12_ftdeg"]
-[ext_resource type="Script" uid="uid://b8achmqiaaxdr" path="res://_Stages/fish_eye_group.gd" id="16_ff8d0"]
-[ext_resource type="Texture2D" uid="uid://cy1cwf65idrg" path="res://_Entities/Player/Bunk_Impact_Link.png" id="16_mljcj"]
+[ext_resource type="Script" uid="uid://b8achmqiaaxdr" path="res://_Stages/Scripts/fish_eye_group.gd" id="16_ff8d0"]
+[ext_resource type="Texture2D" uid="uid://cy1cwf65idrg" path="res://_Entities/Player/Sprites/Bunk_Impact_Link.png" id="16_mljcj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff8d0"]
 shader = ExtResource("3_repuo")
@@ -32,15 +26,6 @@ texture_region_size = Vector2i(3057, 3057)
 [sub_resource type="TileSet" id="TileSet_aqg6t"]
 tile_size = Vector2i(3057, 3057)
 sources/0 = SubResource("TileSetAtlasSource_repuo")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3peph"]
-shader = ExtResource("1_7540x")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btccf"]
-bg_color = Color(0.9143317, 0, 0.3467646, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ihtvp"]
-bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_toeny"]
 size = Vector2(126, 127.04706)
@@ -62,10 +47,9 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(-4663, -2847, -4624, 30
 [node name="Strata_1" type="Node2D" unique_id=899957748]
 script = ExtResource("1_5e7mj")
 
-[node name="FishEyeGroup" type="CanvasGroup" parent="." unique_id=1630343206 node_paths=PackedStringArray("player")]
+[node name="FishEyeGroup" type="CanvasGroup" parent="." unique_id=1630343206]
 material = SubResource("ShaderMaterial_ff8d0")
 script = ExtResource("16_ff8d0")
-player = NodePath("../Player")
 
 [node name="FishEyeTileMapLayer" type="TileMapLayer" parent="FishEyeGroup" unique_id=1728746737]
 tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAD+//7/AAAAAAAAAAD///7/AAAAAAAAAAABAP7/AAAAAAAAAAD9////AAAAAAAAAAD+/wAAAAAAAAAAAAD+////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAD9//7/AAAAAAAAAAD9/wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAD9//3/AAAAAAAAAAD+//3/AAAAAAAAAAD///3/AAAAAAAAAAAAAP3/AAAAAAAAAAACAP3/AAAAAAAAAAABAP3/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAD8/wMAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wEAAAAAAAAAAAD8/wAAAAAAAAAAAAD8////AAAAAAAAAAD8//7/AAAAAAAAAAD8//3/AAAAAAAAAAD8//z/AAAAAAAAAAD+//z/AAAAAAAAAAD9//z/AAAAAAAAAAAAAPz/AAAAAAAAAAD///z/AAAAAAAAAAABAPz/AAAAAAAAAAACAPz/AAAAAAAAAAADAPz/AAAAAAAAAAA=")
@@ -78,74 +62,6 @@ offset_right = 5324.0
 offset_bottom = 3515.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1905801504]
-
-[node name="PixelTrailLayer" type="SubViewportContainer" parent="CanvasLayer" unique_id=539025492]
-material = SubResource("ShaderMaterial_3peph")
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
-script = ExtResource("2_5e7mj")
-
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/PixelTrailLayer" unique_id=1156503288]
-handle_input_locally = false
-render_target_update_mode = 4
-
-[node name="TrailRoot" type="Node2D" parent="CanvasLayer/PixelTrailLayer/SubViewport" unique_id=1565262107 groups=["TrailRoot"]]
-
-[node name="PlayerHUD" type="Control" parent="CanvasLayer" unique_id=2103076650]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="PlayerHealthBar" type="ProgressBar" parent="CanvasLayer/PlayerHUD" unique_id=291018894]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -26.0
-offset_right = 172.0
-grow_vertical = 0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_x4brg")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/background = SubResource("StyleBoxFlat_btccf")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ihtvp")
-value = 100.0
-show_percentage = false
-script = ExtResource("4_ya2xn")
-
-[node name="HealthLabel" type="Label" parent="CanvasLayer/PlayerHUD/PlayerHealthBar" unique_id=1074622987]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -2.0
-offset_bottom = -2.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
-text = "100"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="FPSLabel" type="Label" parent="CanvasLayer/PlayerHUD" unique_id=1446344626]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 38.0
-grow_horizontal = 0
-theme_override_font_sizes/font_size = 48
-script = ExtResource("7_ya2xn")
 
 [node name="SpawnManager" type="Node" parent="." unique_id=1283617633]
 script = ExtResource("11_pcajk")
@@ -167,20 +83,6 @@ position = Vector2(-137, 143)
 
 [node name="SpawnPoint4" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=1946690539]
 position = Vector2(119, 143)
-
-[node name="Player" parent="." unique_id=756180040 instance=ExtResource("6_ftdeg")]
-position = Vector2(204, 105)
-rotation = 1.576594
-max_speed = 1000.0
-knockback_force = 100.0
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1565034792]
-rotation = -1.576594
-zoom = Vector2(0.4, 0.4)
-limit_left = -4800
-limit_top = -3182
-limit_right = 5266
-limit_bottom = 3394
 
 [node name="Borders" type="Node2D" parent="." unique_id=1630218220]
 
@@ -239,3 +141,6 @@ navigation_polygon = SubResource("NavigationPolygon_aqg6t")
 [node name="BunkImpactLink" type="Sprite2D" parent="." unique_id=39723309]
 position = Vector2(-483, 10)
 texture = ExtResource("16_mljcj")
+
+[node name="PlayerSpawnPoint" type="Marker2D" parent="." unique_id=872121675]
+position = Vector2(-36, -29)

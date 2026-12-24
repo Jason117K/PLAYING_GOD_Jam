@@ -11,7 +11,7 @@ extends Node
 @export var projectile_range = 9001
 @export var stun_value := 0.1
 
-var projectile_scene := preload("res://_Entities/Player/player_projectile.tscn")
+var projectile_scene := preload("res://_Entities/Player/Scenes/player_projectile.tscn")
 var bullet_spread_amount     # How far away from aiming bullets can deviate
 var bullet_spread_intensity  # How often that deviation occurs
 

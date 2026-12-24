@@ -86,7 +86,7 @@ func spawn_given_enemies(enemy_type_to_spawn : PackedScene,
 		else:
 			new_enemy.global_position = spawn_locations[x]
 
-		add_child.call_deferred(new_enemy)
+		Global.game_controller.spawn_enemy(new_enemy)
 		
 		
 		

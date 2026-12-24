@@ -2,6 +2,7 @@ extends EnhancedAnimatedSprite2D
 
 @onready var player = get_parent()
 @export var shoot_frame := 7
+@export var debug := false
 var is_shooting := false
 var fire_rate = 500
 
@@ -13,6 +14,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.is_action_pressed("shoot"):
+			if debug:
+				print("Should Shoot")
 			if is_shooting:
 				return
 			else:

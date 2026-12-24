@@ -1,12 +1,13 @@
 extends CanvasGroup
 
-@export var player: Node2D
+var player: Node2D
 
 func _ready() -> void:
 	process_priority = 100
 	# Leave room for sprites to be drawn away from their real position
 	fit_margin = 2000.0
 	clear_margin = 2000.0
+	player = Global.player
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(player):

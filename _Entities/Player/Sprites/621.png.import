@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy1cwf65idrg"
-path="res://.godot/imported/Bunk_Impact_Link.png-4d7b95401dbcbf2e67b1d400d85c0dd2.ctex"
+uid="uid://ctmd50naeqhpy"
+path="res://.godot/imported/621.png-b91ec6433f5e35f068d223a02f26e63e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_Entities/Player/Bunk_Impact_Link.png"
-dest_files=["res://.godot/imported/Bunk_Impact_Link.png-4d7b95401dbcbf2e67b1d400d85c0dd2.ctex"]
+source_file="res://_Entities/Player/Sprites/621.png"
+dest_files=["res://.godot/imported/621.png-b91ec6433f5e35f068d223a02f26e63e.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp8i7bo38rgad"
-path="res://.godot/imported/PileBunker_Attack.png-61562ecc58d93e3f03aa4bb3262ba90b.ctex"
+uid="uid://cy1cwf65idrg"
+path="res://.godot/imported/Bunk_Impact_Link.png-fe87aba23583c50a654614d6ddb3e3ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://_Entities/Player/PileBunker_Attack.png"
-dest_files=["res://.godot/imported/PileBunker_Attack.png-61562ecc58d93e3f03aa4bb3262ba90b.ctex"]
+source_file="res://_Entities/Player/Sprites/Bunk_Impact_Link.png"
+dest_files=["res://.godot/imported/Bunk_Impact_Link.png-fe87aba23583c50a654614d6ddb3e3ad.ctex"]
 
 [params]
 

@@ -1,5 +1,8 @@
 extends Node
 
+var game_controller : GameController
+var game_music_player : AudioStreamPlayer 
+var menu_music_player : AudioStreamPlayer 
 
 var player : CharacterBody2D
 var player_health_bar : ProgressBar

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://5ecph32vef6q"]
 
-[ext_resource type="Script" uid="uid://vojw7r5lkn4w" path="res://_Entities/Player/player_projectile.gd" id="1_8m0q3"]
+[ext_resource type="Script" uid="uid://vojw7r5lkn4w" path="res://_Entities/Player/Scripts/player_projectile.gd" id="1_8m0q3"]
 [ext_resource type="Texture2D" uid="uid://cmb1bh0ufq7nb" path="res://_Entities/Player/Spritesheets/Projectile.png" id="1_vey3j"]
-[ext_resource type="Script" uid="uid://cnenhlky1pt2o" path="res://_Entities/Player/player_proj_sprite.gd" id="3_a7j4h"]
+[ext_resource type="Script" uid="uid://cnenhlky1pt2o" path="res://_Entities/Player/Scripts/player_proj_sprite.gd" id="3_a7j4h"]
 
 [sub_resource type="Shader" id="Shader_a7j4h"]
 code = "shader_type canvas_item;
