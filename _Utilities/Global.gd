@@ -29,7 +29,8 @@ enum Enemy_Types{
 
 signal spawn_enemies(enemy_type_to_spawn : PackedScene, 
 						spawn_locations : Array[Vector2],
-						num_enemies : int)
+						num_enemies : int,
+						awaken : bool)
 
 
 func register_player(new_player : CharacterBody2D)->void:

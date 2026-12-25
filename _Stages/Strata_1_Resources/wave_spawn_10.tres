@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Enemy_Spawn_Threshold" format=3 uid="uid://qxvj8b7iy4u7"]
+
+[ext_resource type="Script" uid="uid://hr678jh1ftaw" path="res://_Utilities/enemy_spawn_threshold.gd" id="1_3rymj"]
+
+[resource]
+script = ExtResource("1_3rymj")
+enemy_types_to_die = Array[int]([3, 1])
+num_enemies_to_die = Array[int]([1, 3])
+metadata/_custom_type_script = "uid://hr678jh1ftaw"

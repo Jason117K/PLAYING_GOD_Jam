@@ -302,6 +302,7 @@ segment_sprites = [NodePath("SegementContainer/Segement_0/AnimSegment"), NodePat
 debug_draw_curve = true
 health = 100.0
 max_health = 100.0
+enemy_type = 3
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("3_yjmio")

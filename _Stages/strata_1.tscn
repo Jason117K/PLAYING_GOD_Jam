@@ -9,8 +9,13 @@
 [ext_resource type="Resource" uid="uid://46iven7tru4b" path="res://_Stages/Strata_1_Resources/wave_4_spawn.tres" id="9_sficf"]
 [ext_resource type="Script" uid="uid://b1fabufbqkxff" path="res://_Stages/all_spawn_points_stage_1.gd" id="9_x4brg"]
 [ext_resource type="Resource" uid="uid://dcnifg1u75p01" path="res://_Stages/Strata_1_Resources/wave_5_spawn.tres" id="10_sficf"]
+[ext_resource type="Resource" uid="uid://bhdicxvxhajit" path="res://_Stages/Strata_1_Resources/wave_6_spawn.tres" id="11_mljcj"]
 [ext_resource type="Script" uid="uid://cxqsiu7xer6we" path="res://_Utilities/spawn_manager.gd" id="11_pcajk"]
+[ext_resource type="Resource" uid="uid://bgo6dc2v8p7tv" path="res://_Stages/Strata_1_Resources/wave_7_spawn.tres" id="12_dn8i1"]
 [ext_resource type="Texture2D" uid="uid://rhwb8dvnj3sj" path="res://_Assets/StageAssets/TerrainBlock.png" id="12_ftdeg"]
+[ext_resource type="Resource" uid="uid://c30w76fhrwqgu" path="res://_Stages/Strata_1_Resources/wave_8_spawn.tres" id="13_yr4g7"]
+[ext_resource type="Resource" uid="uid://bqblxy0mjygdp" path="res://_Stages/Strata_1_Resources/wave_9_spawn.tres" id="14_83gyf"]
+[ext_resource type="Resource" uid="uid://qxvj8b7iy4u7" path="res://_Stages/Strata_1_Resources/wave_spawn_10.tres" id="15_dn8i1"]
 [ext_resource type="Script" uid="uid://b8achmqiaaxdr" path="res://_Stages/Scripts/fish_eye_group.gd" id="16_ff8d0"]
 [ext_resource type="Texture2D" uid="uid://cy1cwf65idrg" path="res://_Entities/Player/Sprites/Bunk_Impact_Link.png" id="16_mljcj"]
 
@@ -68,8 +73,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="SpawnManager" type="Node" parent="." unique_id=1283617633]
 script = ExtResource("11_pcajk")
-debug = true
-all_spawn_thresholds = Array[ExtResource("3_sficf")]([ExtResource("4_ecnxk"), ExtResource("8_ftdeg"), ExtResource("9_sficf"), ExtResource("10_sficf")])
+all_spawn_thresholds = Array[ExtResource("3_sficf")]([ExtResource("4_ecnxk"), ExtResource("8_ftdeg"), ExtResource("9_sficf"), ExtResource("10_sficf"), ExtResource("11_mljcj"), ExtResource("12_dn8i1"), ExtResource("13_yr4g7"), ExtResource("14_83gyf"), ExtResource("15_dn8i1")])
 
 [node name="AllSpawnPoints" type="Node" parent="SpawnManager" unique_id=1537884046 node_paths=PackedStringArray("initial_spider_spawn", "wave_2_spider_spawn_markers")]
 script = ExtResource("9_x4brg")
@@ -148,8 +152,7 @@ position = Vector2(-483, 10)
 texture = ExtResource("16_mljcj")
 
 [node name="PlayerSpawnPoint" type="Marker2D" parent="." unique_id=872121675]
-visible = false
-position = Vector2(-36, -29)
+position = Vector2(-99, 258)
 
 [node name="TerrainBlock" type="Sprite2D" parent="." unique_id=302049331]
 position = Vector2(-401, 185)

@@ -137,9 +137,11 @@ func change_hud_scene(new_hud_uid: String, delete : bool = true, keep_running:bo
 	hud_root.add_child(_current_hud_scene)
 
 #TODO : Should Move to SpawnManager in Systems Maybe
-func spawn_enemy(new_enemy)->void:
-	entity_root.add_child(new_enemy)
-
+func spawn_enemy(new_enemy,awaken)->void:
+	#entity_root.add_child(new_enemy)
+	entity_root.add_child.call_deferred(new_enemy)
+	if awaken:
+		new_enemy.awaken()
 
 func quit_game()->void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
