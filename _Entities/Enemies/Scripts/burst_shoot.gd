@@ -53,7 +53,9 @@ func shoot_projectile(target_position := Vector2(0,0))->void:
 	if debug:
 		print("Enemy Shooting Projectile : ", rounds_shot)
 		print("Projectile Range on State is : ",projectile_range )
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENEMY_PROJECTILE_SHOOT)
 	var projectile = projectile_scene.instantiate()
+	
 	projectile.rotation = enemy.rotation 
 	
 	projectile.velocity = bullet_velocity
@@ -63,7 +65,8 @@ func shoot_projectile(target_position := Vector2(0,0))->void:
 		print("Projectile Range Set to ", projectile.projectile_range)
 	
 	var spawn_pos := projectile_spawn_point.global_position
-	get_tree().current_scene.add_child(projectile)
+	#get_tree().current_scene.add_child(projectile)
+	Global.game_controller.entity_root.add_child(projectile)
 	projectile.global_position = spawn_pos
 	projectile.rotation = (target_position - spawn_pos).angle()
 	

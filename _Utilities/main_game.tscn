@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cvj13rkakvbu7"]
 
 [ext_resource type="Script" uid="uid://dsvqjeky25hk8" path="res://_Utilities/main_game.gd" id="1_ccf0t"]
+[ext_resource type="AudioStream" uid="uid://djyunxo8iop6r" path="res://_Audio/Music/MenuMusic.mp3" id="2_0jexa"]
+[ext_resource type="PackedScene" uid="uid://dk6ii4gg2860h" path="res://_UI/pause_root.tscn" id="2_unw45"]
 
 [node name="GameController" type="Node" unique_id=524276745]
 script = ExtResource("1_ccf0t")
@@ -8,8 +10,12 @@ script = ExtResource("1_ccf0t")
 [node name="Systems" type="Node" parent="." unique_id=2037769627]
 
 [node name="GameMusicPlayer" type="AudioStreamPlayer" parent="Systems" unique_id=109280243]
+bus = &"music"
 
 [node name="MenuMusicPlayer" type="AudioStreamPlayer" parent="Systems" unique_id=2000161674]
+stream = ExtResource("2_0jexa")
+autoplay = true
+bus = &"music"
 
 [node name="World" type="Node2D" parent="." unique_id=286650286]
 process_mode = 1
@@ -21,7 +27,7 @@ process_mode = 1
 [node name="EffectsRoot" type="Node2D" parent="World" unique_id=451133723]
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1241651275]
-process_mode = 1
+process_mode = 3
 layer = 10
 
 [node name="HudRoot" type="Control" parent="HUDLayer" unique_id=723355607]
@@ -37,14 +43,7 @@ mouse_filter = 2
 process_mode = 3
 layer = 20
 
-[node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=1988282891]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="PauseRoot" parent="PauseLayer" unique_id=683997894 instance=ExtResource("2_unw45")]
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=194295151]
 process_mode = 3

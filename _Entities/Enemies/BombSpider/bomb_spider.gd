@@ -34,8 +34,8 @@ func _ready() -> void:
 		#explosion_comp.trigger_explosion()
 
 
-func take_damage(damage : float)->void:
-	health_comp.take_damage(damage)
+func take_damage(damage : float, stun_value := 0.1)->void:
+	health_comp.take_damage(damage,stun_value)
 	if is_priming:
 		pass
 	

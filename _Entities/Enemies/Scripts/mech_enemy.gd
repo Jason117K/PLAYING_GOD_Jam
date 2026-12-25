@@ -77,8 +77,8 @@ func remove_lock_on_reticle()->void:
 	lock_on_sprite.hide()
 
 
-func take_damage(damage : float)->void:
-	health_comp.take_damage(damage)
+func take_damage(damage : float,stun_value := 0.1)->void:
+	health_comp.take_damage(damage,stun_value)
 	
 
 func hit(knockback_source, this_knockback_force_val = knockback_force_val)->void:
@@ -127,6 +127,7 @@ func enter_execution_state()->void:
 	this_FSM.current_state.exit_state("Execute")
 	
 func execute_death()->void:
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
 	Global.player.hide()
 	anim_sprite_comp.hide()
 	death_anim.show()

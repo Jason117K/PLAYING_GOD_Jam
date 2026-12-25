@@ -12,6 +12,7 @@ func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Explode State")
 	enemy.anim_sprite_comp.play(explode_anim_name)
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BOMB_SPIDER_EXPLODE)
 
 
 func update(_delta: float) -> void:

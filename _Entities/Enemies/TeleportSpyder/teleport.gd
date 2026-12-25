@@ -42,6 +42,7 @@ func _on_timer_timeout() -> void:
 		exit_state("Shoot")
 		
 	else:
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENEMY_TELEPORT)
 		teleported = true
 		var result = _find_teleport_position()
 		if result == null:

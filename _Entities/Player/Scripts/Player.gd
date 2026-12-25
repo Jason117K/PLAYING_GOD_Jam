@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var pb_boost_duration = 0.12 
 @export var knockback_duration = 0.12 
 @export var pilebunker_damage := 9
+@export var pilebunker_stun := 20
 @export var debug := false
 
 @export var screen_margin : float = 32.0 
@@ -48,6 +49,7 @@ const MOVE_ANIMS := [
 ]
 
 signal player_knocked_back
+signal pause_game
 
 func _ready() -> void:
 	if debug:
@@ -75,10 +77,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		if event.is_action_pressed("stab"):
 			pile_bunker.play("stab")
+			AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PILEBUNKER_ACTIVATE)
 		if event.is_action_pressed("break_lock_on"):
 			if debug:
 				print("Should Break Lock On")
 			disable_lock_on(lock_on_target)
+		if event.is_action_pressed("pause"):
+			pause_game.emit()
+			
 
 
 func shoot_projectile()->void:
@@ -151,6 +157,10 @@ func get_teleport_area()->CollisionShape2D:
 func get_pb_damage()->float:
 	return pilebunker_damage
 
+
+func get_pb_stun()->float:
+	return pilebunker_stun
+			
 			
 func hit(knockback_source)->void:
 	if not is_instance_valid(knockback_source):

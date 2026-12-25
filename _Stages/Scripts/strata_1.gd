@@ -3,6 +3,10 @@ class_name Strata extends Node2D
 
 @export var debug := false
 
+@onready var intro_music : AudioStream = preload("res://_Audio/Music/godflesh_ascent_intro.ogg")
+@onready var loop_music : AudioStream = preload("res://_Audio/Music/godflesh_ascent_loop.ogg")
+@onready var outro_music : AudioStream = preload("res://_Audio/Music/godflesh_ascent_outro.ogg")
+
 @onready var player_spawn_point : Marker2D = $PlayerSpawnPoint
 
 
@@ -10,7 +14,19 @@ func _ready() -> void:
 	if debug:
 		print("Spawn Initial Enemies")
 	Global.spawn_manager.initial_spawn()
+	
+	Global.menu_music_player.stop()
+	
+	Global.game_music_player.finished.connect(play_looping_music)
+	Global.game_music_player.stream = intro_music
+	Global.game_music_player.play()
 
 
 func get_default_player_spawn()->Vector2:
 	return player_spawn_point.global_position
+
+
+func play_looping_music()->void:
+	Global.game_music_player.stream = loop_music
+	Global.game_music_player.play()
+	

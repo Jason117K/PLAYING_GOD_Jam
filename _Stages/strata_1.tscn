@@ -142,7 +142,7 @@ position = Vector2(0, 0.5352783)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_b4v8e")
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=53000267]
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Borders" unique_id=53000267]
 position = Vector2(27, -9)
 navigation_polygon = SubResource("NavigationPolygon_aqg6t")
 

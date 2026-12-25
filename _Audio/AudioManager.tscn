@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://5xlcueskvbfy"]
+
+[ext_resource type="Script" uid="uid://daatbc40rb7lc" path="res://_Audio/audio_manager.gd" id="1_enj5d"]
+[ext_resource type="Script" uid="uid://dvetau2iulalg" path="res://_Audio/soundEffectSettings.gd" id="2_xfhod"]
+[ext_resource type="AudioStream" uid="uid://dejgms0vqu8y5" path="res://_Audio/SFX/UI_Forward.wav" id="3_vcbqg"]
+[ext_resource type="AudioStream" uid="uid://b8fq678ex11pv" path="res://_Audio/SFX/UI_Back.wav" id="4_ci0tp"]
+[ext_resource type="AudioStream" uid="uid://coh2xa42w7wwx" path="res://_Audio/SFX/Player_Heal.wav" id="5_vcbqg"]
+[ext_resource type="AudioStream" uid="uid://drv2irvt0vba7" path="res://_Audio/SFX/BOMB_SPIDER_EXPLODE.wav" id="6_5d61d"]
+[ext_resource type="AudioStream" uid="uid://c1ts48jo01pbr" path="res://_Audio/SFX/PLAYER_TAKE_DAMAGE.wav" id="7_mn4nw"]
+[ext_resource type="AudioStream" uid="uid://dpjm70u12cnp5" path="res://_Audio/SFX/PLAYER_PROJECTILE_SHOOT.wav" id="8_ltoy2"]
+[ext_resource type="AudioStream" uid="uid://cj6n75dmy31ri" path="res://_Audio/SFX/PLAYER_PROJECTILE_HIT.wav" id="9_6cedb"]
+[ext_resource type="AudioStream" uid="uid://lqwb3qglvhdb" path="res://_Audio/SFX/PILEBUNKER_ACTIVATE.wav" id="10_xlo6d"]
+[ext_resource type="AudioStream" uid="uid://bmcimgcobwqjt" path="res://_Audio/SFX/PILEBUNKER_HIT.wav" id="11_0obcj"]
+[ext_resource type="AudioStream" uid="uid://clr4tlp8avkvg" path="res://_Audio/SFX/ENEMY_SPAWN.wav" id="12_2hig1"]
+[ext_resource type="AudioStream" uid="uid://dxsg647hro6bm" path="res://_Audio/SFX/ENEMY_TELEPORT.wav" id="13_cr0lg"]
+[ext_resource type="AudioStream" uid="uid://cd6uxwrg74cty" path="res://_Audio/SFX/CENTIPEDE_CRAWL.wav" id="14_xtyat"]
+[ext_resource type="AudioStream" uid="uid://bhtod7yboyo4c" path="res://_Audio/SFX/ENEMY_PROJECTILE_SHOOT.wav" id="15_xk1w4"]
+[ext_resource type="AudioStream" uid="uid://cffc257erymlu" path="res://_Audio/SFX/ENEMY_LASER_SHOOT.wav" id="16_yypxa"]
+[ext_resource type="AudioStream" uid="uid://dfqkux3vpek4w" path="res://_Audio/SFX/EXECUTION_SQUELCH.wav" id="17_2uqr0"]
+[ext_resource type="AudioStream" uid="uid://7vhn5j4cvput" path="res://_Audio/SFX/PLAYER_DEATH.wav" id="18_qy5pu"]
+
+[sub_resource type="Resource" id="Resource_8vqqq"]
+script = ExtResource("2_xfhod")
+sound_effect = ExtResource("3_vcbqg")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_l0t33"]
+script = ExtResource("2_xfhod")
+type = 1
+sound_effect = ExtResource("4_ci0tp")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_fa87f"]
+script = ExtResource("2_xfhod")
+type = 2
+sound_effect = ExtResource("5_vcbqg")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_xt4hn"]
+script = ExtResource("2_xfhod")
+type = 3
+sound_effect = ExtResource("6_5d61d")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_63iel"]
+script = ExtResource("2_xfhod")
+limit = 12
+type = 4
+sound_effect = ExtResource("7_mn4nw")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_y2nop"]
+script = ExtResource("2_xfhod")
+limit = 30
+type = 5
+sound_effect = ExtResource("8_ltoy2")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_v61wu"]
+script = ExtResource("2_xfhod")
+type = 6
+sound_effect = ExtResource("9_6cedb")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_g13nd"]
+script = ExtResource("2_xfhod")
+type = 7
+sound_effect = ExtResource("10_xlo6d")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_obtrj"]
+script = ExtResource("2_xfhod")
+type = 8
+sound_effect = ExtResource("11_0obcj")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_ry7jv"]
+script = ExtResource("2_xfhod")
+type = 9
+sound_effect = ExtResource("12_2hig1")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_6wimc"]
+script = ExtResource("2_xfhod")
+type = 10
+sound_effect = ExtResource("13_cr0lg")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_mvb2h"]
+script = ExtResource("2_xfhod")
+type = 11
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_puh5f"]
+script = ExtResource("2_xfhod")
+type = 12
+sound_effect = ExtResource("14_xtyat")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_pomu0"]
+script = ExtResource("2_xfhod")
+limit = 12
+type = 13
+sound_effect = ExtResource("15_xk1w4")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_g125r"]
+script = ExtResource("2_xfhod")
+type = 14
+sound_effect = ExtResource("16_yypxa")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_rvt2w"]
+script = ExtResource("2_xfhod")
+type = 15
+sound_effect = ExtResource("17_2uqr0")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_gi873"]
+script = ExtResource("2_xfhod")
+type = 16
+sound_effect = ExtResource("18_qy5pu")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_bb7tu"]
+script = ExtResource("2_xfhod")
+type = 17
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[node name="AudioManager" type="Node2D" unique_id=1780840615]
+script = ExtResource("1_enj5d")
+sound_effects = Array[ExtResource("2_xfhod")]([SubResource("Resource_8vqqq"), SubResource("Resource_l0t33"), SubResource("Resource_fa87f"), SubResource("Resource_xt4hn"), SubResource("Resource_63iel"), SubResource("Resource_y2nop"), SubResource("Resource_v61wu"), SubResource("Resource_g13nd"), SubResource("Resource_obtrj"), SubResource("Resource_ry7jv"), SubResource("Resource_6wimc"), SubResource("Resource_mvb2h"), SubResource("Resource_puh5f"), SubResource("Resource_pomu0"), SubResource("Resource_g125r"), SubResource("Resource_rvt2w"), SubResource("Resource_gi873"), SubResource("Resource_bb7tu")])

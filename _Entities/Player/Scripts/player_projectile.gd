@@ -29,7 +29,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if debug:
 		print(self, " entered by body ", body)
 	if body.has_method("take_damage"):
-		body.take_damage(damage)
+		body.take_damage(damage,stun_value)
 		queue_free()
 
 
@@ -37,5 +37,5 @@ func _on_area_entered(area: Area2D) -> void:
 	if debug:
 		print(self, " entered by body ", area)
 	if area.has_method("take_damage"):
-		area.take_damage(damage)
+		area.take_damage(damage,stun_value)
 		queue_free()

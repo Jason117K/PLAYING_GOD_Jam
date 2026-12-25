@@ -25,7 +25,10 @@ class_name GameController extends Node
 const PLAYER_SCENE_UID : String = "uid://mt60u7ut4dm8"
 const LEVEL_1_SCENE_UID : String = "uid://cvj08k303miwe"
 const MAIN_MENU_SCENE_UID : String = "uid://ba7jwh8x4kowx"
+const CREDITS_SCENE_UID : String = "uid://yukjg2wbjqs0"
+
 const IN_GAME_HUD_SCENE_UID : String = "uid://ce1ti520l1do8"
+
 
 
 
@@ -48,11 +51,15 @@ func _ready() -> void:
 	Global.game_controller = self
 	Global.game_music_player = game_music_player
 	Global.menu_music_player = menu_music_player
+	pause_root.return_to_main_menu.connect(return_to_main_menu)
 	_init_hud()
 
 func _init_hud()->void:
 	change_hud_scene(MAIN_MENU_SCENE_UID)
 	_current_hud_scene.start_game.connect(start_level_1)
+	_current_hud_scene.quit.connect(quit_game)
+	_current_hud_scene.credits.connect(go_to_credits)
+	_current_hud_scene.options.connect(go_to_options)
 	
 func start_level_1()->void:
 	change_hud_scene(IN_GAME_HUD_SCENE_UID)
@@ -73,9 +80,13 @@ func _init_player()->void:
 	if player == null:
 		push_error("Loaded Player Scene DNE : ", PLAYER_SCENE_UID)
 		return 
-		
+	player.pause_game.connect(pause_game)
 	entity_root.add_child(player)
 
+func pause_game()->void:
+	pause_root.show()
+	get_tree().paused = true 
+	
 
 func change_level_scene(new_scene_uid: String, delete : bool = true, keep_running:bool = false) ->void:
 	if _current_level != null:
@@ -115,8 +126,12 @@ func _place_player_at_level_spawn()->void:
 
 func clear_level_scene()->void:
 	if _current_level != null:
+		print("Clear LEVEL SCENE")
 		_current_level.queue_free()
 		_current_level = null
+	if entity_root.get_children().size() > 0:
+		for child_entity in entity_root.get_children():
+			child_entity.queue_free()
 		
 		
 func _setup_level_camera()->void:
@@ -135,6 +150,22 @@ func change_hud_scene(new_hud_uid: String, delete : bool = true, keep_running:bo
 									new_hud_uid, "PackedScene") as PackedScene
 	_current_hud_scene = new_hud_packed_scene.instantiate()
 	hud_root.add_child(_current_hud_scene)
+	
+	if _current_hud_scene.has_signal("return_to_main_menu"):
+		print("Connect signal for ", _current_hud_scene)
+		_current_hud_scene.return_to_main_menu.connect(return_to_main_menu)
+
+func return_to_main_menu()->void:
+	_init_hud()
+	clear_level_scene()
+
+func go_to_credits()->void:
+	change_hud_scene(CREDITS_SCENE_UID)
+	
+func go_to_options()->void:
+	pass
+	
+
 
 #TODO : Should Move to SpawnManager in Systems Maybe
 func spawn_enemy(new_enemy,awaken)->void:

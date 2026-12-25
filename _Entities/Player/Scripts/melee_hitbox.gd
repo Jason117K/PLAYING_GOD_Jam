@@ -10,7 +10,7 @@ func _on_body_entered(body: Node2D) -> void:
 	player.boost_hit(body)
 	if body.has_method("take_damage"):
 		pile_bunker.hit_successful = true
-		body.take_damage(player.get_pb_damage())
+		body.take_damage(player.get_pb_damage(),player.get_pb_stun())
 		body.hit(player)
 
 #Counters Enemy Attacks

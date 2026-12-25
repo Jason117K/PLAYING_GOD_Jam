@@ -17,6 +17,7 @@ var bullet_spread_intensity  # How often that deviation occurs
 
 
 func shoot_projectile(target_position := Vector2(0,0))->void:
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_PROJECTILE_SHOOT)
 	var projectile = projectile_scene.instantiate()
 	projectile.rotation = player.rotation 
 	projectile.global_position = projectile_spawn_point.global_position
@@ -26,4 +27,5 @@ func shoot_projectile(target_position := Vector2(0,0))->void:
 	projectile.stun_value = stun_value
 	if target_position: 
 		projectile.rotation = (target_position - projectile.global_position).angle()
-	get_tree().current_scene.add_child(projectile)
+	#get_tree().current_scene.add_child(projectile)
+	Global.game_controller.entity_root.add_child(projectile)

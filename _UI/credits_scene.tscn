@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://yukjg2wbjqs0"]
+
+[ext_resource type="Script" uid="uid://dgo4bjjkqrs2h" path="res://_UI/credits_scene.gd" id="1_w243s"]
+[ext_resource type="StyleBox" uid="uid://d1mlk6pxro2la" path="res://_UI/Normal_BLUE_Button.tres" id="2_ojki6"]
+[ext_resource type="StyleBox" uid="uid://dwnqk7v8qb61i" path="res://_UI/Hover_Button.tres" id="3_2aruw"]
+[ext_resource type="StyleBox" uid="uid://mu4p3kmgrex" path="res://_UI/Normal_Button.tres" id="4_d67or"]
+[ext_resource type="StyleBox" uid="uid://cj1c5hvo203q2" path="res://_UI/Pressed_Button.tres" id="5_n7sva"]
+
+[node name="Credits_Scene" type="Control" unique_id=1903314253]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w243s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2110269426]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -99.0
+offset_top = -40.5
+offset_right = 99.0
+offset_bottom = 40.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1083308606]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_ojki6")
+theme_override_styles/focus = ExtResource("3_2aruw")
+text = "Programming : Jason King"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1304108894]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_ojki6")
+theme_override_styles/focus = ExtResource("3_2aruw")
+text = "2D Art : Jason King"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1444583398]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_ojki6")
+theme_override_styles/focus = ExtResource("3_2aruw")
+text = " Blood FX : jasontomlee on Itch.io"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="VBoxContainer" unique_id=862957516]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_ojki6")
+theme_override_styles/focus = ExtResource("3_2aruw")
+text = "SFX : Helton Yan & Beto Bezerra 
+(heltonyan on itch.io)"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="VBoxContainer" unique_id=231935027]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_ojki6")
+theme_override_styles/focus = ExtResource("3_2aruw")
+text = "Music : Zapsplat"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="VBoxContainer" unique_id=42215820]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("4_d67or")
+theme_override_styles/pressed = ExtResource("5_n7sva")
+theme_override_styles/hover = ExtResource("3_2aruw")
+text = "BACK"
+
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

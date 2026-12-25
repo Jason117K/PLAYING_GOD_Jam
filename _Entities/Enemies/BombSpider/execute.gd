@@ -5,13 +5,13 @@ extends State
 
 
 
-var flipped := false 
+var flipped := true 
 
 func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Execute State")
 	blink_timer.start()
-	enemy.anim_sprite_comp.set_new_base_color(Color.WHITE)
+	enemy.anim_sprite_comp.set_new_base_color(Color.RED)
 	enemy.play_execution = true 
 
 func update(_delta: float) -> void:

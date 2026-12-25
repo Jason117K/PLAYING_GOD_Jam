@@ -5,14 +5,14 @@ extends Area2D
 var contact_damage : float 
 var this_knockback_force_val : float
 
-signal segment_take_damage(damage : float)
+signal segment_take_damage(damage : float, stun_amount : float)
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	set_collision_mask_value(1,true)
 
-func take_damage(damage)->void:
-	segment_take_damage.emit(damage)
+func take_damage(damage,stun_value := 0.1)->void:
+	segment_take_damage.emit(damage,stun_value)
 	
 func get_damage()->float:
 	return contact_damage
