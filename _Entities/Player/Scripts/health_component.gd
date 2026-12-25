@@ -6,6 +6,7 @@ signal health_depleted
 
 @export var max_health : int = 100
 @export var feeding_fill_color := Color(0.75, 0.05, 0.05)
+@export var is_invulnerable := false
 
 @onready var health : int = max_health
 
@@ -19,6 +20,8 @@ func setup_health(new_health_bar:ProgressBar) -> void:
 
 
 func take_damage(dmg_amount : int)->void:
+	if is_invulnerable:
+		return
 	if health <= 0:
 		return
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_TAKE_DAMAGE)

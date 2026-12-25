@@ -20,6 +20,8 @@ extends CharacterBody2D
 @onready var teleport_area : CollisionShape2D = $TeleportArea/TeleportCollision
 @onready var health_comp : PlayerHealthComp = $HealthComponent
 @onready var lock_on_area : Area2D = $LockOnArea
+@onready var pilebunker_hitbox : Area2D = $PB_Hitbox
+#@onready var 
 
 const SIDEWAYS := &"sideways"
 const DOWN := &"down"
@@ -35,6 +37,7 @@ var is_lock_on := false
 var lock_on_target
 var will_boost_dash := false
 var knockback_direction : Vector2
+var is_executing := false
 
 
 const MOVE_ANIMS := [
@@ -59,6 +62,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_executing:
+		return 
 	if event is InputEventMouseButton:
 		var all_enemies_in_lock_on_range = lock_on_area.get_overlapping_bodies()
 		if debug:
@@ -95,6 +100,8 @@ func shoot_projectile()->void:
 	
 		
 func _physics_process(delta: float) -> void:
+	if is_executing:
+		return
 	dash_cooldown_left = maxf(dash_cooldown_left - delta, 0.0)
 	if !is_lock_on:
 		look_at(get_global_mouse_position())
@@ -106,6 +113,7 @@ func _physics_process(delta: float) -> void:
 				
 	if knockback_active && knockback_timer > 0.0:
 		velocity = knockback
+		print("KNOCKBACK IS ACTIVE MOVE AND SLIDE")
 		move_and_slide()
 		knockback_timer -= delta 
 		if knockback_timer <= 0.0:
@@ -212,3 +220,21 @@ func _is_on_screen(point: Vector2) -> bool:
 
 func heal()->void:
 	health_comp.heal_from_execution()
+
+
+func start_execution()->void:
+	#pilebunker_hitbox.call_deferred("set_monitoring",false)
+	#pilebunker_hitbox.call_deferred("set_monitorable",false)
+	hide()
+	is_executing = true 
+	print("PLAYER IS EXECUTING IS TRUE")
+	#pilebunker_hitbox.monitoring = false
+	#pilebunker_hitbox.monitoring.call_deferred(false)
+	
+	
+func finish_execution()->void:
+	show()
+	heal()
+	is_executing = false
+	pilebunker_hitbox.monitoring = true
+	

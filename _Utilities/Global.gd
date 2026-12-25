@@ -44,9 +44,19 @@ func register_enemy(new_enemy : CharacterBody2D)->void:
 	new_enemy.lock_on_requested.connect(player.lock_on_to_enemy)
 	new_enemy.break_lock_on.connect(player.disable_lock_on)
 	new_enemy.player = player
+	new_enemy.is_being_executed.connect(execution_started)
+	new_enemy.execution_finished.connect(execution_finished)
 	
 	spawn_manager.add_enemy(new_enemy)
 
+
+func execution_started()->void:
+	player.start_execution()
+
+
+func execution_finished()->void:
+	player.finish_execution()
+	
 
 func register_player_health_bar(new_health_bar : ProgressBar)->void:
 	player_health_bar = new_health_bar

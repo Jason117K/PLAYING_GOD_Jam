@@ -1,6 +1,7 @@
 extends Node
 
 @export var debug := false 
+@export var is_invulnerable := false
 
 @onready var enemy_root = get_parent()
 
@@ -25,6 +26,8 @@ func set_execution_threshold()->void:
 
 
 func take_damage(damage : float, stun_to_add : float = 0.1)->void:
+	if is_invulnerable:
+		return
 	if stun_to_add < 10: #Must be projectile
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_PROJECTILE_HIT)
 	else:

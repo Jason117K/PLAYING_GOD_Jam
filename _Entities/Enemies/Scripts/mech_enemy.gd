@@ -33,7 +33,8 @@ var knockback_active : bool = false
 signal this_enemy_died(dead_enemy : CharacterBody2D)
 signal lock_on_requested(requesting_enemy : CharacterBody2D)
 signal break_lock_on(requesting_enemy : CharacterBody2D)
-
+signal is_being_executed
+signal execution_finished
 
 func _ready() -> void:
 	Global.register_enemy(self)
@@ -80,7 +81,9 @@ func remove_lock_on_reticle()->void:
 func take_damage(damage : float,stun_value := 0.1)->void:
 	health_comp.take_damage(damage,stun_value)
 	
-
+func get_health()->float: 
+	return health_comp.health
+	
 func hit(knockback_source, this_knockback_force_val = knockback_force_val)->void:
 	if not is_instance_valid(knockback_source):
 		return
@@ -98,6 +101,8 @@ func apply_knockback(direction : Vector2, force : float, current_knockback_durat
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if Global.player.is_executing:
+		return 
 	if event is InputEventMouseButton && event.is_pressed():
 		if event.is_action_pressed("lock_on"):
 			lock_on_requested.emit(self)
@@ -128,7 +133,8 @@ func enter_execution_state()->void:
 	
 func execute_death()->void:
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
-	Global.player.hide()
+	health_comp.is_invulnerable = true 
+	is_being_executed.emit()
 	anim_sprite_comp.hide()
 	death_anim.show()
 	death_anim.animation_finished.connect(finish_execute_death)
@@ -136,8 +142,8 @@ func execute_death()->void:
 
 
 func finish_execute_death()->void:
-	Global.player.show()
-	Global.player.heal()
+	execution_finished.emit()
+	#Global.player.heal()
 	die()
 	
 	

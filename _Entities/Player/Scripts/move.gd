@@ -12,11 +12,13 @@ func enter() -> void:
 	# Play idle animation here
 
 func update(_delta: float) -> void:
-
+	if player.is_executing:
+		return 
 	if Input.is_action_just_pressed("dash"):
 		if debug:
 			print("Hit the Dash Key In Move")
 		if player.dash_cooldown_left <= 0.0:
+		
 			transition("Dash")
 			return
 			
@@ -35,7 +37,7 @@ func update(_delta: float) -> void:
 		var collision = player.get_slide_collision(i)
 		var collider = collision.get_collider()
 		#Won't Work With Areas
-		if collider and collider.is_in_group("ContactDMG"):
+		if collider and collider.is_in_group("ContactDMG") and !player.is_executing:
 			if debug:
 				print("Player Made Contact With : ",collider)
 			player.hit(collider)
@@ -45,6 +47,7 @@ func update(_delta: float) -> void:
 
 			
 	if input == Vector2.ZERO:
+		print(" Player Should go to IDLE State ")
 		transition_to_idle()
 	else:
 		player.facing = input.normalized()

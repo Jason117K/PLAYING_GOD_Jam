@@ -4,11 +4,13 @@ extends State
 
 func enter() -> void:
 	pass
-	#print("Entering Idle State ", player )
+	print("Entering Idle State ", player )
 	# Play idle animation here
 
 func update(_delta: float) -> void:
-	
+	#print("Player Position in IDLE STATE is ", player.global_position)
+	if player.is_executing:
+		return 
 	if Input.is_action_just_pressed("dash"):
 		if debug:
 			print("Hit the Dash Key In Idle")

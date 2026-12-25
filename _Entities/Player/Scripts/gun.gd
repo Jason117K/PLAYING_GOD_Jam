@@ -13,6 +13,8 @@ func _ready() -> void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
+	if player.is_executing:
+		return 
 	if event is InputEventMouseButton:
 		if event.is_action_pressed("shoot"):
 			if debug:

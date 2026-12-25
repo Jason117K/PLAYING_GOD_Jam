@@ -85,6 +85,8 @@ var is_lunging := false
 var lunge_point : Vector2 
 var last_known_player_location : Vector2
 
+var walk_sfx : AudioStreamPlayer2D
+
 func _ready() -> void:
 	super()
 	_curve.bake_interval = curve_bake_interval
@@ -124,7 +126,19 @@ func _initialize_boss() -> void:
 		reset_trail_behind_head()
 		if not straight_right_test:
 			_start_follow_player()
+	start_walk_sfx_loop()
 
+func start_walk_sfx_loop()->void:
+	
+	walk_sfx = AudioManager.create_return_2d_audio_at_location(self.global_position,
+							SoundEffect.SOUND_EFFECT_TYPE.CENTIPEDE_CRAWL)
+	walk_sfx.finished.connect(continue_walk_sfx_loop)
+
+func continue_walk_sfx_loop()->void:
+	walk_sfx = AudioManager.create_return_2d_audio_at_location(self.global_position,
+							SoundEffect.SOUND_EFFECT_TYPE.CENTIPEDE_CRAWL)
+	pass
+	
 
 func _physics_process(delta: float) -> void:
 	_debug_frame_counter += 1

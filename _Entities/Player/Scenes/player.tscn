@@ -605,6 +605,7 @@ pb_boost_force_val = 300.0
 pb_boost_duration = 0.5
 knockback_duration = 0.2
 pilebunker_damage = 75
+debug = true
 screen_margin = -16.0
 
 [node name="Body_Sprite" type="AnimatedSprite2D" parent="." unique_id=1212149004]
@@ -647,6 +648,7 @@ monitoring = false
 monitorable = false
 script = ExtResource("6_hjed7")
 pile_bunker = NodePath("../PileBunker")
+debug = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PB_Hitbox" unique_id=159979183]
 position = Vector2(25, -4)
@@ -674,10 +676,12 @@ metadata/_custom_type_script = "uid://doejhfgthu4ky"
 
 [node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=1201000137]
 script = ExtResource("3_n0iyb")
+debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Move" type="Node" parent="FiniteStateMachine" unique_id=1799660854]
 script = ExtResource("4_8s5it")
+debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Dash" type="Node" parent="FiniteStateMachine" unique_id=145286572]
@@ -685,6 +689,7 @@ script = ExtResource("5_bq2wx")
 dash_distance = 525.0
 dash_time = 0.15000000000000002
 dash_cooldown = 0.7
+boost_dash = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=272598902]

@@ -22,7 +22,7 @@ enum SOUND_EFFECT_TYPE {
 	ENEMY_LASER_SHOOT,
 	EXECUTION_SQUELCH,
 	PLAYER_DEATH,
-	PLAYER_VICTORY,	
+	PLAYER_VICTORY,
 }
 
 @export_range(0, 40) var limit: int = 5 ## Maximum number of this SoundEffect to play simultaneously before culled.
