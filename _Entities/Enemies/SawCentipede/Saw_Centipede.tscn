@@ -13,9 +13,11 @@
 [ext_resource type="Script" uid="uid://b2scbqbhvnasp" path="res://_Entities/Enemies/SawCentipede/hunt.gd" id="13_o8v61"]
 [ext_resource type="Texture2D" uid="uid://brq22po4xfp6i" path="res://_Entities/Enemies/HealthBars/BigHealthBarUnder.png" id="13_rx0ot"]
 [ext_resource type="Texture2D" uid="uid://ce04uf225iovj" path="res://_Entities/Enemies/HealthBars/BigHealthBarOver.png" id="14_hykg3"]
+[ext_resource type="Script" uid="uid://lfwydjqqo0k2" path="res://_Entities/Enemies/BombSpider/execute.gd" id="14_lfyc8"]
 [ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="15_iw3x7"]
 [ext_resource type="Texture2D" uid="uid://deeynqlty166m" path="res://_Entities/Enemies/SawCentipede/Centipede_Split-Sheet.png" id="16_edc4l"]
 [ext_resource type="Script" uid="uid://bxf40e4r3hdqi" path="res://_Entities/Enemies/SawCentipede/segement_area.gd" id="16_o8v61"]
+[ext_resource type="Texture2D" uid="uid://c86fr1p1b5iii" path="res://_Entities/Enemies/SawCentipede/Centipede_Execution-Sheet.png" id="18_edc4l"]
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_1tdg6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
@@ -196,6 +198,91 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfyc8"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(0, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgbi7"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(139, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo7xw"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(278, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjmio"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(417, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv2a3"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(556, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5akg"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(695, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m3sn"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(834, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xq2v"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(973, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51vle"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(1112, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87n78"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(1251, 0, 139, 292)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6wwj"]
+atlas = ExtResource("18_edc4l")
+region = Rect2(1390, 0, 139, 292)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_edc4l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfyc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgbi7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xo7xw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjmio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv2a3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5akg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8m3sn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xq2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51vle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87n78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6wwj")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="Saw_Centipede" type="CharacterBody2D" unique_id=1430921197 node_paths=PackedStringArray("all_hurtboxes", "head", "nav_agent", "segments_container", "head_sprite", "segment_sprites") groups=["ContactDMG"]]
 z_index = 1
 material = SubResource("ShaderMaterial_ebrqp")
@@ -284,6 +371,13 @@ one_shot = true
 script = ExtResource("13_edc4l")
 lunge_speed = 900.0
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Execute" type="Node" parent="FiniteStateMachine" unique_id=1222350748]
+script = ExtResource("14_lfyc8")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="BlinkTimer" type="Timer" parent="FiniteStateMachine/Execute" unique_id=1703782474]
+wait_time = 0.5
 
 [node name="SegementContainer" type="Node2D" parent="." unique_id=548943416]
 
@@ -484,5 +578,12 @@ shape = SubResource("RectangleShape2D_aqg6t")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=442448432]
 
+[node name="Death" type="AnimatedSprite2D" parent="." unique_id=406742037]
+position = Vector2(-9, -2)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_edc4l")
+frame_progress = 0.5555522
+
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/Execute/BlinkTimer" to="FiniteStateMachine/Execute" method="_on_blink_timer_timeout"]

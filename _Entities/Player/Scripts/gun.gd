@@ -3,6 +3,7 @@ extends EnhancedAnimatedSprite2D
 @onready var player = get_parent()
 @export var shoot_frame := 7
 @export var debug := false
+
 var is_shooting := false
 var fire_rate = 500
 

@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://b44o2nexwciwx" path="res://_Entities/Enemies/TeleportSpyder/teleport.gd" id="11_obtrj"]
 [ext_resource type="Script" uid="uid://b2jv71ov3pdqf" path="res://_Entities/Enemies/Scripts/idle.gd" id="12_ry7jv"]
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="13_6wimc"]
+[ext_resource type="Script" uid="uid://lfwydjqqo0k2" path="res://_Entities/Enemies/BombSpider/execute.gd" id="14_8vqqq"]
+[ext_resource type="Texture2D" uid="uid://c0lkovurgjuhc" path="res://_Entities/Enemies/TeleportSpyder/Spydyr_Execution-Sheet.png" id="14_k13ou"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
 size = Vector2(33, 37)
@@ -186,6 +188,84 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vqqq"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(0, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0t33"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(146, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fa87f"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(292, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xt4hn"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(438, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63iel"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(584, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2nop"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(730, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v61wu"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(876, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g13nd"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(1022, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obtrj"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(1168, 0, 146, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry7jv"]
+atlas = ExtResource("14_k13ou")
+region = Rect2(1314, 0, 146, 112)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g8cve"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_8vqqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0t33")
+}, {
+"duration": 0.75,
+"texture": SubResource("AtlasTexture_fa87f")
+}, {
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_xt4hn")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_63iel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2nop")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_v61wu")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_g13nd")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_obtrj")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_ry7jv")
+}],
+"loop": 0,
+"name": &"execution",
+"speed": 5.0
+}]
+
 [node name="SpyderMT" type="CharacterBody2D" unique_id=1430921197 groups=["ContactDMG", "Enemy"]]
 z_index = 1
 collision_layer = 16
@@ -194,7 +274,6 @@ input_pickable = true
 script = ExtResource("1_g8cve")
 health = 100.0
 max_health = 100.0
-debug = true
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("2_k13ou")
@@ -272,7 +351,24 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 wait_time = 5.0
 one_shot = true
 
+[node name="Execute" type="Node" parent="FiniteStateMachine" unique_id=924907979]
+script = ExtResource("14_8vqqq")
+debug = true
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="BlinkTimer" type="Timer" parent="FiniteStateMachine/Execute" unique_id=109379455]
+wait_time = 0.5
+
+[node name="Death" type="AnimatedSprite2D" parent="." unique_id=1588404256]
+position = Vector2(4, 7)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_g8cve")
+animation = &"execution"
+frame = 4
+frame_progress = 0.36889604
+
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="FiniteStateMachine/Shoot/BurstDelay" to="FiniteStateMachine/Shoot" method="_on_burst_delay_timeout"]
 [connection signal="timeout" from="FiniteStateMachine/Teleport/Timer" to="FiniteStateMachine/Teleport" method="_on_timer_timeout"]
 [connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/Execute/BlinkTimer" to="FiniteStateMachine/Execute" method="_on_blink_timer_timeout"]

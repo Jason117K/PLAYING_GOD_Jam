@@ -198,3 +198,7 @@ func _is_on_screen(point: Vector2) -> bool:
 	var screen_pos := viewport.get_canvas_transform() * point
 	var screen_rect := viewport.get_visible_rect().grow(-screen_margin)
 	return screen_rect.has_point(screen_pos)
+
+
+func heal()->void:
+	health_comp.heal_from_execution()

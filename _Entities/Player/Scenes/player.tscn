@@ -663,6 +663,7 @@ new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 
 [node name="ShootComponent" type="Node" parent="." unique_id=1940815436]
 script = ExtResource("11_hjed7")
+damage = 10
 bullet_velocity = 1500
 stun_value = 0.14
 

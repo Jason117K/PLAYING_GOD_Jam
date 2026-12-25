@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://b44o2nexwciwx" path="res://_Entities/Enemies/TeleportSpyder/teleport.gd" id="18_cyliy"]
 [ext_resource type="Script" uid="uid://ba7ixcy7iv38w" path="res://_Entities/Enemies/LaserDragonfly/laser_shoot.gd" id="19_6lns4"]
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_slocu"]
+[ext_resource type="Texture2D" uid="uid://c73xkyvqgd8g8" path="res://_Entities/Enemies/LaserDragonfly/Dragonfly_Execution-Sheet.png" id="21_aaipj"]
+[ext_resource type="Script" uid="uid://lfwydjqqo0k2" path="res://_Entities/Enemies/BombSpider/execute.gd" id="21_sktou"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
 shader = ExtResource("1_opy87")
@@ -404,6 +406,91 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sktou"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(0, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bknq"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(371, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ka0pb"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(742, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llni4"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(1113, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5jve"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(1484, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ooto"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(1855, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tp41j"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(2226, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g3w1"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(2597, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uoi6g"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(2968, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yek84"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(3339, 0, 371, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72o6p"]
+atlas = ExtResource("21_aaipj")
+region = Rect2(3710, 0, 371, 439)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gpkjb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sktou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8bknq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ka0pb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llni4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5jve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ooto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tp41j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g3w1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uoi6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yek84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72o6p")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="Laser_Dragonfly" type="CharacterBody2D" unique_id=1430921197 groups=["ContactDMG"]]
 z_index = 1
 material = SubResource("ShaderMaterial_ebrqp")
@@ -558,6 +645,20 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 wait_time = 5.0
 one_shot = true
 
+[node name="Execute" type="Node" parent="FiniteStateMachine" unique_id=597733512]
+script = ExtResource("21_sktou")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="BlinkTimer" type="Timer" parent="FiniteStateMachine/Execute" unique_id=1021993773]
+wait_time = 0.5
+
+[node name="Death" type="AnimatedSprite2D" parent="." unique_id=91231592]
+position = Vector2(-19, -105)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_gpkjb")
+frame = 1
+frame_progress = 0.8003307
+
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="FiniteStateMachine/Shoot" method="_on_animated_sprite_2d_frame_changed"]
 [connection signal="animation_finished" from="AnimatedSprite2D/Laser" to="FiniteStateMachine/Shoot" method="_on_laser_animation_finished"]
@@ -566,3 +667,4 @@ one_shot = true
 [connection signal="timeout" from="FiniteStateMachine/Teleport/Timer" to="FiniteStateMachine/Teleport" method="_on_timer_timeout"]
 [connection signal="timeout" from="FiniteStateMachine/Shoot/HoldLaserTimer" to="FiniteStateMachine/Shoot" method="_on_hold_laser_timer_timeout"]
 [connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]
+[connection signal="timeout" from="FiniteStateMachine/Execute/BlinkTimer" to="FiniteStateMachine/Execute" method="_on_blink_timer_timeout"]

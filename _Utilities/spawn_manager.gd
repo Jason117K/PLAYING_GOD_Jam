@@ -23,9 +23,9 @@ func initial_spawn()->void:
 		print(spawn_points_container.initial_spider_spawn)
 		print(2)
 		print("----------------")
-	Global.spawn_enemies.emit(Global.saw_centipede_scene,
+	Global.spawn_enemies.emit(Global.teleport_spyder_scene,
 								spawn_points_container.initial_spider_spawn,
-								1)
+								2)
 
 
 func setup_threshold_spawn_locations()->void:

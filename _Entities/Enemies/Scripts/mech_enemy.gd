@@ -2,6 +2,7 @@ class_name MechEnemy extends CharacterBody2D
 
 
 @export var health : float = 10
+@export var execute_threshold_percent := 0.25
 @export var max_health : float = 10
 @export var knockback_force_val = 150.0
 @export var knockback_duration = 0.12 
@@ -16,6 +17,12 @@ class_name MechEnemy extends CharacterBody2D
 @onready var health_bar :TextureProgressBar = $EnemyHealthBar
 @onready var fsm := $FiniteStateMachine
 @onready var anim_sprite_comp : EnhancedAnimatedSprite2D = $AnimatedSprite2D
+@onready var execute_threshold := max_health * execute_threshold_percent
+@onready var execute_comp := $FiniteStateMachine/Execute
+@onready var this_FSM :FiniteStateMachine = $FiniteStateMachine
+@onready var death_anim : AnimatedSprite2D = $Death
+@onready var play_execution := false 
+var hurtbox_collision_shape : CollisionShape2D
 
 var player
 var knockback : Vector2 = Vector2.ZERO
@@ -32,8 +39,17 @@ func _ready() -> void:
 	Global.register_enemy(self)
 	lock_on_sprite.visibility_changed.connect(adjust_health_bar_visibility)
 	lock_on_sprite.hide()
+	health_comp.execution_ready.connect(enter_execution_state)
 	
 	health_comp.health_bar = health_bar
+	death_anim.hide()
+	death_anim.play()
+	health_comp.set_execution_threshold()
+	
+	if self.enemy_type != Global.Enemy_Types.SAW_CENTIPEDE:
+		hurtbox_collision_shape = $HurtboxComp
+	else:
+		hurtbox_collision_shape = $HeadSprite/HeadSprite2/HurtboxArea/CollisionShape2D
 	
 func adjust_health_bar_visibility()->void:
 	health_bar.visible = lock_on_sprite.visible
@@ -47,6 +63,10 @@ func _physics_process(delta: float) -> void:
 		if knockback_timer <= 0.0:
 			knockback = Vector2.ZERO
 			knockback_active = false
+
+
+func get_hurtbox_collision()->CollisionShape2D:
+	return hurtbox_collision_shape 
 
 
 func add_lock_on_reticle()->void:
@@ -65,7 +85,8 @@ func hit(knockback_source, this_knockback_force_val = knockback_force_val)->void
 	if not is_instance_valid(knockback_source):
 		return
 	var knockback_direction = (knockback_source.global_position - global_position).normalized()
-	apply_knockback(-1 * knockback_direction, this_knockback_force_val, knockback_duration)
+	if this_knockback_force_val != null:
+		apply_knockback(-1 * knockback_direction, this_knockback_force_val, knockback_duration)
 
 
 func apply_knockback(direction : Vector2, force : float, current_knockback_duration:float)->void:
@@ -102,6 +123,23 @@ func reset_stun()->void:
 	stun_amount = 0.0
 	anim_sprite_comp.set_new_base_color(anim_sprite_comp.original_base_color)
 
+func enter_execution_state()->void:
+	this_FSM.current_state.exit_state("Execute")
+	
+func execute_death()->void:
+	Global.player.hide()
+	anim_sprite_comp.hide()
+	death_anim.show()
+	death_anim.animation_finished.connect(finish_execute_death)
+	death_anim.play()
+
+
+func finish_execute_death()->void:
+	Global.player.show()
+	Global.player.heal()
+	die()
+	
+	
 
 func die()->void:
 	break_lock_on.emit(self)
