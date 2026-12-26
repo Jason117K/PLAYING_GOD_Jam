@@ -27,6 +27,8 @@ const LEVEL_1_SCENE_UID : String = "uid://cvj08k303miwe"
 const MAIN_MENU_SCENE_UID : String = "uid://ba7jwh8x4kowx"
 const CREDITS_SCENE_UID : String = "uid://yukjg2wbjqs0"
 const CONTROLS_SCENE_UID : String = "uid://bhg423g1q718d"
+const OPTIONS_SCENE_UID : String = "uid://b2jp425hjyeqf"
+
 
 const IN_GAME_HUD_SCENE_UID : String = "uid://ce1ti520l1do8"
 
@@ -52,6 +54,7 @@ var new_level_packed_scene : PackedScene
 
 
 func _ready() -> void:
+	AudioSettings.apply_saved()
 	Global.game_controller = self
 	Global.game_music_player = game_music_player
 	Global.menu_music_player = menu_music_player
@@ -171,7 +174,7 @@ func go_to_credits()->void:
 	change_hud_scene(CREDITS_SCENE_UID)
 	
 func go_to_options()->void:
-	pass
+	change_hud_scene(OPTIONS_SCENE_UID)
 	
 func go_to_controls()->void:
 	change_hud_scene(CONTROLS_SCENE_UID)

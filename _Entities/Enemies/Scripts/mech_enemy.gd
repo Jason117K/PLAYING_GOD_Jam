@@ -1,5 +1,6 @@
 class_name MechEnemy extends CharacterBody2D
 
+@warning_ignore("unused_private_class_variable")
 @onready var _spawn_glitch: SpawnGlitch = $SpawnGlitch
 @export var blood_profile: BloodProfile
 @export var health : float = 10
