@@ -40,6 +40,7 @@ func splatter(hit_position: Vector2, direction: Vector2, profile: BloodProfile) 
 
 func stain(point: Vector2, stain_texture: Texture2D, color: Color) -> void:
 	var size := Vector2i(stain_texture.get_size())
+	@warning_ignore("integer_division")
 	var corner := Vector2i(to_local(point).round()) - size / 2
 	_canvas.blit_rect(Rect2i(corner, size), stain_texture, color)
 

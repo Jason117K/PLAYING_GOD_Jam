@@ -275,14 +275,13 @@ input_pickable = true
 script = ExtResource("1_g8cve")
 blood_profile = ExtResource("2_l0t33")
 health = 100.0
-execute_threshold_percent = 0.9
+execute_threshold_percent = 0.1
 max_health = 100.0
 knockback_duration = 0.2
 stun_threshold = 10.0
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("2_k13ou")
-debug = true
 
 [node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1929287173]
 position = Vector2(-0.5, 0.5)
@@ -295,6 +294,7 @@ rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_aqg6t")
 animation = &"shoot"
 script = ExtResource("4_l0t33")
+new_base_color = Color(0.003921569, 1, 1, 1)
 
 [node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
 material = SubResource("ShaderMaterial_6sa5f")
@@ -364,6 +364,7 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 wait_time = 0.5
 
 [node name="Death" type="AnimatedSprite2D" parent="." unique_id=1588404256]
+visible = false
 position = Vector2(4, 7)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_g8cve")

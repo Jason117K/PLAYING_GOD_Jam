@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="1_byfta"]
 [ext_resource type="Script" uid="uid://06hdyl31eeu2" path="res://_Entities/Enemies/BombSpider/bomb_spider.gd" id="2_j3rdf"]
 [ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="3_r3b1b"]
+[ext_resource type="Resource" uid="uid://c4ds3t3676fp2" path="res://_Assets/Resources/gun_blood.tres" id="3_r8uj2"]
 [ext_resource type="Texture2D" uid="uid://c05u3i2hh3i80" path="res://_Entities/Enemies/BombSpider/OrbWeaver-Sheet.png" id="4_j3rdf"]
 [ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="5_ikq8r"]
 [ext_resource type="Texture2D" uid="uid://cfqsmppq3cbp6" path="res://_Entities/Enemies/FX/GiantLockOn.png" id="6_j0uim"]
@@ -425,6 +426,7 @@ collision_mask = 0
 input_pickable = true
 script = ExtResource("2_j3rdf")
 extreme_knockback_force_val = 5000.0
+blood_profile = ExtResource("3_r8uj2")
 health = 500.0
 max_health = 500.0
 enemy_type = 2

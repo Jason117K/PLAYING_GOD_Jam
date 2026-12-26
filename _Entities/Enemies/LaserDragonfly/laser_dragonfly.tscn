@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="1_opy87"]
 [ext_resource type="Script" uid="uid://bd3758b8lyhkt" path="res://_Entities/Enemies/LaserDragonfly/laser_dragonfly.gd" id="2_aaipj"]
+[ext_resource type="Resource" uid="uid://c4ds3t3676fp2" path="res://_Assets/Resources/gun_blood.tres" id="3_8bknq"]
 [ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="3_sktou"]
 [ext_resource type="Texture2D" uid="uid://drwm1n48js8bk" path="res://_Entities/Enemies/LaserDragonfly/Dragonfly-Sheet.png" id="4_8bknq"]
 [ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="5_ka0pb"]
@@ -498,6 +499,7 @@ collision_layer = 16
 collision_mask = 0
 input_pickable = true
 script = ExtResource("2_aaipj")
+blood_profile = ExtResource("3_8bknq")
 health = 200.0
 max_health = 200.0
 enemy_type = 1

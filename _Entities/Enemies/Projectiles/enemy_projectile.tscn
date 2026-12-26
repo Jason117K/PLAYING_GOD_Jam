@@ -58,6 +58,7 @@ rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_aqg6t")
 animation = &"new_animation"
 script = ExtResource("5_2ddof")
+new_base_color = Color(0.003921569, 1, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1843760538]
 position = Vector2(5, -0.5)

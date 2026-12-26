@@ -109,6 +109,7 @@ position = Vector2(-10, -0.5)
 scale = Vector2(2, 1)
 sprite_frames = SubResource("SpriteFrames_ff8d0")
 script = ExtResource("3_shkf5")
+new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
 
 [node name="DisableHitbox" type="Timer" parent="." unique_id=1902590014]

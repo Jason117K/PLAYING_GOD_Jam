@@ -22,7 +22,8 @@ func enemy_died(dead_enemy_position : int)->void:
 		print("Enemy Died and pos is ", dead_enemy_position)
 		
 	num_enemies_to_die[dead_enemy_position] -= 1
-	print("num_enemies_to_die[dead_enemy_position] is ",num_enemies_to_die[dead_enemy_position])
+	if debug:
+		print("num_enemies_to_die[dead_enemy_position] is ",num_enemies_to_die[dead_enemy_position])
 	if num_enemies_to_die[dead_enemy_position] <= 0:
 		sets_of_dead_enemies += 1 
 		if sets_of_dead_enemies >= num_enemies_to_die.size():

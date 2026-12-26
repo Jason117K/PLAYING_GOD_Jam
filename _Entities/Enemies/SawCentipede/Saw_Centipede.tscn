@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="1_rgbi7"]
 [ext_resource type="Script" uid="uid://buka56hhkjhjx" path="res://_Entities/Enemies/SawCentipede/saw_centipede.gd" id="2_rgbi7"]
+[ext_resource type="Resource" uid="uid://c4ds3t3676fp2" path="res://_Assets/Resources/gun_blood.tres" id="3_rgbi7"]
 [ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="3_yjmio"]
 [ext_resource type="Texture2D" uid="uid://drwm1n48js8bk" path="res://_Entities/Enemies/LaserDragonfly/Dragonfly-Sheet.png" id="4_syo2e"]
 [ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="5_r5akg"]
@@ -299,7 +300,7 @@ base_speed = 300.0
 attack_weave_amplitude = 0.1
 head_sprite = NodePath("HeadSprite")
 segment_sprites = [NodePath("SegementContainer/Segement_0/AnimSegment"), NodePath("SegementContainer/Segement_1/AnimSegment"), NodePath("SegementContainer/Segement_2/AnimSegment"), NodePath("SegementContainer/Segement_3/AnimSegment"), NodePath("SegementContainer/Segement_4/AnimSegment"), NodePath("SegementContainer/Segement_5/AnimSegment"), NodePath("SegementContainer/Segement_6/AnimSegment"), NodePath("SegementContainer/Segement_7/AnimSegment"), NodePath("SegementContainer/Segement_8/AnimSegment"), NodePath("SegementContainer/Segement_9/AnimSegment")]
-debug_draw_curve = true
+blood_profile = ExtResource("3_rgbi7")
 health = 100.0
 max_health = 100.0
 enemy_type = 3

@@ -649,7 +649,7 @@ monitorable = false
 script = ExtResource("6_hjed7")
 pile_bunker = NodePath("../PileBunker")
 debug = true
-death_knockback_val = 2500
+death_knockback_val = 5000
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PB_Hitbox" unique_id=159979183]
 position = Vector2(25, -4)
