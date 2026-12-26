@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var debug:= false 
+@export var knockback_amount := 25 
 
 var damage 
 var stun_value
@@ -32,6 +33,7 @@ func _on_body_entered(body: Node2D) -> void:
 		body.take_damage(damage,stun_value)
 	if body.has_method(&"take_hit"):
 		body.take_hit(global_position, global_transform.x.normalized())
+		body.projectile_knockback(self,knockback_amount)
 		queue_free()
 
 

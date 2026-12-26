@@ -60,6 +60,7 @@ animations = [{
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_8m0q3")
+knockback_amount = 10
 
 [node name="PlayerProjSprite" type="AnimatedSprite2D" parent="." unique_id=1865787017]
 material = SubResource("ShaderMaterial_jv647")

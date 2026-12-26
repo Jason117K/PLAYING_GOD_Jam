@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="2_k13ou"]
 [ext_resource type="Resource" uid="uid://c4ds3t3676fp2" path="res://_Assets/Resources/gun_blood.tres" id="2_l0t33"]
 [ext_resource type="Texture2D" uid="uid://c2cjr6pot8aoc" path="res://_Entities/Enemies/TeleportSpyder/Spydyr-MT-Sheet.png" id="3_8vqqq"]
+[ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="4_fa87f"]
 [ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="4_l0t33"]
 [ext_resource type="Texture2D" uid="uid://cpgn3e7aobtmv" path="res://_Entities/Enemies/FX/Lock_On32x32.png" id="5_fa87f"]
 [ext_resource type="Script" uid="uid://ck3jmrtugop87" path="res://_Entities/Enemies/FX/lock_on_sprite.gd" id="6_xt4hn"]
@@ -20,41 +21,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
 size = Vector2(33, 37)
 
-[sub_resource type="Shader" id="Shader_6cgmn"]
-resource_local_to_scene = true
-code = "shader_type canvas_item;
- 
-// The color to look for in the sprite, and the color to replace it with.
-uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
-uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
- 
-// How close a pixel must be to color_to_change to count as a match.
-// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
-uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
-uniform bool enabled = false;
-varying vec4 modulate;
- 
-void vertex() {
-	modulate = COLOR;
-}
- 
-void fragment() {
-	vec4 tex = texture(TEXTURE, UV);
- 
-	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
-		// Swap the color but keep the pixel's original transparency.
-		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
-	} else {
-		COLOR = tex * modulate;
-	}
-}"
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6cgmn"]
-shader = SubResource("Shader_6cgmn")
+shader = ExtResource("4_fa87f")
 shader_parameter/color_to_change = Color(0.6, 0.8980392, 0.3137255, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6cgmn"]
 atlas = ExtResource("3_8vqqq")
@@ -372,6 +346,10 @@ frame = 4
 frame_progress = 0.36889604
 
 [node name="SlowDeath" type="Timer" parent="." unique_id=514609817]
+one_shot = true
+
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=1091261251]
+wait_time = 0.2
 one_shot = true
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]

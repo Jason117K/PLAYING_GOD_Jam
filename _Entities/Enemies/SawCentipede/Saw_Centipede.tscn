@@ -27,45 +27,20 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
 size = Vector2(20, 47)
 
-[sub_resource type="Shader" id="Shader_6cgmn"]
-resource_local_to_scene = true
-code = "shader_type canvas_item;
- 
-// The color to look for in the sprite, and the color to replace it with.
-uniform vec4 color_to_change : source_color = vec4(1.0, 0.0, 1.0, 1.0);
-uniform vec4 new_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
- 
-// How close a pixel must be to color_to_change to count as a match.
-// 0.0 = exact match only. A small value (e.g. 0.01) absorbs rounding errors.
-uniform float tolerance : hint_range(0.0, 1.0, 0.001) = 0.01;
-uniform bool enabled = false;
-varying vec4 modulate;
- 
-void vertex() {
-	modulate = COLOR;
-}
- 
-void fragment() {
-	vec4 tex = texture(TEXTURE, UV);
- 
-	if (enabled && tex.a > 0.0 && distance(tex.rgb, color_to_change.rgb) <= tolerance) {
-		// Swap the color but keep the pixel's original transparency.
-		COLOR = vec4(new_color.rgb, tex.a * new_color.a) * modulate;
-	} else {
-		COLOR = tex * modulate;
-	}
-}"
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6cgmn"]
-shader = SubResource("Shader_6cgmn")
+shader = ExtResource("1_rgbi7")
 shader_parameter/color_to_change = Color(0.6, 0.8980392, 0.3137255, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h1owb"]
 atlas = ExtResource("4_syo2e")
@@ -138,6 +113,8 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqg6t"]
 size = Vector2(20, 48)
@@ -148,6 +125,8 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o8v61"]
 shader = ExtResource("1_rgbi7")
@@ -155,6 +134,8 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_edc4l"]
 shader = ExtResource("1_rgbi7")
@@ -162,6 +143,8 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rx0ot"]
 atlas = ExtResource("16_edc4l")
@@ -588,6 +571,10 @@ frame_progress = 0.5555522
 
 [node name="SlowDeath" type="Timer" parent="." unique_id=1651821010]
 wait_time = 2.0
+one_shot = true
+
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=1682039744]
+wait_time = 0.5
 one_shot = true
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]

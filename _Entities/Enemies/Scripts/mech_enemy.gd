@@ -23,6 +23,7 @@ class_name MechEnemy extends CharacterBody2D
 @onready var death_anim : AnimatedSprite2D = $Death
 @onready var play_execution := false 
 @onready var slow_death_timer : Timer = $SlowDeath
+@onready var hit_flash_timer : Timer = $HitFlashTimer
 var slow_death_timer_started := false
 var hurtbox_collision_shape : CollisionShape2D
 
@@ -56,6 +57,7 @@ func _ready() -> void:
 	else:
 		hurtbox_collision_shape = $HeadSprite/HeadSprite2/HurtboxArea/CollisionShape2D
 	slow_death_timer.timeout.connect(finish_slow_die)
+	hit_flash_timer.timeout.connect(stop_hit_flash)
 func adjust_health_bar_visibility()->void:
 	health_bar.visible = lock_on_sprite.visible
 	
@@ -83,11 +85,22 @@ func remove_lock_on_reticle()->void:
 
 
 func take_damage(damage : float,stun_value := 0.1)->void:
+	#anim_sprite_comp.flash(Color("EA027E"),0.2)
+	anim_sprite_comp.set_new_base_color(Color("EA027E"))
+	hit_flash_timer.start()
 	health_comp.take_damage(damage,stun_value)
+
+
+func stop_hit_flash()->void:
+	anim_sprite_comp.set_new_base_color(anim_sprite_comp.new_base_color)
+
 	
 func get_health()->float: 
 	return health_comp.health
 	
+func projectile_knockback(_knockback_source,_supplied_knockback_force)->void:
+	return
+		
 func hit(knockback_source, this_knockback_force_val = knockback_force_val)->void:
 	if not is_instance_valid(knockback_source):
 		return
@@ -131,7 +144,7 @@ func stun()->void:
 func reset_stun()->void:
 	speed_mult = 1.0
 	stun_amount = 0.0
-	anim_sprite_comp.set_new_base_color(anim_sprite_comp.original_base_color)
+	anim_sprite_comp.set_new_base_color(anim_sprite_comp.new_base_color)
 
 func enter_execution_state()->void:
 	this_FSM.current_state.exit_state("Execute")
