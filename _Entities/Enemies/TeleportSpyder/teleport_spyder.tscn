@@ -275,8 +275,9 @@ input_pickable = true
 script = ExtResource("1_g8cve")
 blood_profile = ExtResource("2_l0t33")
 health = 100.0
-execute_threshold_percent = 0.1
+execute_threshold_percent = 0.9
 max_health = 100.0
+knockback_duration = 0.2
 stun_threshold = 10.0
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
@@ -356,6 +357,7 @@ one_shot = true
 
 [node name="Execute" type="Node" parent="FiniteStateMachine" unique_id=924907979]
 script = ExtResource("14_8vqqq")
+debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="BlinkTimer" type="Timer" parent="FiniteStateMachine/Execute" unique_id=109379455]
@@ -370,7 +372,6 @@ frame = 4
 frame_progress = 0.36889604
 
 [node name="SlowDeath" type="Timer" parent="." unique_id=514609817]
-wait_time = 2.0
 one_shot = true
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]

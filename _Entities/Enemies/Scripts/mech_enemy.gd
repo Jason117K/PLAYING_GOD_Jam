@@ -54,7 +54,7 @@ func _ready() -> void:
 		hurtbox_collision_shape = $HurtboxComp
 	else:
 		hurtbox_collision_shape = $HeadSprite/HeadSprite2/HurtboxArea/CollisionShape2D
-	slow_death_timer.timeout.connect(slow_die)
+	slow_death_timer.timeout.connect(finish_slow_die)
 func adjust_health_bar_visibility()->void:
 	health_bar.visible = lock_on_sprite.visible
 	

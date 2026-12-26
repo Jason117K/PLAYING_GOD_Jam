@@ -15,12 +15,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		pile_bunker.hit_successful = true
 		body.take_damage(player.get_pb_damage(),player.get_pb_stun())
-		player.boost_hit(body)
+		#player.boost_hit(body)
 		if body.get_health()>0:
-			
+			player.boost_hit(body)
 			body.hit(player,normal_knockback_val)
 		else:
-			body.hit(player,death_knockback_val)
+			if body.play_execution == false:
+				body.hit(player,death_knockback_val)
+				player.boost_hit(body)
 
 #Counters Enemy Attacks
 func _on_area_entered(area: Area2D) -> void:

@@ -113,7 +113,7 @@ func _physics_process(delta: float) -> void:
 				
 	if knockback_active && knockback_timer > 0.0:
 		velocity = knockback
-		#print("KNOCKBACK IS ACTIVE MOVE AND SLIDE")
+		print("KNOCKBACK IS ACTIVE MOVE AND SLIDE")
 		move_and_slide()
 		knockback_timer -= delta 
 		if knockback_timer <= 0.0:
