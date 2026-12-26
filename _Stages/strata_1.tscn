@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://qxvj8b7iy4u7" path="res://_Stages/Strata_1_Resources/wave_spawn_10.tres" id="15_dn8i1"]
 [ext_resource type="Script" uid="uid://b8achmqiaaxdr" path="res://_Stages/Scripts/fish_eye_group.gd" id="16_ff8d0"]
 [ext_resource type="Texture2D" uid="uid://cy1cwf65idrg" path="res://_Entities/Player/Sprites/Bunk_Impact_Link.png" id="16_mljcj"]
+[ext_resource type="Script" uid="uid://bkoi07v7gjo17" path="res://_Assets/Resources/blood_layer.gd" id="19_yr4g7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff8d0"]
 shader = ExtResource("3_repuo")
@@ -169,3 +170,8 @@ texture = ExtResource("12_ftdeg")
 [node name="TerrainBlock4" type="Sprite2D" parent="." unique_id=702278660]
 position = Vector2(148, 196)
 texture = ExtResource("12_ftdeg")
+
+[node name="BloodLayer" type="Sprite2D" parent="." unique_id=1980116590]
+script = ExtResource("19_yr4g7")
+bounds = Rect2i(-5000, -3500, 10000, 10000)
+metadata/_custom_type_script = "uid://bkoi07v7gjo17"

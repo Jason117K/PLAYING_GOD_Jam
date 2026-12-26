@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c1t6b041q72as" path="res://_Entities/Enemies/TeleportSpyder/teleport_spyder.gd" id="1_g8cve"]
 [ext_resource type="Script" uid="uid://c4w43bsk4s5ww" path="res://_Entities/Enemies/Scripts/health_comp.gd" id="2_k13ou"]
+[ext_resource type="Resource" uid="uid://c4ds3t3676fp2" path="res://_Assets/Resources/gun_blood.tres" id="2_l0t33"]
 [ext_resource type="Texture2D" uid="uid://c2cjr6pot8aoc" path="res://_Entities/Enemies/TeleportSpyder/Spydyr-MT-Sheet.png" id="3_8vqqq"]
 [ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Scripts/enemy_sprite_comp.gd" id="4_l0t33"]
 [ext_resource type="Texture2D" uid="uid://cpgn3e7aobtmv" path="res://_Entities/Enemies/FX/Lock_On32x32.png" id="5_fa87f"]
@@ -272,6 +273,7 @@ collision_layer = 16
 collision_mask = 0
 input_pickable = true
 script = ExtResource("1_g8cve")
+blood_profile = ExtResource("2_l0t33")
 health = 100.0
 max_health = 100.0
 

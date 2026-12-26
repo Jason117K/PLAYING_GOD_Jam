@@ -1,6 +1,6 @@
 class_name MechEnemy extends CharacterBody2D
 
-
+@export var blood_profile: BloodProfile
 @export var health : float = 10
 @export var execute_threshold_percent := 0.25
 @export var max_health : float = 10
@@ -147,6 +147,9 @@ func finish_execute_death()->void:
 	die()
 	
 	
+func take_hit(hit_position: Vector2, direction: Vector2) -> void:
+	get_tree().call_group(BloodLayer.GROUP, &"splatter", hit_position, direction, blood_profile)
+		
 
 func die()->void:
 	break_lock_on.emit(self)

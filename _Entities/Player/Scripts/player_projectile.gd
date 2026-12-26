@@ -4,7 +4,7 @@ extends Node2D
 
 var damage 
 var stun_value
-var velocity
+var velocity : float
 var projectile_range
 var distance_travelled := 0.0
 var is_ready = false
@@ -30,6 +30,8 @@ func _on_body_entered(body: Node2D) -> void:
 		print(self, " entered by body ", body)
 	if body.has_method("take_damage"):
 		body.take_damage(damage,stun_value)
+	if body.has_method(&"take_hit"):
+		body.take_hit(global_position, global_transform.x.normalized())
 		queue_free()
 
 

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BloodProfile" format=3 uid="uid://c4ds3t3676fp2"]
+
+[ext_resource type="Script" uid="uid://duoolyx6games" path="res://_Assets/Resources/blood_profile.gd" id="1_eln76"]
+[ext_resource type="Texture2D" uid="uid://b6rdkc5a0f43b" path="res://_Assets/BloodSplatters1.png" id="2_0vrp0"]
+[ext_resource type="Texture2D" uid="uid://cmle1xboqhf0g" path="res://_Assets/BloodSplatters2.png" id="3_j7o3n"]
+[ext_resource type="Texture2D" uid="uid://c0ukog8cml5kc" path="res://_Assets/BloodSplatters3.png" id="4_img25"]
+[ext_resource type="Texture2D" uid="uid://cc01xbjqmk7li" path="res://_Assets/BloodSplatters4.png" id="5_72v5q"]
+[ext_resource type="Texture2D" uid="uid://dcevqjoii33d1" path="res://_Assets/BloodSplatters5.png" id="6_lmie7"]
+[ext_resource type="Texture2D" uid="uid://cmmvavsu4uwna" path="res://_Assets/BloodSplatters6.png" id="7_skw1b"]
+[ext_resource type="Texture2D" uid="uid://c6wsohvatqs3b" path="res://_Assets/BloodSplatters7.png" id="8_hykif"]
+
+[sub_resource type="Gradient" id="Gradient_fjueu"]
+colors = PackedColorArray(0.41568628, 0.015686275, 0.05882353, 1, 0.6156863, 0.007843138, 0.03137255, 1)
+
+[resource]
+script = ExtResource("1_eln76")
+stain_colors = SubResource("Gradient_fjueu")
+stain_textures = Array[Texture2D]([ExtResource("2_0vrp0"), ExtResource("3_j7o3n"), ExtResource("4_img25"), ExtResource("5_72v5q"), ExtResource("6_lmie7"), ExtResource("7_skw1b"), ExtResource("8_hykif")])
+metadata/_custom_type_script = "uid://duoolyx6games"

@@ -227,6 +227,7 @@ func start_execution()->void:
 	#pilebunker_hitbox.call_deferred("set_monitorable",false)
 	hide()
 	is_executing = true 
+	health_comp.is_invulnerable = true 
 	print("PLAYER IS EXECUTING IS TRUE")
 	#pilebunker_hitbox.monitoring = false
 	#pilebunker_hitbox.monitoring.call_deferred(false)
@@ -236,5 +237,6 @@ func finish_execution()->void:
 	show()
 	heal()
 	is_executing = false
-	pilebunker_hitbox.monitoring = true
+	health_comp.is_invulnerable = false
+	#pilebunker_hitbox.monitoring = true
 	
