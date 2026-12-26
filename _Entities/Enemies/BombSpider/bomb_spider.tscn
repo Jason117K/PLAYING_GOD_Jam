@@ -615,6 +615,7 @@ frame = 9
 frame_progress = 1.0
 
 [node name="GlitchSpawn" type="Sprite2D" parent="." unique_id=1419381015]
+visible = false
 material = ExtResource("23_b6ewu")
 texture = ExtResource("24_pclqd")
 

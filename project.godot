@@ -35,6 +35,10 @@ window/stretch/mode="canvas_items"
 
 enabled=PackedStringArray("res://addons/curved_lines_2d/plugin.cfg", "res://addons/finite_state_machine/plugin.cfg")
 
+[global_group]
+
+nav_region=""
+
 [gui]
 
 common/auto_focus_strategy=1

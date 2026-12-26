@@ -4,6 +4,7 @@ signal start_game
 signal quit 
 signal credits 
 signal options 
+signal go_to_controls
 
 func _on_start_game_pressed() -> void:
 	start_game.emit()
@@ -23,3 +24,8 @@ func _on_credits_pressed() -> void:
 func _on_quit_pressed() -> void:
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_CLICK_FORWARD)
 	quit.emit()
+
+
+func _on_controls_pressed() -> void:
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_CLICK_FORWARD)
+	go_to_controls.emit()

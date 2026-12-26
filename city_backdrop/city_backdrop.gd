@@ -8,8 +8,11 @@ const MAX_RIPPLES := 16
 @export_range(0.0, 1.0) var camera_parallax := 0.15
 @export var ripple_lifetime := 1.2
 
-var _flight_offset := Vector2.ZERO
 var _ripples: Array[Ripple] = []
+
+@onready var _shader_material := material as ShaderMaterial
+@onready var _map_size: Vector2 = _shader_material.get_shader_parameter(&"heights").get_size()
+@onready var _flight_offset := _map_size * 0.25
 
 
 func _ready() -> void:
@@ -37,12 +40,10 @@ func _age_ripples(delta: float) -> void:
 func _update_shader() -> void:
 	var world_to_screen := get_viewport().get_canvas_transform()
 	var camera_position := world_to_screen.affine_inverse().origin
-	var shader_material := material as ShaderMaterial
-	var heights: Texture2D = shader_material.get_shader_parameter(&"heights")
 	var scroll := _flight_offset + camera_position * camera_parallax
-	shader_material.set_shader_parameter(&"scroll", scroll.posmodv(heights.get_size() * 2.0).floor())
-	shader_material.set_shader_parameter(&"ripple_count", _ripples.size())
-	shader_material.set_shader_parameter(&"ripples", _pack_ripples(world_to_screen))
+	_shader_material.set_shader_parameter(&"scroll", scroll.posmodv(_map_size * 2.0).floor())
+	_shader_material.set_shader_parameter(&"ripple_count", _ripples.size())
+	_shader_material.set_shader_parameter(&"ripples", _pack_ripples(world_to_screen))
 
 
 func _pack_ripples(world_to_screen: Transform2D) -> PackedVector4Array:

@@ -15,6 +15,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	self.finished.connect(enemy.finish_spawn)
+	sprite.show()
 	if autoplay:
 		play()
 

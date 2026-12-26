@@ -351,6 +351,7 @@ rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_aqg6t")
 animation = &"shoot"
 script = ExtResource("4_l0t33")
+original_base_color = Color(0.003921569, 1, 1, 1)
 new_base_color = Color(0.003921569, 1, 1, 1)
 
 [node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
@@ -444,6 +445,7 @@ frame = 9
 frame_progress = 1.0
 
 [node name="GlitchSpawn" type="Sprite2D" parent="." unique_id=344581080]
+visible = false
 material = ExtResource("19_y2nop")
 texture = ExtResource("20_v61wu")
 

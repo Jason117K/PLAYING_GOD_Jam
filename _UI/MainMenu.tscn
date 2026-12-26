@@ -47,6 +47,15 @@ theme_override_styles/pressed = ExtResource("3_1ji7t")
 theme_override_styles/hover = ExtResource("4_hwdvx")
 text = "OPTIONS"
 
+[node name="Controls" type="Button" parent="VBoxContainer" unique_id=1842210066]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("2_71ps3")
+theme_override_styles/pressed = ExtResource("3_1ji7t")
+theme_override_styles/hover = ExtResource("4_hwdvx")
+text = "CONTROLS"
+
 [node name="Credits" type="Button" parent="VBoxContainer" unique_id=951635288]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -67,5 +76,6 @@ text = "QUIT"
 
 [connection signal="pressed" from="VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/Controls" to="." method="_on_controls_pressed"]
 [connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

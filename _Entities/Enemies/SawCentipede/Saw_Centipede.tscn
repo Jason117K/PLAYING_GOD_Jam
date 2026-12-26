@@ -667,6 +667,7 @@ rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_yjmio")
 
 [node name="GlitchSpawn" type="Sprite2D" parent="." unique_id=1109110475]
+visible = false
 material = ExtResource("22_kv2a3")
 texture = ExtResource("23_8m3sn")
 

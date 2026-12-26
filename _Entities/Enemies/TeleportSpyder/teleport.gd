@@ -16,7 +16,7 @@ const MAX_ATTEMPTS := 30
 var teleport_area : CollisionShape2D
 var teleport_position : Vector2
 var teleported := false
-
+var region : NavigationRegion2D
 
 func enter() -> void:
 	if debug:
@@ -25,7 +25,7 @@ func enter() -> void:
 		enemy.laser_warning.show()
 	can_rotate = true 
 	teleported = false
-	
+	region = get_tree().get_first_node_in_group("nav_region") as NavigationRegion2D
 	teleport_area = enemy.player.get_teleport_area()
 	
 	if debug:
@@ -88,8 +88,31 @@ func check_point(point_to_check : Vector2)->bool:
 		return false
 	if  _overlaps_character_or_terrain(point_to_check):
 		return false
+		
+	if is_point_inside_navigation_region(region,point_to_check):
+		pass
+	else:
+		return false 
+		
 	return true 
-	
+
+func is_point_inside_navigation_region(given_region: NavigationRegion2D, global_point: Vector2) -> bool:
+	var nav_poly := given_region.navigation_polygon
+	if nav_poly == null:
+		return false
+
+	# NavigationPolygon vertices are in the region's local space
+	var local_point := given_region.to_local(global_point)
+	var vertices := nav_poly.get_vertices()
+
+	for i in nav_poly.get_polygon_count():
+		var polygon := PackedVector2Array()
+		for index in nav_poly.get_polygon(i):
+			polygon.append(vertices[index])
+		if Geometry2D.is_point_in_polygon(local_point, polygon):
+			return true
+
+	return false
 
 # Returns a random point, in global coordinates, inside the CollisionShape2D.
 func _random_point_in_shape(area: CollisionShape2D) -> Vector2:

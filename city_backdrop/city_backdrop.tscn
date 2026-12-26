@@ -7,8 +7,8 @@
 [sub_resource type="ShaderMaterial" id="material"]
 shader = ExtResource("1")
 shader_parameter/heights = ExtResource("2")
-shader_parameter/pixel_size = 1.0
-shader_parameter/tower_lean = 0.25
+shader_parameter/pixel_size = 0.5
+shader_parameter/tower_lean = 0.10000000475
 shader_parameter/march_steps = 24
 shader_parameter/ground_color = Color(0, 0, 0, 1)
 shader_parameter/building_color = Color(0.761, 0.996, 0.047, 1)
@@ -31,10 +31,10 @@ glow_bloom = 0.05
 glow_blend_mode = 0
 glow_hdr_threshold = 0.9
 
-[node name="CityBackdrop" type="CanvasLayer" unique_id=458173789]
+[node name="CityBackdrop" type="CanvasLayer" unique_id=200118025]
 layer = -100
 
-[node name="City" type="ColorRect" parent="." unique_id=456915062]
+[node name="City" type="ColorRect" parent="." unique_id=1668427229]
 material = SubResource("material")
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,5 +45,5 @@ mouse_filter = 2
 script = ExtResource("3")
 flight_velocity = Vector2(0, 0)
 
-[node name="Glow" type="WorldEnvironment" parent="." unique_id=370009052]
+[node name="Glow" type="WorldEnvironment" parent="." unique_id=498808146]
 environment = SubResource("environment")

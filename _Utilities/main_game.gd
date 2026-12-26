@@ -26,6 +26,7 @@ const PLAYER_SCENE_UID : String = "uid://mt60u7ut4dm8"
 const LEVEL_1_SCENE_UID : String = "uid://cvj08k303miwe"
 const MAIN_MENU_SCENE_UID : String = "uid://ba7jwh8x4kowx"
 const CREDITS_SCENE_UID : String = "uid://yukjg2wbjqs0"
+const CONTROLS_SCENE_UID : String = "uid://bhg423g1q718d"
 
 const IN_GAME_HUD_SCENE_UID : String = "uid://ce1ti520l1do8"
 
@@ -63,6 +64,7 @@ func _init_hud()->void:
 	_current_hud_scene.quit.connect(quit_game)
 	_current_hud_scene.credits.connect(go_to_credits)
 	_current_hud_scene.options.connect(go_to_options)
+	_current_hud_scene.go_to_controls.connect(go_to_controls)
 	
 func start_level_1()->void:
 	change_hud_scene(IN_GAME_HUD_SCENE_UID)
@@ -171,7 +173,8 @@ func go_to_credits()->void:
 func go_to_options()->void:
 	pass
 	
-
+func go_to_controls()->void:
+	change_hud_scene(CONTROLS_SCENE_UID)
 
 #TODO : Should Move to SpawnManager in Systems Maybe
 func spawn_enemy(new_enemy,awaken)->void:

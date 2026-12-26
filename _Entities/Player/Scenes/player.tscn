@@ -732,11 +732,11 @@ target_position = Vector2(521, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1513545004]
 rotation = -1.5707964
-zoom = Vector2(0.4, 0.4)
-limit_left = -4800
-limit_top = -3182
-limit_right = 5266
-limit_bottom = 3394
+zoom = Vector2(0.5, 0.5)
+limit_left = 0
+limit_top = 0
+limit_right = 2000
+limit_bottom = 2000
 position_smoothing_enabled = true
 script = ExtResource("18_ep4tu")
 
