@@ -3,7 +3,7 @@ extends Node
 # firing variables, can be read from stats, or set my other node, but have the variables 
 
 @onready var player := get_parent()
-@onready var projectile_spawn_point := $"../Body_Sprite/ProjectileSpawnPoint"
+@onready var projectile_spawn_point := $"../Visuals/Body_Sprite/ProjectileSpawnPoint"
 
 @export var fire_rate : int = 180
 @export var damage : int = 4
@@ -18,6 +18,7 @@ var bullet_spread_intensity  # How often that deviation occurs
 
 func shoot_projectile(target_position := Vector2(0,0))->void:
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_PROJECTILE_SHOOT)
+	Global.camera.screen_shake(3,3)
 	var projectile = projectile_scene.instantiate()
 	projectile.rotation = player.rotation 
 	projectile.global_position = projectile_spawn_point.global_position

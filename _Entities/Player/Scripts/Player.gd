@@ -13,14 +13,16 @@ extends CharacterBody2D
 @export var screen_margin : float = 32.0 
 
 @onready var pile_bunker := $PileBunker
-@onready var dash_anim_sprite_comp := $Dash_Sprites
+@onready var dash_anim_sprite_comp := $Visuals/Dash_Sprites
 @onready var fsm = $FiniteStateMachine
 @onready var shoot_comp := $ShootComponent
-@onready var gun_anim_sprite_comp := $Gun
+@onready var gun_anim_sprite_comp := $Visuals/Gun
 @onready var teleport_area : CollisionShape2D = $TeleportArea/TeleportCollision
 @onready var health_comp : PlayerHealthComp = $HealthComponent
 @onready var lock_on_area : Area2D = $LockOnArea
 @onready var pilebunker_hitbox : Area2D = $PB_Hitbox
+@onready var body_sprite := $Visuals/Body_Sprite
+@onready var backwards_marker := $Marker2D
 #@onready var 
 
 const SIDEWAYS := &"sideways"
@@ -59,6 +61,7 @@ func _ready() -> void:
 		print("alt knockback_force: ",knockback_force_val)
 		print("knockback_force: ",knockback_force)
 	Global.register_player(self)
+	gun_anim_sprite_comp.player = self
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -190,7 +193,7 @@ func boost_hit(knockback_source)->void:
 		return
 	will_boost_dash = true
 	player_knocked_back.emit()
-	knockback_direction = $Body_Sprite.global_position.direction_to($Marker2D.global_position)
+	knockback_direction = body_sprite.global_position.direction_to(backwards_marker.global_position)
 	apply_knockback(knockback_direction, pb_boost_force_val, pb_boost_duration)
 
 

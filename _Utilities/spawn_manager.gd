@@ -43,11 +43,13 @@ func setup_threshold_spawn_locations()->void:
 
 
 func increment_to_next_threshold()->void:
-	print("Increment Spawn Threshold")
+	if debug:
+		print("Increment Spawn Threshold")
 	current_spawn_threshold_index += 1 
 	if current_spawn_threshold_index < all_spawn_thresholds.size():
 		current_spawn_threshold = all_spawn_thresholds[current_spawn_threshold_index]
-	print("Current Spawn Threshold is ",current_spawn_threshold )
+	if debug:
+		print("Current Spawn Threshold is ",current_spawn_threshold )
 	
 	
 func set_threshold_spawn_locations(threshold_to_set,spawn_locations)->void:

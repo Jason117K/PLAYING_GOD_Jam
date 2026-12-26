@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7x1577jcmxsy" path="res://_Entities/Player/Scripts/Player.gd" id="1_dxi64"]
 [ext_resource type="Texture2D" uid="uid://ooxrriwbsya8" path="res://_Entities/Player/Spritesheets/621-Idle.png" id="2_bq2wx"]
+[ext_resource type="Script" uid="uid://cgqvf0bjciyuk" path="res://_Entities/Player/Scenes/dash_visuals.gd" id="2_enftq"]
 [ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="2_fb006"]
 [ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="2_vphin"]
 [ext_resource type="Texture2D" uid="uid://ciebppqqns6dh" path="res://_Entities/Player/Spritesheets/621-AllBoosts.png" id="3_6l715"]
@@ -17,6 +18,8 @@
 [ext_resource type="Script" uid="uid://dd2dreujpcl5y" path="res://_Entities/Player/Scripts/dash_sprites.gd" id="7_l0obf"]
 [ext_resource type="Script" uid="uid://d1butpdymh1o3" path="res://_Entities/Player/Scripts/shoot_component.gd" id="11_hjed7"]
 [ext_resource type="Script" uid="uid://bgc1iths0l45a" path="res://_Entities/Player/Scripts/health_component.gd" id="17_tj0cd"]
+[ext_resource type="Script" uid="uid://b6qntmo051htf" path="res://_Utilities/camera_2d.gd" id="18_ep4tu"]
+[ext_resource type="Script" uid="uid://bg6yhd06172gv" path="res://_Entities/Player/Scripts/dash_fx.gd" id="19_bsfyu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pkqft"]
 shader = ExtResource("2_vphin")
@@ -474,15 +477,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqg6t"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_np7ww"]
-shader = ExtResource("2_vphin")
-shader_parameter/color_to_change = Color(1, 0, 1, 1)
-shader_parameter/new_color = Color(1, 1, 1, 1)
-shader_parameter/tolerance = 0.01
-shader_parameter/enabled = false
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6qikl"]
 shader = ExtResource("2_vphin")
 shader_parameter/color_to_change = Color(1, 0, 1, 1)
@@ -594,6 +588,15 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqg6t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_np7ww"]
+shader = ExtResource("2_vphin")
+shader_parameter/color_to_change = Color(1, 0, 1, 1)
+shader_parameter/new_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.01
+shader_parameter/enabled = false
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
 size = Vector2(253.5, 570)
 
@@ -608,7 +611,10 @@ pilebunker_damage = 75
 pilebunker_stun = 3
 screen_margin = -16.0
 
-[node name="Body_Sprite" type="AnimatedSprite2D" parent="." unique_id=1212149004]
+[node name="Visuals" type="Node2D" parent="." unique_id=1645260282]
+script = ExtResource("2_enftq")
+
+[node name="Body_Sprite" type="AnimatedSprite2D" parent="Visuals" unique_id=1212149004]
 material = SubResource("ShaderMaterial_pkqft")
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_hbjlh")
@@ -616,22 +622,31 @@ frame_progress = 0.67658657
 script = ExtResource("4_tj0cd")
 new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 
-[node name="ProjectileSpawnPoint" type="Node2D" parent="Body_Sprite" unique_id=296662271]
+[node name="ProjectileSpawnPoint" type="Node2D" parent="Visuals/Body_Sprite" unique_id=296662271]
 position = Vector2(28.999998, -39)
 rotation = -1.5707964
 
-[node name="Sprite2D" type="Sprite2D" parent="Body_Sprite/ProjectileSpawnPoint" unique_id=1400965911]
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/Body_Sprite/ProjectileSpawnPoint" unique_id=1400965911]
 visible = false
 scale = Vector2(0.06, 0.06)
 texture = ExtResource("3_fxmh2")
 
-[node name="Dash_Sprites" type="AnimatedSprite2D" parent="." unique_id=726861984]
+[node name="Dash_Sprites" type="AnimatedSprite2D" parent="Visuals" unique_id=726861984]
 material = SubResource("ShaderMaterial_u86vj")
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_aqg6t")
 animation = &"dash_up_right"
 autoplay = "idle"
 script = ExtResource("7_l0obf")
+
+[node name="Gun" type="AnimatedSprite2D" parent="Visuals" unique_id=1355024649]
+material = SubResource("ShaderMaterial_6qikl")
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_enfal")
+animation = &"shoot"
+autoplay = "default"
+script = ExtResource("7_5cexd")
+new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225081129]
 shape = SubResource("RectangleShape2D_aqg6t")
@@ -648,21 +663,11 @@ monitoring = false
 monitorable = false
 script = ExtResource("6_hjed7")
 pile_bunker = NodePath("../PileBunker")
-debug = true
 death_knockback_val = 5000
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PB_Hitbox" unique_id=159979183]
 position = Vector2(25, -4)
 polygon = PackedVector2Array(21, 25, -17, 8, -27, -18, -17, -28, 16, -12, 46, 5)
-
-[node name="Gun" type="AnimatedSprite2D" parent="." unique_id=1355024649]
-material = SubResource("ShaderMaterial_6qikl")
-rotation = 1.5707964
-sprite_frames = SubResource("SpriteFrames_enfal")
-animation = &"shoot"
-autoplay = "default"
-script = ExtResource("7_5cexd")
-new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 
 [node name="ShootComponent" type="Node" parent="." unique_id=1940815436]
 script = ExtResource("11_hjed7")
@@ -688,6 +693,7 @@ script = ExtResource("5_bq2wx")
 dash_distance = 525.0
 dash_time = 0.15000000000000002
 dash_cooldown = 0.7
+dash_ease = 1.0
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=272598902]
@@ -719,8 +725,18 @@ limit_left = -4800
 limit_top = -3182
 limit_right = 5266
 limit_bottom = 3394
+position_smoothing_enabled = true
+script = ExtResource("18_ep4tu")
 
+[node name="Dash_FX" type="Node" parent="." unique_id=1893416626 node_paths=PackedStringArray("visuals")]
+script = ExtResource("19_bsfyu")
+visuals = NodePath("../Visuals")
+color = Color(0.91764706, 0.007843138, 0.49411765, 1)
+ghost_interval = 0.01
+stretch = 1.5
+slow_mo_scale = 1.0
+
+[connection signal="animation_looped" from="Visuals/Gun" to="Visuals/Gun" method="_on_animation_looped"]
+[connection signal="frame_changed" from="Visuals/Gun" to="Visuals/Gun" method="_on_frame_changed"]
 [connection signal="area_entered" from="PB_Hitbox" to="PB_Hitbox" method="_on_area_entered"]
 [connection signal="body_entered" from="PB_Hitbox" to="PB_Hitbox" method="_on_body_entered"]
-[connection signal="animation_looped" from="Gun" to="Gun" method="_on_animation_looped"]
-[connection signal="frame_changed" from="Gun" to="Gun" method="_on_frame_changed"]

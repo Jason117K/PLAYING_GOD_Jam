@@ -39,7 +39,8 @@ signal is_being_executed
 signal execution_finished
 
 func _ready() -> void:
-	print("KNOCK BACK DURATRION IS ", knockback_duration)
+	if debug:
+		print("KNOCK BACK DURATRION IS ", knockback_duration)
 	Global.register_enemy(self)
 	lock_on_sprite.visibility_changed.connect(adjust_health_bar_visibility)
 	lock_on_sprite.hide()

@@ -357,7 +357,6 @@ one_shot = true
 
 [node name="Execute" type="Node" parent="FiniteStateMachine" unique_id=924907979]
 script = ExtResource("14_8vqqq")
-debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="BlinkTimer" type="Timer" parent="FiniteStateMachine/Execute" unique_id=109379455]

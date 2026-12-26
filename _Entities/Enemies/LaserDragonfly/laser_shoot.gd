@@ -19,13 +19,16 @@ func enter() -> void:
 
 func fire_laser()->void:
 	enemy.anim_sprite_comp.play("shoot")
+	AudioManager.create_return_2d_audio_at_location(
+			enemy.global_position,SoundEffect.SOUND_EFFECT_TYPE.ENEMY_LASER_SHOOT)
 	for sprite in all_laser_sprites:
 		sprite.show()
 		sprite.play()
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
-	if enemy.anim_sprite_comp.frame == 6:
+	if enemy.anim_sprite_comp.frame == laser_frame:
+		
 		for sprite in all_laser_sprites:
 			sprite.show()
 			sprite.play()

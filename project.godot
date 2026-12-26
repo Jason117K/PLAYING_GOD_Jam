@@ -28,6 +28,7 @@ Global="*uid://d3y4pcle2gymp"
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/mode=4
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 

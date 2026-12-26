@@ -6,6 +6,7 @@ var menu_music_player : AudioStreamPlayer
 
 var player : CharacterBody2D
 var player_health_bar : ProgressBar
+var camera : PlayerCamera
 var all_enemies := []
 var spawn_manager : Node 
 var spawn_points_container : Node
@@ -49,7 +50,9 @@ func register_enemy(new_enemy : CharacterBody2D)->void:
 	
 	spawn_manager.add_enemy(new_enemy)
 
-
+func register_camera(new_camera : PlayerCamera)->void:
+	camera = new_camera
+	
 func execution_started()->void:
 	player.start_execution()
 

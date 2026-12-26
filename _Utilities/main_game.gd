@@ -29,8 +29,11 @@ const CREDITS_SCENE_UID : String = "uid://yukjg2wbjqs0"
 
 const IN_GAME_HUD_SCENE_UID : String = "uid://ce1ti520l1do8"
 
+#var level_1_scene := preload(LEVEL_1_SCENE_UID)
+var level_1_scene_path = ResourceLoader.get_resource_uid("res://_Stages/strata_1.tscn")
+#var all_level_scenes := [level_1_scene]
 
-
+var level_uid_dict : Dictionary = {}
 
 var player : CharacterBody2D = null
 var _current_level = null
@@ -97,11 +100,14 @@ func change_level_scene(new_scene_uid: String, delete : bool = true, keep_runnin
 		else:
 			level_root.remove_child(_current_level)
 	
+	#for level in all_level_scenes:
+	#	if new_scene_uid == 
+	
 	var new_scene_packed = await load_level(new_scene_uid)
 	_current_level = new_scene_packed.instantiate()
-	await get_tree().process_frame
+	#await get_tree().process_frame
 	level_root.add_child(_current_level)
-	await get_tree().process_frame
+	#await get_tree().process_frame
 	_place_player_at_level_spawn()
 
 
