@@ -585,6 +585,10 @@ rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_edc4l")
 frame_progress = 0.5555522
 
+[node name="SlowDeath" type="Timer" parent="." unique_id=1651821010]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]
 [connection signal="timeout" from="FiniteStateMachine/Execute/BlinkTimer" to="FiniteStateMachine/Execute" method="_on_blink_timer_timeout"]

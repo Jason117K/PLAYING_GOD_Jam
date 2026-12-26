@@ -659,6 +659,10 @@ sprite_frames = SubResource("SpriteFrames_gpkjb")
 frame = 1
 frame_progress = 0.8003307
 
+[node name="SlowDeath" type="Timer" parent="." unique_id=1519592997]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="FiniteStateMachine/Shoot" method="_on_animated_sprite_2d_frame_changed"]
 [connection signal="animation_finished" from="AnimatedSprite2D/Laser" to="FiniteStateMachine/Shoot" method="_on_laser_animation_finished"]

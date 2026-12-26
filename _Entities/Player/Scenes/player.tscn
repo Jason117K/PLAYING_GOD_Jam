@@ -605,7 +605,7 @@ pb_boost_force_val = 300.0
 pb_boost_duration = 0.5
 knockback_duration = 0.2
 pilebunker_damage = 75
-debug = true
+pilebunker_stun = 3
 screen_margin = -16.0
 
 [node name="Body_Sprite" type="AnimatedSprite2D" parent="." unique_id=1212149004]
@@ -667,7 +667,7 @@ new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 script = ExtResource("11_hjed7")
 damage = 10
 bullet_velocity = 1500
-stun_value = 0.14
+stun_value = 0.2
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=1926594833 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("2_fb006")
@@ -676,12 +676,10 @@ metadata/_custom_type_script = "uid://doejhfgthu4ky"
 
 [node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=1201000137]
 script = ExtResource("3_n0iyb")
-debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Move" type="Node" parent="FiniteStateMachine" unique_id=1799660854]
 script = ExtResource("4_8s5it")
-debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Dash" type="Node" parent="FiniteStateMachine" unique_id=145286572]
@@ -689,7 +687,6 @@ script = ExtResource("5_bq2wx")
 dash_distance = 525.0
 dash_time = 0.15000000000000002
 dash_cooldown = 0.7
-boost_dash = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=272598902]

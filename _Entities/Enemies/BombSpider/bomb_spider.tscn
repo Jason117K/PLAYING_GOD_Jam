@@ -538,6 +538,10 @@ sprite_frames = SubResource("SpriteFrames_exqqk")
 frame = 6
 frame_progress = 0.9293241
 
+[node name="SlowDeath" type="Timer" parent="." unique_id=1562528777]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="body_entered" from="HitboxArea" to="." method="_on_hitbox_area_body_entered"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="FiniteStateMachine/Explode" method="_on_animated_sprite_2d_animation_finished"]

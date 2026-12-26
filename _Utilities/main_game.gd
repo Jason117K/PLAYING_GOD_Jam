@@ -63,9 +63,9 @@ func _init_hud()->void:
 	
 func start_level_1()->void:
 	change_hud_scene(IN_GAME_HUD_SCENE_UID)
-	_init_player()
+	#_init_player()
 	change_level_scene(LEVEL_1_SCENE_UID)
-	
+	_init_player()
 	
 	
 func _init_player()->void:

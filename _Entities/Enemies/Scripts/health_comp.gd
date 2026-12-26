@@ -32,7 +32,7 @@ func take_damage(damage : float, stun_to_add : float = 0.1)->void:
 	if is_invulnerable:
 		return
 		
-	if stun_to_add < 10: #Must be projectile
+	if stun_to_add < 1: #Must be projectile
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_PROJECTILE_HIT)
 	else:
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PILE_BUNKER_HIT)
@@ -61,9 +61,12 @@ func take_damage(damage : float, stun_to_add : float = 0.1)->void:
 				else:
 					execution_disabled = true
 				return
-	if enemy_root.play_execution && stun_to_add > 10:
+	if enemy_root.play_execution && stun_to_add > 1:
 		enemy_root.execute_death()
 		return
 	if health <= 0:
-		enemy_root.die()
+		if stun_to_add > 1:
+			enemy_root.slow_die()
+		else:
+			enemy_root.die()
 		return

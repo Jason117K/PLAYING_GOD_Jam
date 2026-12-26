@@ -47,7 +47,8 @@ func update(_delta: float) -> void:
 
 			
 	if input == Vector2.ZERO:
-		print(" Player Should go to IDLE State ")
+		if debug:
+			print(" Player Should go to IDLE State ")
 		transition_to_idle()
 	else:
 		player.facing = input.normalized()

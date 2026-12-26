@@ -4,7 +4,8 @@ extends State
 
 func enter() -> void:
 	pass
-	print("Entering Idle State ", player )
+	if debug:
+		print("Entering Idle State ", player )
 	# Play idle animation here
 
 func update(_delta: float) -> void:

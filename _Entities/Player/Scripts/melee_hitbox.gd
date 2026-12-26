@@ -2,6 +2,8 @@ extends Area2D
 
 @export var pile_bunker : AnimatedSprite2D
 @export var debug := false 
+@export var normal_knockback_val := 200
+@export var death_knockback_val := 1000
 
 @onready var player := get_parent()
 
@@ -13,9 +15,12 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		pile_bunker.hit_successful = true
 		body.take_damage(player.get_pb_damage(),player.get_pb_stun())
+		player.boost_hit(body)
 		if body.get_health()>0:
-			player.boost_hit(body)
-			body.hit(player)
+			
+			body.hit(player,normal_knockback_val)
+		else:
+			body.hit(player,death_knockback_val)
 
 #Counters Enemy Attacks
 func _on_area_entered(area: Area2D) -> void:

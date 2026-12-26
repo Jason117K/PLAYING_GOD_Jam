@@ -13,7 +13,7 @@ class_name Strata extends Node2D
 func _ready() -> void:
 	if debug:
 		print("Spawn Initial Enemies")
-	Global.spawn_manager.initial_spawn()
+	#Global.spawn_manager.initial_spawn()
 	
 	Global.menu_music_player.stop()
 	
@@ -30,3 +30,7 @@ func play_looping_music()->void:
 	Global.game_music_player.stream = loop_music
 	Global.game_music_player.play()
 	
+
+
+func _on_inital_spawn_timer_timeout() -> void:
+	Global.spawn_manager.initial_spawn()

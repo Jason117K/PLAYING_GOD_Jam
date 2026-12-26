@@ -175,3 +175,10 @@ texture = ExtResource("12_ftdeg")
 script = ExtResource("19_yr4g7")
 bounds = Rect2i(-5000, -3500, 10000, 10000)
 metadata/_custom_type_script = "uid://bkoi07v7gjo17"
+
+[node name="InitalSpawnTimer" type="Timer" parent="." unique_id=439234839]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="InitalSpawnTimer" to="." method="_on_inital_spawn_timer_timeout"]

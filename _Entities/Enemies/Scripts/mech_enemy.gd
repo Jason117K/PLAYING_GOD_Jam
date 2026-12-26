@@ -22,6 +22,8 @@ class_name MechEnemy extends CharacterBody2D
 @onready var this_FSM :FiniteStateMachine = $FiniteStateMachine
 @onready var death_anim : AnimatedSprite2D = $Death
 @onready var play_execution := false 
+@onready var slow_death_timer : Timer = $SlowDeath
+var slow_death_timer_started := false
 var hurtbox_collision_shape : CollisionShape2D
 
 var player
@@ -37,6 +39,7 @@ signal is_being_executed
 signal execution_finished
 
 func _ready() -> void:
+	print("KNOCK BACK DURATRION IS ", knockback_duration)
 	Global.register_enemy(self)
 	lock_on_sprite.visibility_changed.connect(adjust_health_bar_visibility)
 	lock_on_sprite.hide()
@@ -51,7 +54,7 @@ func _ready() -> void:
 		hurtbox_collision_shape = $HurtboxComp
 	else:
 		hurtbox_collision_shape = $HeadSprite/HeadSprite2/HurtboxArea/CollisionShape2D
-	
+	slow_death_timer.timeout.connect(slow_die)
 func adjust_health_bar_visibility()->void:
 	health_bar.visible = lock_on_sprite.visible
 	
@@ -87,6 +90,7 @@ func get_health()->float:
 func hit(knockback_source, this_knockback_force_val = knockback_force_val)->void:
 	if not is_instance_valid(knockback_source):
 		return
+	#print("KNOCK BACK DURATRION fwewefIS ", knockback_duration)	
 	var knockback_direction = (knockback_source.global_position - global_position).normalized()
 	if this_knockback_force_val != null:
 		apply_knockback(-1 * knockback_direction, this_knockback_force_val, knockback_duration)
@@ -156,4 +160,18 @@ func die()->void:
 	if debug:
 		print(self , " : is dying should emit signal")
 	this_enemy_died.emit(self)
+	queue_free()
+
+
+func slow_die()->void:
+	break_lock_on.emit(self)
+	if debug:
+		print(self , " : is slow dying should emit signal")
+	this_enemy_died.emit(self)
+	if !slow_death_timer_started:
+		slow_death_timer.start()
+		slow_death_timer_started = true 
+
+
+func finish_slow_die()->void:
 	queue_free()
