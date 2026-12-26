@@ -720,6 +720,7 @@ shape = SubResource("RectangleShape2D_enfal")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2053511618]
 script = ExtResource("17_tj0cd")
+max_health = 1
 
 [node name="LockOnArea" type="Area2D" parent="." unique_id=913288840]
 collision_mask = 16

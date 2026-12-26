@@ -55,6 +55,7 @@ const MOVE_ANIMS := [
 
 signal player_knocked_back
 signal pause_game
+signal player_died 
 
 func _ready() -> void:
 	if debug:
@@ -62,6 +63,7 @@ func _ready() -> void:
 		print("knockback_force: ",knockback_force)
 	Global.register_player(self)
 	gun_anim_sprite_comp.player = self
+	health_comp.health_depleted.connect(die)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -245,3 +247,7 @@ func finish_execution()->void:
 	
 func set_jetpack_sound(is_moving : bool )->void:
 	move_audio_player.set_jetpack_sound(is_moving)
+
+
+func die()->void:
+	player_died.emit()

@@ -2,8 +2,8 @@ extends Control
 
 
 func _on_retry_pressed() -> void:
-	pass # Replace with function body.
+	Global.game_controller.start_level_1()
 
 
 func _on_main_pressed() -> void:
-	pass # Replace with function body.
+	Global.game_controller.return_to_main_menu()

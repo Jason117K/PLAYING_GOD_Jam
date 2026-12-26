@@ -28,6 +28,7 @@ const MAIN_MENU_SCENE_UID : String = "uid://ba7jwh8x4kowx"
 const CREDITS_SCENE_UID : String = "uid://yukjg2wbjqs0"
 const CONTROLS_SCENE_UID : String = "uid://bhg423g1q718d"
 const OPTIONS_SCENE_UID : String = "uid://b2jp425hjyeqf"
+const DEATH_SCENE_UID : String = "uid://y5lvjtq56ga0"
 
 
 const IN_GAME_HUD_SCENE_UID : String = "uid://ce1ti520l1do8"
@@ -90,6 +91,7 @@ func _init_player()->void:
 		return 
 	player.pause_game.connect(pause_game)
 	entity_root.add_child(player)
+	player.player_died.connect(player_died)
 
 func pause_game()->void:
 	pause_root.show()
@@ -185,6 +187,12 @@ func spawn_enemy(new_enemy,awaken)->void:
 	entity_root.add_child.call_deferred(new_enemy)
 	if awaken:
 		new_enemy.awaken()
+
+func player_died()->void:
+	clear_level_scene()
+	change_hud_scene(DEATH_SCENE_UID)
+	
+
 
 func quit_game()->void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
