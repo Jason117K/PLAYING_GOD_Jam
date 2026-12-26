@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="13_6wimc"]
 [ext_resource type="Script" uid="uid://lfwydjqqo0k2" path="res://_Entities/Enemies/BombSpider/execute.gd" id="14_8vqqq"]
 [ext_resource type="Texture2D" uid="uid://c0lkovurgjuhc" path="res://_Entities/Enemies/TeleportSpyder/Spydyr_Execution-Sheet.png" id="14_k13ou"]
+[ext_resource type="Texture2D" uid="uid://ddevlrsjimexa" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="18_xt4hn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
 size = Vector2(33, 37)
@@ -241,6 +242,84 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wimc"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(0, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvb2h"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(110, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puh5f"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(220, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pomu0"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(330, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g125r"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(440, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gi873"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(550, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvt2w"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(660, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb7tu"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(770, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdncx"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(880, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e6kt"]
+atlas = ExtResource("18_xt4hn")
+region = Rect2(990, 0, 110, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1qy2i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wimc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvb2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puh5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pomu0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g125r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gi873")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvt2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb7tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdncx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e6kt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
 [node name="SpyderMT" type="CharacterBody2D" unique_id=1430921197 groups=["ContactDMG", "Enemy"]]
 z_index = 1
 collision_layer = 16
@@ -251,8 +330,13 @@ blood_profile = ExtResource("2_l0t33")
 health = 100.0
 execute_threshold_percent = 0.1
 max_health = 100.0
+knockback_force_val = null
 knockback_duration = 0.2
+speed_mult = null
+stun_amount = null
 stun_threshold = 10.0
+enemy_type = null
+debug = null
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("2_k13ou")
@@ -351,6 +435,13 @@ one_shot = true
 [node name="HitFlashTimer" type="Timer" parent="." unique_id=1091261251]
 wait_time = 0.2
 one_shot = true
+
+[node name="DeathBlood" type="AnimatedSprite2D" parent="." unique_id=1884915944]
+position = Vector2(-26, -3)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_1qy2i")
+frame = 9
+frame_progress = 1.0
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="FiniteStateMachine/Shoot/BurstDelay" to="FiniteStateMachine/Shoot" method="_on_burst_delay_timeout"]

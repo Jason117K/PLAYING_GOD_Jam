@@ -4,6 +4,7 @@ class_name EnhancedAnimatedSprite2D extends AnimatedSprite2D
 @export var new_base_color := Color("c2fe0c")
 @export var ignore_swap := false
 
+@warning_ignore("unused_private_class_variable")
 var _flash_tween: Tween
 
 

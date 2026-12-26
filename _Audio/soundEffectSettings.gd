@@ -23,6 +23,8 @@ enum SOUND_EFFECT_TYPE {
 	EXECUTION_SQUELCH,
 	PLAYER_DEATH,
 	PLAYER_VICTORY,
+	PLAYER_BOOST_DASH,
+	PLAYER_MOVE
 }
 
 @export_range(0, 40) var limit: int = 5 ## Maximum number of this SoundEffect to play simultaneously before culled.

@@ -18,6 +18,8 @@
 [ext_resource type="AudioStream" uid="uid://cffc257erymlu" path="res://_Audio/SFX/ENEMY_LASER_SHOOT.wav" id="16_yypxa"]
 [ext_resource type="AudioStream" uid="uid://dfqkux3vpek4w" path="res://_Audio/SFX/EXECUTION_SQUELCH.wav" id="17_2uqr0"]
 [ext_resource type="AudioStream" uid="uid://7vhn5j4cvput" path="res://_Audio/SFX/PLAYER_DEATH.wav" id="18_qy5pu"]
+[ext_resource type="AudioStream" uid="uid://bl1xsc1x823pm" path="res://_Audio/SFX/PLAYER_BOOST.wav" id="19_mn4nw"]
+[ext_resource type="AudioStream" uid="uid://c7phoh818gwvm" path="res://_Audio/SFX/PLAYER_MOVE.mp3" id="20_ltoy2"]
 
 [sub_resource type="Resource" id="Resource_8vqqq"]
 script = ExtResource("2_xfhod")
@@ -127,6 +129,18 @@ script = ExtResource("2_xfhod")
 type = 17
 metadata/_custom_type_script = "uid://dvetau2iulalg"
 
+[sub_resource type="Resource" id="Resource_j3qvv"]
+script = ExtResource("2_xfhod")
+type = 18
+sound_effect = ExtResource("19_mn4nw")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
+[sub_resource type="Resource" id="Resource_xp6xn"]
+script = ExtResource("2_xfhod")
+type = 19
+sound_effect = ExtResource("20_ltoy2")
+metadata/_custom_type_script = "uid://dvetau2iulalg"
+
 [node name="AudioManager" type="Node2D" unique_id=1780840615]
 script = ExtResource("1_enj5d")
-sound_effects = Array[ExtResource("2_xfhod")]([SubResource("Resource_8vqqq"), SubResource("Resource_l0t33"), SubResource("Resource_fa87f"), SubResource("Resource_xt4hn"), SubResource("Resource_63iel"), SubResource("Resource_y2nop"), SubResource("Resource_v61wu"), SubResource("Resource_g13nd"), SubResource("Resource_obtrj"), SubResource("Resource_ry7jv"), SubResource("Resource_6wimc"), SubResource("Resource_mvb2h"), SubResource("Resource_puh5f"), SubResource("Resource_pomu0"), SubResource("Resource_g125r"), SubResource("Resource_rvt2w"), SubResource("Resource_gi873"), SubResource("Resource_bb7tu")])
+sound_effects = Array[ExtResource("2_xfhod")]([SubResource("Resource_8vqqq"), SubResource("Resource_l0t33"), SubResource("Resource_fa87f"), SubResource("Resource_xt4hn"), SubResource("Resource_63iel"), SubResource("Resource_y2nop"), SubResource("Resource_v61wu"), SubResource("Resource_g13nd"), SubResource("Resource_obtrj"), SubResource("Resource_ry7jv"), SubResource("Resource_6wimc"), SubResource("Resource_mvb2h"), SubResource("Resource_puh5f"), SubResource("Resource_pomu0"), SubResource("Resource_g125r"), SubResource("Resource_rvt2w"), SubResource("Resource_gi873"), SubResource("Resource_bb7tu"), SubResource("Resource_j3qvv"), SubResource("Resource_xp6xn")])

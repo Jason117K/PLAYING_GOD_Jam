@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://bgc1iths0l45a" path="res://_Entities/Player/Scripts/health_component.gd" id="17_tj0cd"]
 [ext_resource type="Script" uid="uid://b6qntmo051htf" path="res://_Utilities/camera_2d.gd" id="18_ep4tu"]
 [ext_resource type="Script" uid="uid://bg6yhd06172gv" path="res://_Entities/Player/Scripts/dash_fx.gd" id="19_bsfyu"]
+[ext_resource type="AudioStream" uid="uid://c7phoh818gwvm" path="res://_Audio/SFX/PLAYER_MOVE.mp3" id="21_dlwf8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pkqft"]
 shader = ExtResource("2_vphin")
@@ -27,6 +28,8 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fxmh2"]
 atlas = ExtResource("2_bq2wx")
@@ -49,6 +52,8 @@ shader_parameter/color_to_change = Color(0.6, 0.8980392, 0.3137255, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5cexd"]
 atlas = ExtResource("3_6l715")
@@ -483,6 +488,8 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6uoo7"]
 atlas = ExtResource("5_6l715")
@@ -596,6 +603,8 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
 size = Vector2(253.5, 570)
@@ -735,6 +744,10 @@ color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 ghost_interval = 0.01
 stretch = 1.5
 slow_mo_scale = 1.0
+
+[node name="MoveAudio" type="AudioStreamPlayer2D" parent="." unique_id=133434799]
+stream = ExtResource("21_dlwf8")
+parameters/looping = true
 
 [connection signal="animation_looped" from="Visuals/Gun" to="Visuals/Gun" method="_on_animation_looped"]
 [connection signal="frame_changed" from="Visuals/Gun" to="Visuals/Gun" method="_on_frame_changed"]

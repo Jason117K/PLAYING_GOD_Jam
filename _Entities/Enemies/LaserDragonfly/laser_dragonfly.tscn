@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_slocu"]
 [ext_resource type="Texture2D" uid="uid://c73xkyvqgd8g8" path="res://_Entities/Enemies/LaserDragonfly/Dragonfly_Execution-Sheet.png" id="21_aaipj"]
 [ext_resource type="Script" uid="uid://lfwydjqqo0k2" path="res://_Entities/Enemies/BombSpider/execute.gd" id="21_sktou"]
+[ext_resource type="Texture2D" uid="uid://ddevlrsjimexa" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="24_ka0pb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
 shader = ExtResource("1_opy87")
@@ -469,6 +470,84 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wimc"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(0, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvb2h"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(110, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puh5f"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(220, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pomu0"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(330, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g125r"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(440, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gi873"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(550, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvt2w"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(660, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb7tu"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(770, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdncx"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(880, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e6kt"]
+atlas = ExtResource("24_ka0pb")
+region = Rect2(990, 0, 110, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_llni4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wimc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvb2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puh5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pomu0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g125r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gi873")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvt2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb7tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdncx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e6kt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
 [node name="Laser_Dragonfly" type="CharacterBody2D" unique_id=1430921197 groups=["ContactDMG"]]
 z_index = 1
 material = SubResource("ShaderMaterial_ebrqp")
@@ -498,6 +577,7 @@ animation = &"shoot"
 autoplay = "walk"
 script = ExtResource("5_ka0pb")
 original_base_color = Color(0.003921569, 1, 1, 1)
+new_base_color = Color(0.003921569, 1, 1, 1)
 ignore_swap = true
 
 [node name="Laser" type="AnimatedSprite2D" parent="AnimatedSprite2D" unique_id=1187719425]
@@ -645,6 +725,13 @@ one_shot = true
 [node name="HitFlashTimer" type="Timer" parent="." unique_id=1014007833]
 wait_time = 0.5
 one_shot = true
+
+[node name="DeathBlood" type="AnimatedSprite2D" parent="." unique_id=695053983]
+position = Vector2(15, -1)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_llni4")
+frame = 9
+frame_progress = 1.0
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="FiniteStateMachine/Shoot" method="_on_animated_sprite_2d_frame_changed"]

@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://bxf40e4r3hdqi" path="res://_Entities/Enemies/SawCentipede/segement_area.gd" id="16_o8v61"]
 [ext_resource type="Texture2D" uid="uid://c86fr1p1b5iii" path="res://_Entities/Enemies/SawCentipede/Centipede_Execution-Sheet.png" id="18_edc4l"]
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_1tdg6"]
+[ext_resource type="Texture2D" uid="uid://ddevlrsjimexa" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="21_xo7xw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
 shader = ExtResource("1_rgbi7")
@@ -267,6 +268,84 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wimc"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(0, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvb2h"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(110, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puh5f"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(220, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pomu0"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(330, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g125r"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(440, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gi873"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(550, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvt2w"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(660, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb7tu"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(770, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdncx"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(880, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e6kt"]
+atlas = ExtResource("21_xo7xw")
+region = Rect2(990, 0, 110, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yjmio"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wimc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvb2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puh5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pomu0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g125r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gi873")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvt2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb7tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdncx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e6kt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
 [node name="Saw_Centipede" type="CharacterBody2D" unique_id=1430921197 node_paths=PackedStringArray("all_hurtboxes", "head", "nav_agent", "segments_container", "head_sprite", "segment_sprites") groups=["ContactDMG"]]
 z_index = 1
 material = SubResource("ShaderMaterial_ebrqp")
@@ -307,6 +386,7 @@ autoplay = "walk"
 script = ExtResource("5_r5akg")
 animations_to_speed_up = [NodePath("../SegementContainer/Segement_0/AnimSegment"), NodePath("../SegementContainer/Segement_1/AnimSegment"), NodePath("../SegementContainer/Segement_2/AnimSegment"), NodePath("../SegementContainer/Segement_3/AnimSegment"), NodePath("../SegementContainer/Segement_4/AnimSegment"), NodePath("../SegementContainer/Segement_5/AnimSegment"), NodePath("../SegementContainer/Segement_6/AnimSegment"), NodePath("../SegementContainer/Segement_7/AnimSegment"), NodePath("../SegementContainer/Segement_8/AnimSegment"), NodePath("../SegementContainer/Segement_9/AnimSegment")]
 original_base_color = Color(0.003921569, 1, 1, 1)
+new_base_color = Color(0.003921569, 1, 1, 1)
 ignore_swap = true
 
 [node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
@@ -576,6 +656,11 @@ one_shot = true
 [node name="HitFlashTimer" type="Timer" parent="." unique_id=1682039744]
 wait_time = 0.5
 one_shot = true
+
+[node name="DeathBlood" type="AnimatedSprite2D" parent="." unique_id=1749657950]
+position = Vector2(24, 0)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_yjmio")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]

@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://bnofu7e1eyftu" path="res://_Entities/Enemies/BombSpider/shockwave.gd" id="17_gyi01"]
 [ext_resource type="Texture2D" uid="uid://dttrihy4o7auc" path="res://_Entities/Enemies/BombSpider/OrbWeaver_Execution-Sheet.png" id="19_rxhjk"]
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_jysi1"]
+[ext_resource type="Texture2D" uid="uid://ddevlrsjimexa" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="22_6pbsq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
 shader = ExtResource("1_byfta")
@@ -393,6 +394,84 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wimc"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(0, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvb2h"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(110, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puh5f"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(220, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pomu0"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(330, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g125r"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(440, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gi873"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(550, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvt2w"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(660, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb7tu"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(770, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdncx"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(880, 0, 110, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e6kt"]
+atlas = ExtResource("22_6pbsq")
+region = Rect2(990, 0, 110, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xdg0a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wimc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mvb2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puh5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pomu0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g125r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gi873")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvt2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb7tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdncx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e6kt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
 [node name="Bomb_Spyder" type="CharacterBody2D" unique_id=1430921197 groups=["ContactDMG"]]
 z_index = 1
 material = SubResource("ShaderMaterial_ebrqp")
@@ -427,6 +506,7 @@ sprite_frames = SubResource("SpriteFrames_4ieou")
 animation = &"explode"
 script = ExtResource("5_ikq8r")
 original_base_color = Color(0.003921569, 1, 1, 1)
+new_base_color = Color(0.003921569, 1, 1, 1)
 ignore_swap = true
 
 [node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
@@ -522,6 +602,13 @@ one_shot = true
 [node name="HitFlashTimer" type="Timer" parent="." unique_id=1472201813]
 wait_time = 0.5
 one_shot = true
+
+[node name="DeathBlood" type="AnimatedSprite2D" parent="." unique_id=1861263343]
+position = Vector2(-63, -2)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_xdg0a")
+frame = 9
+frame_progress = 1.0
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="body_entered" from="HitboxArea" to="." method="_on_hitbox_area_body_entered"]

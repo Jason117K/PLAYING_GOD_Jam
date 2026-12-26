@@ -24,6 +24,7 @@ class_name MechEnemy extends CharacterBody2D
 @onready var play_execution := false 
 @onready var slow_death_timer : Timer = $SlowDeath
 @onready var hit_flash_timer : Timer = $HitFlashTimer
+@onready var death_anim_blood : AnimatedSprite2D = $DeathBlood
 var slow_death_timer_started := false
 var hurtbox_collision_shape : CollisionShape2D
 
@@ -40,6 +41,8 @@ signal is_being_executed
 signal execution_finished
 
 func _ready() -> void:
+	death_anim_blood.hide()
+	death_anim_blood.animation_finished.connect(blood_death)
 	if debug:
 		print("KNOCK BACK DURATRION IS ", knockback_duration)
 	Global.register_enemy(self)
@@ -162,18 +165,29 @@ func execute_death()->void:
 func finish_execute_death()->void:
 	execution_finished.emit()
 	#Global.player.heal()
-	die()
+	die(false)
 	
 	
 func take_hit(hit_position: Vector2, direction: Vector2) -> void:
 	get_tree().call_group(BloodLayer.GROUP, &"splatter", hit_position, direction, blood_profile)
 		
 
-func die()->void:
+func die(play_death_blood : bool = true)->void:
 	break_lock_on.emit(self)
 	if debug:
 		print(self , " : is dying should emit signal")
 	this_enemy_died.emit(self)
+	if play_death_blood:
+		play_death_blood_anim()
+		return
+	
+	queue_free()
+
+func play_death_blood_anim()->void:
+	#print("PLAY BLOOD DEATH")
+	death_anim_blood.play()
+
+func blood_death()->void:
 	queue_free()
 
 
