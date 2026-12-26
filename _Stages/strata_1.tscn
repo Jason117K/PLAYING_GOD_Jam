@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://b8achmqiaaxdr" path="res://_Stages/Scripts/fish_eye_group.gd" id="16_ff8d0"]
 [ext_resource type="Texture2D" uid="uid://cy1cwf65idrg" path="res://_Entities/Player/Sprites/Bunk_Impact_Link.png" id="16_mljcj"]
 [ext_resource type="Script" uid="uid://bkoi07v7gjo17" path="res://_Assets/Resources/blood_layer.gd" id="19_yr4g7"]
+[ext_resource type="PackedScene" uid="uid://dq7u6o0lvopp" path="res://city_backdrop/city_backdrop.tscn" id="20_83gyf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ff8d0"]
 shader = ExtResource("3_repuo")
@@ -56,7 +57,10 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(-4663, -2847, -4624, 30
 [node name="Strata_1" type="Node2D" unique_id=899957748]
 script = ExtResource("1_5e7mj")
 
+[node name="CityBackdrop" parent="." unique_id=1127767946 instance=ExtResource("20_83gyf")]
+
 [node name="FishEyeGroup" type="CanvasGroup" parent="." unique_id=1630343206]
+visible = false
 material = SubResource("ShaderMaterial_ff8d0")
 script = ExtResource("16_ff8d0")
 
@@ -70,7 +74,7 @@ offset_top = -3354.0
 offset_right = 5324.0
 offset_bottom = 3515.0
 mouse_filter = 2
-color = Color(0, 0, 0, 1)
+color = Color(0, 0, 0, 0.44313726)
 
 [node name="SpawnManager" type="Node" parent="." unique_id=1283617633]
 script = ExtResource("11_pcajk")

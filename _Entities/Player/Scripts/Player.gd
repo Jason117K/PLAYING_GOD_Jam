@@ -11,7 +11,7 @@ extends CharacterBody2D
 @export var debug := false
 
 @export var screen_margin : float = 32.0 
-
+@onready var move_audio_player := $MoveAudio
 @onready var pile_bunker := $PileBunker
 @onready var dash_anim_sprite_comp := $Visuals/Dash_Sprites
 @onready var fsm = $FiniteStateMachine
@@ -243,3 +243,5 @@ func finish_execution()->void:
 	health_comp.is_invulnerable = false
 	#pilebunker_hitbox.monitoring = true
 	
+func set_jetpack_sound(is_moving : bool )->void:
+	move_audio_player.set_jetpack_sound(is_moving)

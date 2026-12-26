@@ -21,6 +21,9 @@
 [ext_resource type="Texture2D" uid="uid://c86fr1p1b5iii" path="res://_Entities/Enemies/SawCentipede/Centipede_Execution-Sheet.png" id="18_edc4l"]
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_1tdg6"]
 [ext_resource type="Texture2D" uid="uid://ddevlrsjimexa" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="21_xo7xw"]
+[ext_resource type="Material" uid="uid://v6hv4bnl6a3p" path="res://_Assets/Resources/glitch_material.tres" id="22_kv2a3"]
+[ext_resource type="Texture2D" uid="uid://d3j4mhnh2slbt" path="res://_Entities/Enemies/Centipede_Sprite.png" id="23_8m3sn"]
+[ext_resource type="Script" uid="uid://cj0ch8lm85bce" path="res://_Entities/Enemies/spawn_glitch.gd" id="23_r5akg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
 shader = ExtResource("1_rgbi7")
@@ -366,6 +369,7 @@ blood_profile = ExtResource("3_rgbi7")
 health = 100.0
 max_health = 100.0
 enemy_type = 3
+death_anim_sfx_frame = 8
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("3_yjmio")
@@ -661,6 +665,15 @@ one_shot = true
 position = Vector2(24, 0)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_yjmio")
+
+[node name="GlitchSpawn" type="Sprite2D" parent="." unique_id=1109110475]
+material = ExtResource("22_kv2a3")
+texture = ExtResource("23_8m3sn")
+
+[node name="SpawnGlitch" type="Node" parent="." unique_id=1775425810 node_paths=PackedStringArray("sprite")]
+script = ExtResource("23_r5akg")
+sprite = NodePath("../GlitchSpawn")
+glitch_material = ExtResource("22_kv2a3")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="FiniteStateMachine/Stun/Stun" to="FiniteStateMachine/Stun" method="_on_stun_timeout"]

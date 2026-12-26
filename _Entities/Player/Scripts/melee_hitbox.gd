@@ -14,6 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 	#player.boost_hit(body)
 	if body.has_method("take_damage"):
 		pile_bunker.hit_successful = true
+		Global.camera.screen_shake(4,0.5)
 		body.take_damage(player.get_pb_damage(),player.get_pb_stun())
 		#player.boost_hit(body)
 		if body.get_health()>0:

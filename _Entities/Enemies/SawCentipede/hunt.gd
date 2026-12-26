@@ -12,11 +12,12 @@ func enter() -> void:
 
 
 func update(_delta: float) -> void:
-	if enemy.head_sprite.global_position.distance_to(
-		enemy.player.global_position) < activate_lunge_distance:
-		if debug:
-			print("Enter Lunge State")
-		exit_state("Lunge")
+	if enemy.spawn_finished:
+		if enemy.head_sprite.global_position.distance_to(
+			enemy.player.global_position) < activate_lunge_distance:
+			if debug:
+				print("Enter Lunge State")
+			exit_state("Lunge")
 
 func exit_state(new_state : String = "Stun")->void:
 	transition(new_state)

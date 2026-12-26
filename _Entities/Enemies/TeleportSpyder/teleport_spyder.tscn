@@ -18,6 +18,9 @@
 [ext_resource type="Script" uid="uid://lfwydjqqo0k2" path="res://_Entities/Enemies/BombSpider/execute.gd" id="14_8vqqq"]
 [ext_resource type="Texture2D" uid="uid://c0lkovurgjuhc" path="res://_Entities/Enemies/TeleportSpyder/Spydyr_Execution-Sheet.png" id="14_k13ou"]
 [ext_resource type="Texture2D" uid="uid://ddevlrsjimexa" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="18_xt4hn"]
+[ext_resource type="Script" uid="uid://cj0ch8lm85bce" path="res://_Entities/Enemies/spawn_glitch.gd" id="19_63iel"]
+[ext_resource type="Material" uid="uid://v6hv4bnl6a3p" path="res://_Assets/Resources/glitch_material.tres" id="19_y2nop"]
+[ext_resource type="Texture2D" uid="uid://cowm1mw1g3kq1" path="res://_Entities/Enemies/Spyder_Sprite.png" id="20_v61wu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
 size = Vector2(33, 37)
@@ -330,13 +333,9 @@ blood_profile = ExtResource("2_l0t33")
 health = 100.0
 execute_threshold_percent = 0.1
 max_health = 100.0
-knockback_force_val = null
 knockback_duration = 0.2
-speed_mult = null
-stun_amount = null
 stun_threshold = 10.0
-enemy_type = null
-debug = null
+death_anim_sfx_frame = 5
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("2_k13ou")
@@ -430,6 +429,7 @@ frame = 4
 frame_progress = 0.36889604
 
 [node name="SlowDeath" type="Timer" parent="." unique_id=514609817]
+wait_time = 0.3
 one_shot = true
 
 [node name="HitFlashTimer" type="Timer" parent="." unique_id=1091261251]
@@ -442,6 +442,16 @@ rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_1qy2i")
 frame = 9
 frame_progress = 1.0
+
+[node name="GlitchSpawn" type="Sprite2D" parent="." unique_id=344581080]
+material = ExtResource("19_y2nop")
+texture = ExtResource("20_v61wu")
+
+[node name="SpawnGlitch" type="Node" parent="." unique_id=1758981323 node_paths=PackedStringArray("sprite")]
+script = ExtResource("19_63iel")
+sprite = NodePath("../GlitchSpawn")
+glitch_material = ExtResource("19_y2nop")
+duration = 2.0
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="FiniteStateMachine/Shoot/BurstDelay" to="FiniteStateMachine/Shoot" method="_on_burst_delay_timeout"]

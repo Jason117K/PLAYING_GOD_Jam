@@ -24,6 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://c73xkyvqgd8g8" path="res://_Entities/Enemies/LaserDragonfly/Dragonfly_Execution-Sheet.png" id="21_aaipj"]
 [ext_resource type="Script" uid="uid://lfwydjqqo0k2" path="res://_Entities/Enemies/BombSpider/execute.gd" id="21_sktou"]
 [ext_resource type="Texture2D" uid="uid://ddevlrsjimexa" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="24_ka0pb"]
+[ext_resource type="Material" uid="uid://v6hv4bnl6a3p" path="res://_Assets/Resources/glitch_material.tres" id="25_u5jve"]
+[ext_resource type="Script" uid="uid://cj0ch8lm85bce" path="res://_Entities/Enemies/spawn_glitch.gd" id="26_0ooto"]
+[ext_resource type="Texture2D" uid="uid://cruok6pudy28" path="res://_Entities/Enemies/DragonflySprite.png" id="26_tp41j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
 shader = ExtResource("1_opy87")
@@ -559,6 +562,7 @@ blood_profile = ExtResource("3_8bknq")
 health = 200.0
 max_health = 200.0
 enemy_type = 1
+death_anim_sfx_frame = 6
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("3_sktou")
@@ -732,6 +736,15 @@ rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_llni4")
 frame = 9
 frame_progress = 1.0
+
+[node name="GlitchSpawn" type="Sprite2D" parent="." unique_id=586608529]
+material = ExtResource("25_u5jve")
+texture = ExtResource("26_tp41j")
+
+[node name="SpawnGlitch" type="Node" parent="." unique_id=865503669 node_paths=PackedStringArray("sprite")]
+script = ExtResource("26_0ooto")
+sprite = NodePath("../GlitchSpawn")
+glitch_material = ExtResource("25_u5jve")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="FiniteStateMachine/Shoot" method="_on_animated_sprite_2d_frame_changed"]

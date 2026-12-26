@@ -11,8 +11,9 @@ func enter() -> void:
 
 func update(_delta: float) -> void:
 	if enemy.player != null:
-		transition(primary_state)
+		exit_state(primary_state)
 
 
 func exit_state(new_state : String = "Stun")->void:
-	transition(new_state)
+	if enemy.spawn_finished:
+		transition(new_state)

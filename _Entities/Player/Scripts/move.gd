@@ -7,6 +7,7 @@ func _ready() -> void:
 	player.player_knocked_back.connect(transition_to_idle)
 
 func enter() -> void:
+	player.set_jetpack_sound(true)
 	if debug:
 		print("Entering Move State ", player )
 	# Play idle animation here
@@ -18,8 +19,8 @@ func update(_delta: float) -> void:
 		if debug:
 			print("Hit the Dash Key In Move")
 		if player.dash_cooldown_left <= 0.0:
-		
-			transition("Dash")
+			
+			exit_state("Dash")
 			return
 			
 				
@@ -54,6 +55,9 @@ func update(_delta: float) -> void:
 		player.facing = input.normalized()
 
 func transition_to_idle()->void:
-	transition("Idle")
+	player.set_jetpack_sound(false)
+	exit_state("Idle")
 	
 	
+func exit_state(new_state : String = "Idle")->void:
+	transition(new_state)

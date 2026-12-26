@@ -14,8 +14,10 @@ extends Node
 
 @export_group("Streaks")
 @export var color := Color("4f7dff")
-@export var streak_count := 30
+@export var streak_count := 16
 @export var streak_half_width := 14.0
+## Shortest and longest streak, in art pixels.
+@export var streak_length := Vector2i(10, 24)
 @export var streak_speed := Vector2(400.0, 800.0)
 
 @export_group("Ghosts")
@@ -25,10 +27,11 @@ extends Node
 
 @export_group("Camera")
 @export var camera_bump := 12.0
-@export var zoom_punch := 0.03
+## Leave at 0 for pixel art: a fractional zoom makes pixels uneven sizes.
+@export var zoom_punch := 0.0
 
 @export_group("Stretch")
-@export_range(1.0, 1.5, 0.05) var stretch := 1.25
+@export_range(1.0, 1.5, 0.05) var stretch := 1.15
 
 @export_group("Slow motion")
 @export_range(0.1, 1.0, 0.05) var slow_mo_scale := 0.8
@@ -36,13 +39,8 @@ extends Node
 
 var _ghost_timer := 0.0
 var _slow_mo_id := 0
-var _streak_texture: GradientTexture2D
 
 @onready var _player: Node2D = get_parent()
-@onready var camera := $"../Camera2D"
-
-func _ready() -> void:
-	_streak_texture = _make_streak_texture()
 
 
 func _exit_tree() -> void:
@@ -56,7 +54,7 @@ func start(dir: Vector2, power := 1.0) -> void:
 	if use_streaks:
 		_spawn_streaks(dir)
 	if use_camera:
-		#var camera := get_tree().get_first_node_in_group("game_camera") as GameCamera
+		var camera := get_tree().get_first_node_in_group("game_camera") as PlayerCamera
 		if camera:
 			camera.bump(dir * camera_bump * power)
 			camera.punch_zoom(zoom_punch * power)
@@ -75,42 +73,21 @@ func tick(dir: Vector2, delta: float) -> void:
 
 
 func _spawn_streaks(dir: Vector2) -> void:
-	var p := CPUParticles2D.new()
-	p.emitting = false
-	p.one_shot = true
-	p.explosiveness = 1.0
-	p.amount = streak_count
-	p.lifetime = 0.15
-	p.local_coords = true  # The node stays still, so this is world space.
-	p.texture = _streak_texture
-
-	var additive := CanvasItemMaterial.new()
-	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	p.material = additive
-
-	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	p.emission_rect_extents = Vector2(4.0, streak_half_width)
-	p.direction = Vector2.RIGHT
-	p.spread = 0.0
-	p.gravity = Vector2.ZERO
-	p.initial_velocity_min = streak_speed.x
-	p.initial_velocity_max = streak_speed.y
-	p.damping_min = 2000.0
-	p.damping_max = 3000.0
-	p.scale_amount_min = 0.7
-	p.scale_amount_max = 1.3
-	p.color = Color(color, 0.5)
-
-	var fade := Gradient.new()
-	fade.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0)])
-	p.color_ramp = fade
-
-	_player.get_parent().add_child(p)
-	p.z_index = _player.z_index
-	p.global_position = _player.global_position + dir * 8.0
-	p.global_rotation = dir.angle()
-	p.emitting = true
-	get_tree().create_timer(1.0).timeout.connect(p.queue_free)
+	var side := dir.orthogonal()
+	for i in streak_count:
+		var streak := PixelStreak.new()
+		streak.direction = dir
+		streak.length = randi_range(streak_length.x, streak_length.y)
+		streak.thickness = randi_range(1, 2)
+		streak.colors = [color, color.darkened(0.4), color.darkened(0.7)]
+		streak.lifetime = randf_range(0.12, 0.2)
+		streak.velocity = dir * randf_range(streak_speed.x, streak_speed.y)
+		streak.damping = 2500.0
+		_player.get_parent().add_child(streak)
+		streak.z_index = _player.z_index
+		streak.place(_player.global_position \
+				+ dir * randf_range(4.0, 10.0) \
+				+ side * randf_range(-streak_half_width, streak_half_width))
 
 
 func _spawn_ghost() -> void:
@@ -123,8 +100,14 @@ func _spawn_ghost() -> void:
 	ghost.global_transform = visuals.global_transform
 	ghost.modulate = Color(color, ghost_alpha)
 
+	ghost.global_position = PixelFX.snap(ghost.global_position)
+
+	# Fade in three clear steps.
 	var tween := ghost.create_tween()
-	tween.tween_property(ghost, "modulate:a", 0.0, ghost_fade)
+	for step in [0.66, 0.33]:
+		tween.tween_interval(ghost_fade / 3.0)
+		tween.tween_property(ghost, "modulate:a", ghost_alpha * step, 0.0)
+	tween.tween_interval(ghost_fade / 3.0)
 	tween.tween_callback(ghost.queue_free)
 
 
@@ -136,14 +119,3 @@ func _slow_mo() -> void:
 	await get_tree().create_timer(slow_mo_time, true, false, true).timeout
 	if id == _slow_mo_id:
 		Engine.time_scale = 1.0
-
-
-func _make_streak_texture() -> GradientTexture2D:
-	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.7, 1.0])
-	gradient.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color(1, 1, 1, 0)])
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.width = 48
-	texture.height = 3
-	return texture

@@ -22,6 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://dttrihy4o7auc" path="res://_Entities/Enemies/BombSpider/OrbWeaver_Execution-Sheet.png" id="19_rxhjk"]
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/Scripts/stun.gd" id="20_jysi1"]
 [ext_resource type="Texture2D" uid="uid://ddevlrsjimexa" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="22_6pbsq"]
+[ext_resource type="Material" uid="uid://v6hv4bnl6a3p" path="res://_Assets/Resources/glitch_material.tres" id="23_b6ewu"]
+[ext_resource type="Texture2D" uid="uid://dimplwi2nxvuv" path="res://_Entities/Enemies/BombSprite.png" id="24_pclqd"]
+[ext_resource type="Script" uid="uid://cj0ch8lm85bce" path="res://_Entities/Enemies/spawn_glitch.gd" id="24_rlqq1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ebrqp"]
 shader = ExtResource("1_byfta")
@@ -484,6 +487,7 @@ blood_profile = ExtResource("3_r8uj2")
 health = 500.0
 max_health = 500.0
 enemy_type = 2
+death_anim_sfx_frame = 6
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("3_r3b1b")
@@ -609,6 +613,15 @@ rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_xdg0a")
 frame = 9
 frame_progress = 1.0
+
+[node name="GlitchSpawn" type="Sprite2D" parent="." unique_id=1419381015]
+material = ExtResource("23_b6ewu")
+texture = ExtResource("24_pclqd")
+
+[node name="SpawnGlitch" type="Node" parent="." unique_id=1051845812 node_paths=PackedStringArray("sprite")]
+script = ExtResource("24_rlqq1")
+sprite = NodePath("../GlitchSpawn")
+glitch_material = ExtResource("23_b6ewu")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="body_entered" from="HitboxArea" to="." method="_on_hitbox_area_body_entered"]

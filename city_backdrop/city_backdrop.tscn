@@ -1,0 +1,49 @@
+[gd_scene format=4 uid="uid://dq7u6o0lvopp"]
+
+[ext_resource type="Shader" uid="uid://btt8u51mnmpn0" path="res://city_backdrop/city_backdrop.gdshader" id="1"]
+[ext_resource type="Texture2D" uid="uid://bm5u0cj3slxx4" path="res://city_backdrop/city_heights.png" id="2"]
+[ext_resource type="Script" uid="uid://crwhcqugy22c7" path="res://city_backdrop/city_backdrop.gd" id="3"]
+
+[sub_resource type="ShaderMaterial" id="material"]
+shader = ExtResource("1")
+shader_parameter/heights = ExtResource("2")
+shader_parameter/pixel_size = 1.0
+shader_parameter/tower_lean = 0.25
+shader_parameter/march_steps = 24
+shader_parameter/ground_color = Color(0, 0, 0, 1)
+shader_parameter/building_color = Color(0.761, 0.996, 0.047, 1)
+shader_parameter/roof_brightness = 0.16
+shader_parameter/wall_brightness = 0.035
+shader_parameter/ripple_speed = 260.0
+shader_parameter/ripple_width = 26.0
+shader_parameter/ripple_push = 14.0
+shader_parameter/ripple_lift = 1.5
+shader_parameter/ripple_glow = 9.0
+shader_parameter/scroll = Vector2(0, 0)
+shader_parameter/ripple_count = 0
+shader_parameter/ripples = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.05
+glow_blend_mode = 0
+glow_hdr_threshold = 0.9
+
+[node name="CityBackdrop" type="CanvasLayer" unique_id=458173789]
+layer = -100
+
+[node name="City" type="ColorRect" parent="." unique_id=456915062]
+material = SubResource("material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")
+flight_velocity = Vector2(0, 0)
+
+[node name="Glow" type="WorldEnvironment" parent="." unique_id=370009052]
+environment = SubResource("environment")

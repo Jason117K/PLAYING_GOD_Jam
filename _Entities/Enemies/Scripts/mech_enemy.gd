@@ -1,5 +1,6 @@
 class_name MechEnemy extends CharacterBody2D
 
+@onready var _spawn_glitch: SpawnGlitch = $SpawnGlitch
 @export var blood_profile: BloodProfile
 @export var health : float = 10
 @export var execute_threshold_percent := 0.25
@@ -11,6 +12,7 @@ class_name MechEnemy extends CharacterBody2D
 @export var stun_threshold := 1.0
 @export var enemy_type : Global.Enemy_Types 
 @export var debug := false
+@export var death_anim_sfx_frame := 2
 
 @onready var health_comp := $HealthComp
 @onready var lock_on_sprite := $Lock_On_Sprite
@@ -32,7 +34,7 @@ var player
 var knockback : Vector2 = Vector2.ZERO
 var knockback_timer : float = 0.0
 var knockback_active : bool = false 
-
+var spawn_finished : bool = false 
 
 signal this_enemy_died(dead_enemy : CharacterBody2D)
 signal lock_on_requested(requesting_enemy : CharacterBody2D)
@@ -41,8 +43,14 @@ signal is_being_executed
 signal execution_finished
 
 func _ready() -> void:
+	
 	death_anim_blood.hide()
+	anim_sprite_comp.hide()
+	
+	
+	#_spawn_glitch.finished.connect(finish_spawn)
 	death_anim_blood.animation_finished.connect(blood_death)
+	
 	if debug:
 		print("KNOCK BACK DURATRION IS ", knockback_duration)
 	Global.register_enemy(self)
@@ -61,6 +69,13 @@ func _ready() -> void:
 		hurtbox_collision_shape = $HeadSprite/HeadSprite2/HurtboxArea/CollisionShape2D
 	slow_death_timer.timeout.connect(finish_slow_die)
 	hit_flash_timer.timeout.connect(stop_hit_flash)
+	
+	
+func finish_spawn()->void:
+	spawn_finished = true 
+	anim_sprite_comp.show()
+	
+	
 func adjust_health_bar_visibility()->void:
 	health_bar.visible = lock_on_sprite.visible
 	
@@ -153,13 +168,21 @@ func enter_execution_state()->void:
 	this_FSM.current_state.exit_state("Execute")
 	
 func execute_death()->void:
-	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
+	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
 	health_comp.is_invulnerable = true 
 	is_being_executed.emit()
 	anim_sprite_comp.hide()
 	death_anim.show()
 	death_anim.animation_finished.connect(finish_execute_death)
+	death_anim.frame_changed.connect(play_execution_sfx)
 	death_anim.play()
+
+func play_execution_sfx()->void:
+	if death_anim.frame == death_anim_sfx_frame:
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
+	pass
+	
+
 
 
 func finish_execute_death()->void:
