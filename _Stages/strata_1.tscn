@@ -38,6 +38,7 @@ shader_parameter/pixel_size = 1.0
 
 [node name="Strata_1" type="Node2D" unique_id=899957748]
 script = ExtResource("1_5e7mj")
+debug = true
 
 [node name="CityBackdropFlat" parent="." unique_id=156200139 instance=ExtResource("2_83gyf")]
 
@@ -152,5 +153,6 @@ color = Color(0.003921569, 1, 1, 1)
 script = ExtResource("18_yr4g7")
 strength = 10.0
 thickness = 5.0
+default_flash_color = Color(0, 0, 0, 1)
 
 [connection signal="timeout" from="InitalSpawnTimer" to="." method="_on_inital_spawn_timer_timeout"]

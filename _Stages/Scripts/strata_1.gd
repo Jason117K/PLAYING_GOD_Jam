@@ -8,7 +8,7 @@ class_name Strata extends Node2D
 @onready var outro_music : AudioStream = preload("res://_Audio/Music/godflesh_ascent_outro.ogg")
 
 @onready var player_spawn_point : Marker2D = $PlayerSpawnPoint
-
+@onready var border := $Border
 
 func _ready() -> void:
 	if debug:
@@ -30,7 +30,9 @@ func play_looping_music()->void:
 	Global.game_music_player.stream = loop_music
 	Global.game_music_player.play()
 	
-
+func flash_on_kill(flash_color : Color = border.default_flash_color)->void:
+	border.flash_border(flash_color,15,0.5)
+	
 
 func _on_inital_spawn_timer_timeout() -> void:
 	Global.spawn_manager.initial_spawn()

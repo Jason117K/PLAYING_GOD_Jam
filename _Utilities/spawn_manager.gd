@@ -66,7 +66,7 @@ func add_enemy(new_enemy : CharacterBody2D)->void:
 func enemy_died(dead_enemy : CharacterBody2D)->void:
 	if debug:
 		print(dead_enemy , " is now dead")
-		
+	level.flash_on_kill(Color("EA027E"))
 	#for threshold in all_spawn_thresholds:
 	#	if debug:
 	#		print(threshold.enemy_types_to_die.size() , " : size of Checking Threshold ", threshold)
