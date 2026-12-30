@@ -35,7 +35,7 @@ const WIN_SCENE_UID : String = "uid://dr3q1qlixrp6c"
 const IN_GAME_HUD_SCENE_UID : String = "uid://ce1ti520l1do8"
 
 #var level_1_scene := preload(LEVEL_1_SCENE_UID)
-var level_1_scene_path = ResourceLoader.get_resource_uid("res://_Stages/level_1.tscn")
+var level_1_scene_path = ResourceLoader.get_resource_uid("res://_Stages/level1.tscn")
 #var all_level_scenes := [level_1_scene]
 
 var level_uid_dict : Dictionary = {}
