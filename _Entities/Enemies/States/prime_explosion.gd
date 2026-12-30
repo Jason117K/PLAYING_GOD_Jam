@@ -2,13 +2,14 @@ extends State
 
 @export var priming_wait_time: int = 1
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-@onready var priming_timer: Timer = $PrimingTimer
 var enemy_sprite: AnimatedSprite2D
 
 var _shake_tween: Tween
 var _shake_base_x: float
 var _shake_initialized := false
+
+@onready var enemy: Enemy = _finite_state_machine.get_parent()
+@onready var priming_timer: Timer = $PrimingTimer
 
 
 func enter() -> void:
@@ -50,10 +51,10 @@ func shake_sprite(shake_duration: float) -> void:
 	_shake_tween.tween_property(enemy_sprite, "position:x", _shake_base_x, step_time)
 
 
-func _on_priming_timer_timeout() -> void:
-	exit_state("Explode")
-
-
 func exit_state(new_state := "Idle") -> void:
 	enemy.is_priming = false
 	transition(new_state)
+
+
+func _on_priming_timer_timeout() -> void:
+	exit_state("Explode")

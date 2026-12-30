@@ -2,12 +2,6 @@ extends EnhancedAnimatedSprite2D
 
 @export var return_tween_duration: float = 1
 
-@onready var default_position := Vector2(-4, -28) #position
-@onready var default_rotation: float = deg_to_rad(180)
-@onready var impact_fx := $ImpactFX
-@onready var hitbox := $"../PB_Hitbox"
-@onready var disable_hitbox_timer: Timer = $DisableHitbox
-
 var stab_positions := [
 	Vector2(0, 0),
 	Vector2(-4, -28),
@@ -18,8 +12,14 @@ var stab_positions := [
 	Vector2(10, -17),
 ]
 var stab_rotations := [180.0, 180.0, 174.7, -160.0, -160.0, -160.0, -160.0] # -141.8,-141.8
-var _tween: Tween
 var hit_successful := false
+var _tween: Tween
+
+@onready var default_position := Vector2(-4, -28) #position
+@onready var default_rotation: float = deg_to_rad(180)
+@onready var impact_fx := $ImpactFX
+@onready var hitbox := $"../PB_Hitbox"
+@onready var disable_hitbox_timer: Timer = $DisableHitbox
 
 
 func _ready() -> void:
@@ -28,6 +28,25 @@ func _ready() -> void:
 	impact_fx.hide()
 	disable_hitbox_timer.timeout.connect(deactivate_hitbox)
 	material = material.duplicate()
+
+
+func activate_hitbox() -> void:
+	hitbox.monitoring = true
+	hitbox.monitorable = true
+
+	disable_hitbox_timer.start()
+
+
+func deactivate_hitbox() -> void:
+	hitbox.monitoring = false
+	hitbox.monitorable = false
+
+
+func set_tween() -> void:
+	_tween = create_tween()
+	_tween.set_parallel(true)
+	_tween.set_trans(Tween.TRANS_SINE)
+	_tween.set_ease(Tween.EASE_IN_OUT)
 
 
 func _on_frame_changed() -> void:
@@ -75,25 +94,6 @@ func _on_frame_changed() -> void:
 	# Rotate the short way round (e.g. 174.7 -> -141.8 is +43.5°, not -316.5°)
 	var delta := wrapf(stab_rotations[next] - rotation_degrees, -180.0, 180.0)
 	_tween.tween_property(self, "rotation_degrees", rotation_degrees + delta, duration)
-
-
-func activate_hitbox() -> void:
-	hitbox.monitoring = true
-	hitbox.monitorable = true
-
-	disable_hitbox_timer.start()
-
-
-func deactivate_hitbox() -> void:
-	hitbox.monitoring = false
-	hitbox.monitorable = false
-
-
-func set_tween() -> void:
-	_tween = create_tween()
-	_tween.set_parallel(true)
-	_tween.set_trans(Tween.TRANS_SINE)
-	_tween.set_ease(Tween.EASE_IN_OUT)
 
 
 # How long the given frame stays on screen, in seconds

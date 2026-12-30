@@ -13,19 +13,6 @@ var _world_dir := Vector2.RIGHT
 var _recoil := Vector2.ZERO
 
 
-func set_stretch(world_dir: Vector2, amount: float) -> void:
-	_world_dir = world_dir
-	_amount = amount
-
-
-## Pushes the sprites away from shot_dir and stretches them along it.
-func kick(shot_dir: Vector2, distance: float, amount: float) -> void:
-	_recoil = -shot_dir * distance
-	# Keep the stronger stretch, so a shot can't cancel the dash stretch.
-	if absf(amount - 1.0) > absf(_amount - 1.0):
-		set_stretch(shot_dir, amount)
-
-
 func _process(delta: float) -> void:
 	# The player rotates to aim, so convert world directions to local space.
 	var parent_rotation := (get_parent() as Node2D).global_rotation
@@ -40,3 +27,16 @@ func _process(delta: float) -> void:
 	)
 	_amount = lerpf(1.0, _amount, pow(stretch_keep, delta * 60.0))
 	_recoil *= pow(recoil_keep, delta * 60.0)
+
+
+func set_stretch(world_dir: Vector2, amount: float) -> void:
+	_world_dir = world_dir
+	_amount = amount
+
+
+## Pushes the sprites away from shot_dir and stretches them along it.
+func kick(shot_dir: Vector2, distance: float, amount: float) -> void:
+	_recoil = -shot_dir * distance
+	# Keep the stronger stretch, so a shot can't cancel the dash stretch.
+	if absf(amount - 1.0) > absf(_amount - 1.0):
+		set_stretch(shot_dir, amount)

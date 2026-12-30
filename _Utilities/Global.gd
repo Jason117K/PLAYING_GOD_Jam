@@ -1,5 +1,19 @@
 extends Node
 
+signal spawn_enemies(
+		enemy_type_to_spawn: PackedScene,
+		spawn_locations: Array[Vector2],
+		num_enemies: int,
+		awaken: bool
+)
+
+enum Enemy_Types {
+	TELEPORT_SPYDER,
+}
+
+const teleport_spyder_scene := preload(
+		"res://_Entities/Enemies/_TeleportSpyder/Scenes/teleport_spyder.tscn")
+
 var game_controller: GameController
 var game_music_player: AudioStreamPlayer
 var menu_music_player: AudioStreamPlayer
@@ -12,20 +26,6 @@ var spawn_manager: Node
 var spawn_points_container: Node
 var enemy_type_dict = { Enemy_Types.TELEPORT_SPYDER: teleport_spyder_scene }
 var debug := false
-
-const teleport_spyder_scene := preload(
-		"res://_Entities/Enemies/_TeleportSpyder/Scenes/teleport_spyder.tscn")
-
-enum Enemy_Types {
-	TELEPORT_SPYDER,
-}
-
-signal spawn_enemies(
-		enemy_type_to_spawn: PackedScene,
-		spawn_locations: Array[Vector2],
-		num_enemies: int,
-		awaken: bool
-)
 
 
 func register_player(new_player: CharacterBody2D) -> void:

@@ -3,10 +3,6 @@ class_name GlowBorder
 extends ColorRect
 
 const GLOW_SHADER := preload("res://_Assets/Shaders/glow_border.gdshader")
-var _flash_tween: Tween
-
-@onready var _resting_strength := strength
-@onready var _resting_color := color
 
 @export_range(0.0, 4.0, 0.01, "or_greater") var strength := 1.0:
 	set(value):
@@ -25,7 +21,11 @@ var _flash_tween: Tween
 
 @export var default_flash_color := Color.WHITE
 
+var _flash_tween: Tween
 var _shader_material := ShaderMaterial.new()
+
+@onready var _resting_strength := strength
+@onready var _resting_color := color
 
 
 func _ready() -> void:
@@ -36,13 +36,6 @@ func _ready() -> void:
 	_update_shader()
 
 
-func _update_shader() -> void:
-	_shader_material.set_shader_parameter(&"rect_size", size)
-	_shader_material.set_shader_parameter(&"strength", strength)
-	_shader_material.set_shader_parameter(&"thickness", thickness)
-	_shader_material.set_shader_parameter(&"pixel_size", pixel_size)
-
-
 func flash_border(
 		flash_color: Color = default_flash_color, peak_strength := 15.0, duration := 0.5
 ) -> void:
@@ -51,3 +44,10 @@ func flash_border(
 	_flash_tween = create_tween().set_parallel()
 	_flash_tween.tween_property(self, "strength", _resting_strength, duration).from(peak_strength)
 	_flash_tween.tween_property(self, "color", _resting_color, duration).from(flash_color)
+
+
+func _update_shader() -> void:
+	_shader_material.set_shader_parameter(&"rect_size", size)
+	_shader_material.set_shader_parameter(&"strength", strength)
+	_shader_material.set_shader_parameter(&"thickness", thickness)
+	_shader_material.set_shader_parameter(&"pixel_size", pixel_size)

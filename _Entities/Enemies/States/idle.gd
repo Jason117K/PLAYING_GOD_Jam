@@ -1,8 +1,8 @@
 extends State
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-
 @export var primary_state := "Shoot"
+
+@onready var enemy: Enemy = _finite_state_machine.get_parent()
 
 
 func enter() -> void:

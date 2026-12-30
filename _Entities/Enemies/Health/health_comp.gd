@@ -1,10 +1,10 @@
 extends Node
 
+signal execution_ready
+
 @export var debug := false
 @export var is_invulnerable := false
 @export var execution_chance := 0.5
-
-@onready var enemy_root = get_parent()
 
 var health_bar: TextureProgressBar
 var health: float
@@ -13,7 +13,7 @@ var execute_threshold: float
 var execution_disabled := false
 var execution_enabled := false
 
-signal execution_ready
+@onready var enemy_root = get_parent()
 
 
 func _ready() -> void:

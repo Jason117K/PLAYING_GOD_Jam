@@ -3,22 +3,9 @@ extends Node2D
 
 signal droplet_landed(landing_point: Vector2)
 
-
-class Droplet:
-	var landing_offset: Vector2
-	var flight_time: float
-	var size: Vector2
-
-
 var _profile: BloodProfile
 var _droplets: Array[Droplet]
 var _elapsed := 0.0
-
-
-func burst(direction: Vector2, profile: BloodProfile) -> void:
-	_profile = profile
-	for i in profile.droplet_count:
-		_droplets.append(_create_droplet(direction))
 
 
 func _process(delta: float) -> void:
@@ -37,6 +24,12 @@ func _draw() -> void:
 		var progress := ease(_elapsed / droplet.flight_time, 0.4)
 		var offset := (droplet.landing_offset * progress).round()
 		draw_rect(Rect2(offset, droplet.size), _profile.airborne_color)
+
+
+func burst(direction: Vector2, profile: BloodProfile) -> void:
+	_profile = profile
+	for i in profile.droplet_count:
+		_droplets.append(_create_droplet(direction))
 
 
 func _create_droplet(direction: Vector2) -> Droplet:
@@ -59,3 +52,9 @@ func _stop_at_wall(travel: Vector2) -> Vector2:
 
 func _is_airborne(droplet: Droplet) -> bool:
 	return _elapsed < droplet.flight_time
+
+
+class Droplet:
+	var landing_offset: Vector2
+	var flight_time: float
+	var size: Vector2

@@ -1,20 +1,6 @@
 class_name GameController
 extends Node
 
-# Game World Root Nodes
-@onready var level_root: Node2D = $World/LevelRoot
-@onready var entity_root: Node2D = $World/EntityRoot
-@onready var effects_root: Node2D = $World/EffectsRoot
-
-# UI Root Nodes
-@onready var hud_root: Control = $HUDLayer/HudRoot
-@onready var pause_root: Control = $PauseLayer/PauseRoot
-@onready var transition_root: Control = $TransitionLayer/TransitionRoot
-@onready var debug_root: Control = $DebugLayer/DebugRoot
-
-@onready var game_music_player: AudioStreamPlayer = $Systems/GameMusicPlayer
-@onready var menu_music_player: AudioStreamPlayer = $Systems/MenuMusicPlayer
-
 const PLAYER_SCENE_UID := "uid://mt60u7ut4dm8"
 const LEVEL_1_SCENE_UID := "uid://cvj08k303miwe"
 const MAIN_MENU_SCENE_UID := "uid://ba7jwh8x4kowx"
@@ -33,15 +19,28 @@ var level_1_scene_path = ResourceLoader.get_resource_uid("res://_Stages/level1.t
 var level_uid_dict: Dictionary = {}
 
 var player: CharacterBody2D = null
-var _current_level = null
-var _current_hud_scene = null
-
 var current_scenes: Array = []
 var previous_scenes: Array = []
 
 var new_level_packed_scene: PackedScene
 
 var debug := false
+var _current_level = null
+var _current_hud_scene = null
+
+# Game World Root Nodes
+@onready var level_root: Node2D = $World/LevelRoot
+@onready var entity_root: Node2D = $World/EntityRoot
+@onready var effects_root: Node2D = $World/EffectsRoot
+
+# UI Root Nodes
+@onready var hud_root: Control = $HUDLayer/HudRoot
+@onready var pause_root: Control = $PauseLayer/PauseRoot
+@onready var transition_root: Control = $TransitionLayer/TransitionRoot
+@onready var debug_root: Control = $DebugLayer/DebugRoot
+
+@onready var game_music_player: AudioStreamPlayer = $Systems/GameMusicPlayer
+@onready var menu_music_player: AudioStreamPlayer = $Systems/MenuMusicPlayer
 
 
 func _ready() -> void:
@@ -53,38 +52,11 @@ func _ready() -> void:
 	_init_hud()
 
 
-func _init_hud() -> void:
-	change_hud_scene(MAIN_MENU_SCENE_UID)
-	_current_hud_scene.start_game.connect(start_level_1)
-	_current_hud_scene.quit.connect(quit_game)
-	_current_hud_scene.credits.connect(go_to_credits)
-	_current_hud_scene.options.connect(go_to_options)
-	_current_hud_scene.go_to_controls.connect(go_to_controls)
-
-
 func start_level_1() -> void:
 	change_hud_scene(IN_GAME_HUD_SCENE_UID)
 	#_init_player()
 	change_level_scene(LEVEL_1_SCENE_UID)
 	_init_player()
-
-
-func _init_player() -> void:
-	var player_scene := ResourceLoader.load(PLAYER_SCENE_UID) as PackedScene
-
-	if player_scene == null:
-		push_error("Could not load the player scene : ", PLAYER_SCENE_UID)
-		return
-
-	player = player_scene.instantiate()
-
-	if player == null:
-		push_error("Loaded Player Scene DNE : ", PLAYER_SCENE_UID)
-		return
-	player.pause_game.connect(pause_game)
-	entity_root.add_child(player)
-	player.player_died.connect(player_died)
-	player.player_won.connect(player_won)
 
 
 func pause_game() -> void:
@@ -123,17 +95,6 @@ func load_level(level_scene: String) -> PackedScene:
 	return new_level_packed_scene
 
 
-func _deferred_load_level(level_scene_uid: String) -> void:
-	new_level_packed_scene = ResourceLoader.load(level_scene_uid, "PackedScene") as PackedScene
-	if new_level_packed_scene == null:
-		push_error("Could Not Load Level As Packed Scene : ", level_scene_uid)
-		return
-
-
-func _place_player_at_level_spawn() -> void:
-	player.global_position = _current_level.get_default_player_spawn()
-
-
 func clear_level_scene() -> void:
 	if _current_level != null:
 		print("Clear LEVEL SCENE")
@@ -142,10 +103,6 @@ func clear_level_scene() -> void:
 	if entity_root.get_children().size() > 0:
 		for child_entity in entity_root.get_children():
 			child_entity.queue_free()
-
-
-func _setup_level_camera() -> void:
-	pass
 
 
 func change_hud_scene(
@@ -207,3 +164,45 @@ func player_won() -> void:
 func quit_game() -> void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 	get_tree().quit()
+
+
+func _init_hud() -> void:
+	change_hud_scene(MAIN_MENU_SCENE_UID)
+	_current_hud_scene.start_game.connect(start_level_1)
+	_current_hud_scene.quit.connect(quit_game)
+	_current_hud_scene.credits.connect(go_to_credits)
+	_current_hud_scene.options.connect(go_to_options)
+	_current_hud_scene.go_to_controls.connect(go_to_controls)
+
+
+func _init_player() -> void:
+	var player_scene := ResourceLoader.load(PLAYER_SCENE_UID) as PackedScene
+
+	if player_scene == null:
+		push_error("Could not load the player scene : ", PLAYER_SCENE_UID)
+		return
+
+	player = player_scene.instantiate()
+
+	if player == null:
+		push_error("Loaded Player Scene DNE : ", PLAYER_SCENE_UID)
+		return
+	player.pause_game.connect(pause_game)
+	entity_root.add_child(player)
+	player.player_died.connect(player_died)
+	player.player_won.connect(player_won)
+
+
+func _deferred_load_level(level_scene_uid: String) -> void:
+	new_level_packed_scene = ResourceLoader.load(level_scene_uid, "PackedScene") as PackedScene
+	if new_level_packed_scene == null:
+		push_error("Could Not Load Level As Packed Scene : ", level_scene_uid)
+		return
+
+
+func _place_player_at_level_spawn() -> void:
+	player.global_position = _current_level.get_default_player_spawn()
+
+
+func _setup_level_camera() -> void:
+	pass

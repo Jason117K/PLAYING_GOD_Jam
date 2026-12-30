@@ -2,10 +2,6 @@ extends Node
 
 # firing variables, can be read from stats, or set my other node, but have the variables
 
-@onready var player := get_parent()
-@onready var projectile_spawn_point := $"../Visuals/Body_Sprite/ProjectileSpawnPoint"
-@onready var visuals: DashVisuals = $"../Visuals"
-
 @export var fire_rate: int = 180
 @export var damage: int = 4
 @export var bullet_velocity = 100
@@ -38,6 +34,10 @@ var projectile_scene := preload("res://_Entities/Player/Scenes/player_projectile
 var bullet_spread_amount
 # How often that deviation occurs
 var bullet_spread_intensity
+
+@onready var player := get_parent()
+@onready var projectile_spawn_point := $"../Visuals/Body_Sprite/ProjectileSpawnPoint"
+@onready var visuals: DashVisuals = $"../Visuals"
 
 
 func shoot_projectile(target_position := Vector2(0, 0)) -> void:

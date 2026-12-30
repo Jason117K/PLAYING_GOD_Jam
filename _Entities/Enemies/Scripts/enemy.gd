@@ -1,8 +1,12 @@
 class_name Enemy
 extends CharacterBody2D
 
-@warning_ignore("unused_private_class_variable")
-@onready var _spawn_glitch: SpawnGlitch = $SpawnGlitch
+signal this_enemy_died(dead_enemy: CharacterBody2D)
+signal lock_on_requested(requesting_enemy: CharacterBody2D)
+signal break_lock_on(requesting_enemy: CharacterBody2D)
+signal is_being_executed
+signal execution_finished
+
 @export var blood_profile: BloodProfile
 @export var health: float = 10
 @export var execute_threshold_percent := 0.25
@@ -15,6 +19,15 @@ extends CharacterBody2D
 @export var enemy_type: Global.Enemy_Types
 @export var debug := false
 @export var death_anim_sfx_frame: int = 2
+
+var slow_death_timer_started := false
+var hurtbox_collision_shape: CollisionShape2D
+
+var player
+var knockback := Vector2.ZERO
+var knockback_timer := 0.0
+var knockback_active := false
+var spawn_finished := false
 
 @onready var health_comp := $HealthComp
 @onready var lock_on_sprite := $Lock_On_Sprite
@@ -29,20 +42,8 @@ extends CharacterBody2D
 @onready var slow_death_timer: Timer = $SlowDeath
 @onready var hit_flash_timer: Timer = $HitFlashTimer
 @onready var death_anim_blood: AnimatedSprite2D = $DeathBlood
-var slow_death_timer_started := false
-var hurtbox_collision_shape: CollisionShape2D
-
-var player
-var knockback := Vector2.ZERO
-var knockback_timer := 0.0
-var knockback_active := false
-var spawn_finished := false
-
-signal this_enemy_died(dead_enemy: CharacterBody2D)
-signal lock_on_requested(requesting_enemy: CharacterBody2D)
-signal break_lock_on(requesting_enemy: CharacterBody2D)
-signal is_being_executed
-signal execution_finished
+@warning_ignore("unused_private_class_variable")
+@onready var _spawn_glitch: SpawnGlitch = $SpawnGlitch
 
 
 func _ready() -> void:
@@ -71,15 +72,6 @@ func _ready() -> void:
 	hit_flash_timer.timeout.connect(stop_hit_flash)
 
 
-func finish_spawn() -> void:
-	spawn_finished = true
-	anim_sprite_comp.show()
-
-
-func adjust_health_bar_visibility() -> void:
-	health_bar.visible = lock_on_sprite.visible
-
-
 func _physics_process(delta: float) -> void:
 	if knockback_active and knockback_timer > 0.0:
 		velocity = knockback
@@ -88,6 +80,15 @@ func _physics_process(delta: float) -> void:
 		if knockback_timer <= 0.0:
 			knockback = Vector2.ZERO
 			knockback_active = false
+
+
+func finish_spawn() -> void:
+	spawn_finished = true
+	anim_sprite_comp.show()
+
+
+func adjust_health_bar_visibility() -> void:
+	health_bar.visible = lock_on_sprite.visible
 
 
 func get_hurtbox_collision() -> CollisionShape2D:
@@ -144,14 +145,6 @@ func apply_knockback(direction: Vector2, force: float, current_knockback_duratio
 	knockback_active = true
 	knockback = direction * force
 	knockback_timer = current_knockback_duration
-
-
-func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if Global.player.is_executing:
-		return
-	if event is InputEventMouseButton and event.is_pressed():
-		if event.is_action_pressed("lock_on"):
-			lock_on_requested.emit(self)
 
 
 func add_stun(stun_to_add: float) -> void:
@@ -239,3 +232,11 @@ func slow_die() -> void:
 
 func finish_slow_die() -> void:
 	queue_free()
+
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if Global.player.is_executing:
+		return
+	if event is InputEventMouseButton and event.is_pressed():
+		if event.is_action_pressed("lock_on"):
+			lock_on_requested.emit(self)

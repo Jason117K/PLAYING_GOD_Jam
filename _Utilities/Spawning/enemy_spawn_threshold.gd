@@ -1,6 +1,8 @@
 class_name Enemy_Spawn_Threshold
 extends Resource
 
+signal increment_to_next_threshold
+
 @export var enemy_types_to_die: Array[Global.Enemy_Types] # Spawn Condition 1
 @export var num_enemies_to_die: Array[int] # Spawn Condition 2
 @export var enemies_to_spawn: Array[Global.Enemy_Types] # To Spawn Data 1
@@ -14,8 +16,6 @@ var spawned_enemy_types: int = 0
 var num_enemy_types_to_spawn = enemy_types_to_die.size()
 
 var sets_of_dead_enemies: int = 0
-
-signal increment_to_next_threshold
 
 
 func enemy_died(dead_enemy_position: int) -> void:

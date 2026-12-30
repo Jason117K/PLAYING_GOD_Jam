@@ -13,11 +13,11 @@ extends Node2D
 ##
 ## @tutorial: https://www.youtube.com/watch?v=Egf2jgET3nQ
 
-## Loads all registered SoundEffects on ready as a reference.
-var sound_effect_dict: Dictionary = {}
-
 ## Stores all possible SoundEffects that can be played.
 @export var sound_effects: Array[SoundEffect]
+
+## Loads all registered SoundEffects on ready as a reference.
+var sound_effect_dict: Dictionary = {}
 var new_looping_audio_player: AudioStreamPlayer
 
 

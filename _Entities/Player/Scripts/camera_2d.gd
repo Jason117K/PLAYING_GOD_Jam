@@ -11,17 +11,27 @@ extends Camera2D
 @export var shake_time_speed := 20.0
 @export var noise := FastNoiseLite.new()
 
-@onready var _base_offset := offset
-@onready var _base_zoom := zoom
-
 var _bump := Vector2.ZERO
 var _shake := Vector2.ZERO
 var _zoom_bump := 0.0
+
+@onready var _base_offset := offset
+@onready var _base_zoom := zoom
 
 
 func _ready() -> void:
 	add_to_group("game_camera")
 	Global.register_camera(self)
+
+
+func _process(delta: float) -> void:
+	_update_shake(delta)
+	_bump *= pow(bump_keep, delta * 60.0)
+	_zoom_bump *= pow(zoom_keep, delta * 60.0)
+
+	# The only place that writes to offset and zoom. Whole pixels only.
+	offset = PixelFX.snap(_base_offset + _bump + _shake)
+	zoom = _base_zoom * (1.0 + _zoom_bump)
 
 
 func screen_shake(intensity: int, time: float) -> void:
@@ -42,16 +52,6 @@ func punch_zoom(amount: float) -> void:
 	# Keep the stronger punch, so a weak one can't cancel it.
 	if absf(amount) > absf(_zoom_bump):
 		_zoom_bump = amount
-
-
-func _process(delta: float) -> void:
-	_update_shake(delta)
-	_bump *= pow(bump_keep, delta * 60.0)
-	_zoom_bump *= pow(zoom_keep, delta * 60.0)
-
-	# The only place that writes to offset and zoom. Whole pixels only.
-	offset = PixelFX.snap(_base_offset + _bump + _shake)
-	zoom = _base_zoom * (1.0 + _zoom_bump)
 
 
 func _update_shake(delta: float) -> void:

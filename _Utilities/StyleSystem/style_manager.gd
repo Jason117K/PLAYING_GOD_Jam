@@ -1,5 +1,8 @@
 extends Node
 
+signal action_performed(action: Action)
+signal combo_changed(combo: int)
+
 enum Action {
 	PROJECTILE_HIT,
 	MELEE_HIT,
@@ -17,9 +20,6 @@ const ACTIONS := {
 	Action.PARRIED_HIT: { "label": "RETURN TO SENDER", "points": 150 },
 	Action.EXPLOSION_DISRUPTED: { "label": "DISRUPT", "points": 150 },
 }
-
-signal action_performed(action: Action)
-signal combo_changed(combo: int)
 
 var score: int = 0
 var combo: int = 0

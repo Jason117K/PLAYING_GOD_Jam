@@ -1,13 +1,13 @@
 extends Node
 
-@onready var spawn_manager := get_parent()
+signal all_spawn_points_set
 
 @export var initial_spider_spawn: Array[Marker2D]
 @export var wave_2_spider_spawn_markers: Array[Marker2D]
 
 var wave_2_spider_spawn_locations: Array[Vector2]
 
-signal all_spawn_points_set
+@onready var spawn_manager := get_parent()
 
 
 func _ready() -> void:

@@ -20,6 +20,12 @@ extends SubViewportContainer
 @onready var _sub: SubViewport = $SubViewport
 
 
+func _enter_tree() -> void:
+	# Runs after everything (including the Camera2D) has updated this frame,
+	# right before drawing, so the trails never lag a frame behind the camera.
+	RenderingServer.frame_pre_draw.connect(_sync)
+
+
 func _ready() -> void:
 	stretch = true
 	stretch_shrink = pixel_scale
@@ -31,12 +37,6 @@ func _ready() -> void:
 
 	_resize()
 	get_viewport().size_changed.connect(_resize)
-
-
-func _enter_tree() -> void:
-	# Runs after everything (including the Camera2D) has updated this frame,
-	# right before drawing, so the trails never lag a frame behind the camera.
-	RenderingServer.frame_pre_draw.connect(_sync)
 
 
 func _exit_tree() -> void:

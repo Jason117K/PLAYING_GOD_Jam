@@ -1,22 +1,21 @@
 extends State
 
+const MAX_ATTEMPTS: int = 30
+
 @export var enemy_sprite_comp: AnimatedSprite2D
 @export var before_teleport_wait_time: float = 2
 @export var after_teleport_wait_time: float = 2
 @export var screen_margin := 32.0
 @export var stand_still_debug := false
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-@onready var teleport_timer: Timer = $Timer
-
 var can_rotate := true
-
-const MAX_ATTEMPTS: int = 30
-
 var teleport_area: CollisionShape2D
 var teleport_position: Vector2
 var teleported := false
 var region: NavigationRegion2D
+
+@onready var enemy: Enemy = _finite_state_machine.get_parent()
+@onready var teleport_timer: Timer = $Timer
 
 
 func enter() -> void:
@@ -38,24 +37,9 @@ func enter() -> void:
 	enemy_sprite_comp.play("walk")
 
 
-func _on_timer_timeout() -> void:
-	if teleported:
-		exit_state("Shoot")
-
-	else:
-		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENEMY_TELEPORT)
-		teleported = true
-		var result = _find_teleport_position()
-		if result == null:
-			# No free spot found. Handle it here, e.g. switch back to a chase state.
-			if debug:
-				print("No Point Found")
-			return
-		teleport_position = result
-		teleport()
-		teleport_timer.start()
-		#can_rotate = false
-		#enemy.look_at(enemy.player.global_position)
+func update(_delta: float) -> void:
+	if can_rotate:
+		enemy.look_at(enemy.player.global_position)
 
 
 func teleport() -> void:
@@ -67,21 +51,6 @@ func teleport() -> void:
 
 	teleport_timer.wait_time = (after_teleport_wait_time * enemy.speed_mult)
 	teleport_timer.start()
-
-
-func update(_delta: float) -> void:
-	if can_rotate:
-		enemy.look_at(enemy.player.global_position)
-
-
-func _find_teleport_position() -> Variant:
-	for i in MAX_ATTEMPTS:
-		var point: Vector2 = _random_point_in_shape(teleport_area)
-		if check_point(point):
-			return point
-		#if _is_on_screen(point) and not _overlaps_character_or_terrain(point):
-				#return point
-	return null
 
 
 func check_point(point_to_check: Vector2) -> bool:
@@ -117,6 +86,41 @@ func is_point_inside_navigation_region(
 			return true
 
 	return false
+
+
+func exit_state(new_state := "Shoot") -> void:
+	teleport_timer.stop()
+	transition(new_state)
+
+
+func _on_timer_timeout() -> void:
+	if teleported:
+		exit_state("Shoot")
+
+	else:
+		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENEMY_TELEPORT)
+		teleported = true
+		var result = _find_teleport_position()
+		if result == null:
+			# No free spot found. Handle it here, e.g. switch back to a chase state.
+			if debug:
+				print("No Point Found")
+			return
+		teleport_position = result
+		teleport()
+		teleport_timer.start()
+		#can_rotate = false
+		#enemy.look_at(enemy.player.global_position)
+
+
+func _find_teleport_position() -> Variant:
+	for i in MAX_ATTEMPTS:
+		var point: Vector2 = _random_point_in_shape(teleport_area)
+		if check_point(point):
+			return point
+		#if _is_on_screen(point) and not _overlaps_character_or_terrain(point):
+				#return point
+	return null
 
 
 # Returns a random point, in global coordinates, inside the CollisionShape2D.
@@ -169,8 +173,3 @@ func _is_on_screen(point: Vector2) -> bool:
 	var screen_pos := viewport.get_canvas_transform() * point
 	var screen_rect := viewport.get_visible_rect().grow(-screen_margin)
 	return screen_rect.has_point(screen_pos)
-
-
-func exit_state(new_state := "Shoot") -> void:
-	teleport_timer.stop()
-	transition(new_state)

@@ -3,6 +3,7 @@ extends EnhancedAnimatedSprite2D
 @export var attack_anim_speed = 20
 @export var default_anim_speed = 5
 @export var animations_to_speed_up: Array[AnimatedSprite2D]
+
 @onready var normal_anim_speed = self.sprite_frames.get_animation_speed(animation)
 
 

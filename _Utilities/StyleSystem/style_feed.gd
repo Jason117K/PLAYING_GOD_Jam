@@ -4,9 +4,9 @@ extends Control
 @export var max_lines: int = 4
 @export var line_height := 24.0
 
-@onready var combo_label: Label = $ComboLabel
-
 var _lines: Array[StyleLine] = []
+
+@onready var combo_label: Label = $ComboLabel
 
 
 func _ready() -> void:

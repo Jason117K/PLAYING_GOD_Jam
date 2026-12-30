@@ -33,17 +33,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			is_shooting = false
 
 
-func _on_frame_changed() -> void:
-	if frame == shoot_frame:
-		player.shoot_projectile()
-		#print("Current Direction of Player is ", player.global_transform.x)
-
-
 func get_animation_length(anim: StringName) -> float:
 	var total_relative := 0.0
 	for i in sprite_frames.get_frame_count(anim):
 		total_relative += sprite_frames.get_frame_duration(anim, i)
 	return total_relative / sprite_frames.get_animation_speed(anim) # FPS
+
+
+func _on_frame_changed() -> void:
+	if frame == shoot_frame:
+		player.shoot_projectile()
+		#print("Current Direction of Player is ", player.global_transform.x)
 
 
 func _on_animation_looped() -> void:

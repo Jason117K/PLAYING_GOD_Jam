@@ -26,19 +26,6 @@ func _ready() -> void:
 	set_process(lifetime > 0.0)
 
 
-## Moves the front of the streak, snapped to the pixel grid.
-func place(world_position: Vector2) -> void:
-	_exact_position = world_position
-	# Ignore the parent's rotation: the angle is drawn, not rotated.
-	global_transform = Transform2D(0.0, PixelFX.snap(world_position))
-
-
-func set_length(value: int) -> void:
-	if value != length:
-		length = value
-		queue_redraw()
-
-
 func _process(delta: float) -> void:
 	_age += delta
 	if _age >= lifetime:
@@ -57,3 +44,16 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	PixelFX.draw_pixel_line(self, direction, length, maxi(thickness - _fade_step, 1), colors)
+
+
+## Moves the front of the streak, snapped to the pixel grid.
+func place(world_position: Vector2) -> void:
+	_exact_position = world_position
+	# Ignore the parent's rotation: the angle is drawn, not rotated.
+	global_transform = Transform2D(0.0, PixelFX.snap(world_position))
+
+
+func set_length(value: int) -> void:
+	if value != length:
+		length = value
+		queue_redraw()

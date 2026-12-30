@@ -3,10 +3,10 @@ extends State
 @export var max_charge: int = 100
 @export var charge_per_second: int = 1
 
+var current_charge: int = 0
+
 @onready var enemy: Enemy = _finite_state_machine.get_parent()
 @onready var charge_timer := $ChargeTimer
-
-var current_charge: int = 0
 
 
 func enter() -> void:

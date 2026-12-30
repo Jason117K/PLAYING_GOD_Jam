@@ -2,14 +2,14 @@ extends Node
 
 @export var debug := false
 @export var all_spawn_thresholds: Array[Enemy_Spawn_Threshold]
+
 var current_spawn_threshold: Enemy_Spawn_Threshold
 var current_spawn_threshold_index: int = 0
-
-@onready var level := get_parent()
-
 var all_enemies := []
 var spawn_points_container
 var intiial_spawn := false
+
+@onready var level := get_parent()
 
 
 func _ready() -> void:

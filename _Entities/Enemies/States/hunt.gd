@@ -3,9 +3,9 @@ extends State
 @export var speed: int = 100
 @export var explode_trigger_distance: int = 200
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-
 var direction: Vector2
+
+@onready var enemy: Enemy = _finite_state_machine.get_parent()
 
 
 func enter() -> void:

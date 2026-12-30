@@ -8,9 +8,10 @@ signal finished
 @export_range(0.05, 3.0, 0.05, "or_greater", "suffix:s") var duration := 0.4
 @export var autoplay := true
 
-@onready var enemy: Enemy = get_parent()
 var _original_material: Material
 var _tween: Tween
+
+@onready var enemy: Enemy = get_parent()
 
 
 func _ready() -> void:

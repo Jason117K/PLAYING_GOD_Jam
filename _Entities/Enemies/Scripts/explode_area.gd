@@ -1,10 +1,19 @@
 extends Area2D
 
+signal explosion_done
+signal friendly_explode
+signal radius_changed(radius: float, progress: float)
+signal death_from_friendly_explosion
+
 @export var explosion_final_radius: int = 400
 @export var expansion_speed: int = 100
 @export var explosion_damage: int = 25
 @export var explode_anim_name := "explode"
 @export var debug := false
+
+var is_friendly_explosion := false
+var is_exploding := false
+var current_explosion_radius: float
 
 @onready var explosion_collision: CollisionShape2D = $CollisionShape2D
 @onready var explosion_collision_circle_shape: CircleShape2D = explosion_collision.shape
@@ -12,15 +21,6 @@ extends Area2D
 @onready var expansion_duration = (
 		(explosion_final_radius - initial_explosion_radius) / expansion_speed
 )
-
-var is_friendly_explosion := false
-var is_exploding := false
-var current_explosion_radius: float
-
-signal explosion_done
-signal friendly_explode
-signal radius_changed(radius: float, progress: float)
-signal death_from_friendly_explosion
 
 
 func _ready() -> void:
@@ -30,11 +30,6 @@ func _ready() -> void:
 		print("Expansion Duration is ", expansion_duration)
 	monitoring = false
 	current_explosion_radius = explosion_collision_circle_shape.radius
-
-
-func trigger_explosion() -> void:
-	monitoring = true
-	is_exploding = true
 
 
 func _physics_process(delta: float) -> void:
@@ -52,20 +47,9 @@ func _physics_process(delta: float) -> void:
 			explosion_finished()
 
 
-func _on_body_entered(body: Node2D) -> void:
-	if body == get_parent():
-		return
-	if debug:
-		print(self, " EXPLOSION AREA entered by body ", body)
-	if not is_exploding:
-
-		return
-	if body.has_method("take_damage"):
-		body.take_damage(explosion_damage)
-		if is_friendly_explosion:
-			return
-		else:
-			explosion_finished()
+func trigger_explosion() -> void:
+	monitoring = true
+	is_exploding = true
 
 
 func parry(_new_direction: Vector2):
@@ -90,6 +74,22 @@ func friendly_explosion() -> void:
 	set_collision_mask_value(5, true)
 	is_friendly_explosion = true
 	get_parent().anim_sprite_comp.play(explode_anim_name)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body == get_parent():
+		return
+	if debug:
+		print(self, " EXPLOSION AREA entered by body ", body)
+	if not is_exploding:
+
+		return
+	if body.has_method("take_damage"):
+		body.take_damage(explosion_damage)
+		if is_friendly_explosion:
+			return
+		else:
+			explosion_finished()
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:

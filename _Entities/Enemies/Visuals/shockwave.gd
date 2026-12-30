@@ -1,10 +1,10 @@
 extends Sprite2D
 
+const PADDING := 1.25
+
 @export var duration := 0.8
 @export var debug := false
 @export var art_pixel_size := 4.0
-
-const PADDING := 1.25
 
 var quad_half_size := 1.0
 var tween: Tween

@@ -22,16 +22,6 @@ var _drawn_angle: int = 0
 var _drawn_high := false
 
 
-## Call after adding it to the scene.
-func launch(from: Vector2, velocity: Vector2) -> void:
-	_exact_position = from
-	_velocity = velocity
-	_rise_speed = randf_range(90.0, 130.0)
-	_spin = randf_range(12.0, 25.0) * (1.0 if randf() < 0.5 else -1.0)
-	_angle = randf() * TAU
-	global_position = PixelFX.snap(from)
-
-
 func _process(delta: float) -> void:
 	_exact_position += _velocity * delta
 	_angle += _spin * delta
@@ -65,6 +55,24 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+func _draw() -> void:
+	var grow: int = 1 if _drawn_high else 0
+	var bands: Array[Color] = [color, color, color.darkened(0.4)]
+	PixelFX.draw_pixel_line(
+			self, Vector2.from_angle(_drawn_angle * PI / 4.0),
+			size.x + grow, size.y + grow, bands)
+
+
+## Call after adding it to the scene.
+func launch(from: Vector2, velocity: Vector2) -> void:
+	_exact_position = from
+	_velocity = velocity
+	_rise_speed = randf_range(90.0, 130.0)
+	_spin = randf_range(12.0, 25.0) * (1.0 if randf() < 0.5 else -1.0)
+	_angle = randf() * TAU
+	global_position = PixelFX.snap(from)
+
+
 func _rest() -> void:
 	set_process(false)
 	var tween := create_tween()
@@ -73,11 +81,3 @@ func _rest() -> void:
 		tween.tween_property(self, "modulate:a", 1.0 - float(i + 1) / FADE_STEPS, 0.0)
 		tween.tween_interval(fade_time / FADE_STEPS)
 	tween.tween_callback(queue_free)
-
-
-func _draw() -> void:
-	var grow: int = 1 if _drawn_high else 0
-	var bands: Array[Color] = [color, color, color.darkened(0.4)]
-	PixelFX.draw_pixel_line(
-			self, Vector2.from_angle(_drawn_angle * PI / 4.0),
-			size.x + grow, size.y + grow, bands)

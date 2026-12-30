@@ -1,5 +1,24 @@
 extends CharacterBody2D
 
+signal player_knocked_back
+signal pause_game
+signal player_died
+signal player_won
+
+const SIDEWAYS := &"sideways"
+const DOWN := &"down"
+const UP := &"up"
+const MOVE_ANIMS := [
+	"move_up", # 0: rear thrusters fire
+	"move_up_right", # 1
+	"move_right", # 2: left-side thrusters fire
+	"move_down_right", # 3
+	"move_down", # 4: front thrusters fire
+	"move_down_left", # 5
+	"move_left", # 6: right-side thrusters fire
+	"move_up_left", # 7
+]
+
 @export var max_speed := 220.0
 @export var knockback_force = 150.0
 @export var pb_boost_force_val = 150.0
@@ -12,6 +31,19 @@ extends CharacterBody2D
 @export var blood_profile: BloodProfile
 
 @export var screen_margin := 32.0
+
+var knockback := Vector2.ZERO
+var knockback_timer := 0.0
+var knockback_active := false
+var facing := Vector2.RIGHT
+var facing_side := SIDEWAYS
+var dash_cooldown_left := 0.0
+var is_lock_on := false
+var lock_on_target
+var will_boost_dash := false
+var knockback_direction: Vector2
+var is_executing := false
+
 @onready var hit_flash_timer: Timer = $HitFlashTimer
 
 @onready var move_audio_player := $MoveAudio
@@ -28,38 +60,6 @@ extends CharacterBody2D
 @onready var backwards_marker := $Marker2D
 #@onready var
 
-const SIDEWAYS := &"sideways"
-const DOWN := &"down"
-const UP := &"up"
-
-var knockback := Vector2.ZERO
-var knockback_timer := 0.0
-var knockback_active := false
-var facing := Vector2.RIGHT
-var facing_side := SIDEWAYS
-var dash_cooldown_left := 0.0
-var is_lock_on := false
-var lock_on_target
-var will_boost_dash := false
-var knockback_direction: Vector2
-var is_executing := false
-
-const MOVE_ANIMS := [
-	"move_up", # 0: rear thrusters fire
-	"move_up_right", # 1
-	"move_right", # 2: left-side thrusters fire
-	"move_down_right", # 3
-	"move_down", # 4: front thrusters fire
-	"move_down_left", # 5
-	"move_left", # 6: right-side thrusters fire
-	"move_up_left", # 7
-]
-
-signal player_knocked_back
-signal pause_game
-signal player_died
-signal player_won
-
 
 func _ready() -> void:
 	if debug:
@@ -71,8 +71,27 @@ func _ready() -> void:
 	hit_flash_timer.timeout.connect(stop_hit_flash)
 
 
-func take_hit(hit_position: Vector2, direction: Vector2) -> void:
-	get_tree().call_group(BloodLayer.GROUP, &"splatter", hit_position, direction, blood_profile)
+func _physics_process(delta: float) -> void:
+	if is_executing:
+		return
+	dash_cooldown_left = maxf(dash_cooldown_left - delta, 0.0)
+	if not is_lock_on:
+		look_at(get_global_mouse_position())
+	else:
+		if lock_on_target != null:
+			look_at(lock_on_target.global_position)
+			if not _is_on_screen(lock_on_target.global_position):
+				disable_lock_on(lock_on_target)
+
+	if knockback_active and knockback_timer > 0.0:
+		velocity = knockback
+		#rint("KNOCKBACK IS ACTIVE MOVE AND SLIDE")
+		move_and_slide()
+		knockback_timer -= delta
+		if knockback_timer <= 0.0:
+			knockback = Vector2.ZERO
+			knockback_active = false
+			will_boost_dash = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -105,35 +124,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			pause_game.emit()
 
 
+func take_hit(hit_position: Vector2, direction: Vector2) -> void:
+	get_tree().call_group(BloodLayer.GROUP, &"splatter", hit_position, direction, blood_profile)
+
+
 func shoot_projectile() -> void:
 	if is_lock_on:
 		if lock_on_target != null:
 			shoot_comp.shoot_projectile(lock_on_target.global_position)
 	else:
 		shoot_comp.shoot_projectile()
-
-
-func _physics_process(delta: float) -> void:
-	if is_executing:
-		return
-	dash_cooldown_left = maxf(dash_cooldown_left - delta, 0.0)
-	if not is_lock_on:
-		look_at(get_global_mouse_position())
-	else:
-		if lock_on_target != null:
-			look_at(lock_on_target.global_position)
-			if not _is_on_screen(lock_on_target.global_position):
-				disable_lock_on(lock_on_target)
-
-	if knockback_active and knockback_timer > 0.0:
-		velocity = knockback
-		#rint("KNOCKBACK IS ACTIVE MOVE AND SLIDE")
-		move_and_slide()
-		knockback_timer -= delta
-		if knockback_timer <= 0.0:
-			knockback = Vector2.ZERO
-			knockback_active = false
-			will_boost_dash = false
 
 
 func update_animation(_move_dir: Vector2) -> void:
@@ -231,13 +231,6 @@ func set_health_bar(new_health_bar: ProgressBar) -> void:
 	health_comp.setup_health(new_health_bar)
 
 
-func _is_on_screen(point: Vector2) -> bool:
-	var viewport := get_viewport()
-	var screen_pos := viewport.get_canvas_transform() * point
-	var screen_rect := viewport.get_visible_rect().grow(-screen_margin)
-	return screen_rect.has_point(screen_pos)
-
-
 func heal() -> void:
 	health_comp.heal_from_execution()
 
@@ -272,3 +265,10 @@ func win() -> void:
 
 func die() -> void:
 	player_died.emit()
+
+
+func _is_on_screen(point: Vector2) -> bool:
+	var viewport := get_viewport()
+	var screen_pos := viewport.get_canvas_transform() * point
+	var screen_rect := viewport.get_visible_rect().grow(-screen_margin)
+	return screen_rect.has_point(screen_pos)

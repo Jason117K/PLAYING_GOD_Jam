@@ -1,9 +1,9 @@
 extends State
 
+var flipped := true
+
 @onready var enemy: Enemy = _finite_state_machine.get_parent()
 @onready var blink_timer: Timer = $BlinkTimer
-
-var flipped := true
 
 
 func enter() -> void:

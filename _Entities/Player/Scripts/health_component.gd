@@ -8,9 +8,9 @@ signal damaged
 @export var is_invulnerable := false
 @export var execution_heal_amount: int = 50
 
-@onready var health: int = max_health
-
 var player_health_bar: ProgressBar
+
+@onready var health: int = max_health
 
 
 func setup_health(new_health_bar: ProgressBar) -> void:

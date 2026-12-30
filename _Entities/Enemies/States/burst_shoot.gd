@@ -15,13 +15,12 @@ extends State
 var bullet_spread_amount
 # How often that deviation occurs
 var bullet_spread_intensity
-
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-@onready var burst_delay_timer: Timer = $BurstDelay
-
 var projectile_scene := preload("res://_Entities/Enemies/Projectiles/Scenes/enemy_projectile.tscn")
 var rounds_shot: int = 0
 var volleys_shot: int = 0
+
+@onready var enemy: Enemy = _finite_state_machine.get_parent()
+@onready var burst_delay_timer: Timer = $BurstDelay
 
 
 func enter() -> void:
@@ -71,24 +70,6 @@ func shoot_projectile(target_position := Vector2(0, 0)) -> void:
 	projectile.rotation = (target_position - spawn_pos).angle()
 
 
-func _on_animated_sprite_2d_animation_looped() -> void:
-	if enemy_sprite_comp.animation == "shoot":
-		rounds_shot += 1
-		if debug:
-			print("Rounds shot is ", rounds_shot)
-		if rounds_shot >= rounds_per_volley:
-			rounds_shot = 0
-			volleys_shot += 1
-			enemy_sprite_comp.stop()
-
-			if volleys_shot >= max_volleys:
-				if debug:
-					print("Volleys shot is ", volleys_shot)
-				exit_state()
-			else:
-				burst_delay_timer.start()
-
-
 func frame_changed() -> void:
 	if enemy_sprite_comp.frame == shoot_frame:
 		shoot_projectile(enemy.player.global_position)
@@ -107,6 +88,24 @@ func exit_state(new_state := "Teleport") -> void:
 	enemy_sprite_comp.animation_looped.disconnect(_on_animated_sprite_2d_animation_looped)
 	enemy_sprite_comp.frame_changed.disconnect(frame_changed)
 	transition(new_state)
+
+
+func _on_animated_sprite_2d_animation_looped() -> void:
+	if enemy_sprite_comp.animation == "shoot":
+		rounds_shot += 1
+		if debug:
+			print("Rounds shot is ", rounds_shot)
+		if rounds_shot >= rounds_per_volley:
+			rounds_shot = 0
+			volleys_shot += 1
+			enemy_sprite_comp.stop()
+
+			if volleys_shot >= max_volleys:
+				if debug:
+					print("Volleys shot is ", volleys_shot)
+				exit_state()
+			else:
+				burst_delay_timer.start()
 
 
 func _on_burst_delay_timeout() -> void:
