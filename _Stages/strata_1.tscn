@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cvj08k303miwe"]
 
 [ext_resource type="Script" uid="uid://d1ojvowwpdhy2" path="res://_Stages/Scripts/strata_1.gd" id="1_5e7mj"]
-[ext_resource type="PackedScene" uid="uid://ddunyqbjdbncu" path="res://city_backdrop/city_backdrop_flat.tscn" id="2_83gyf"]
 [ext_resource type="Script" uid="uid://hr678jh1ftaw" path="res://_Utilities/enemy_spawn_threshold.gd" id="3_sficf"]
 [ext_resource type="Resource" uid="uid://2w1npo6s1b5" path="res://_Stages/Strata_1_Resources/wave_2_spawn.tres" id="4_ecnxk"]
 [ext_resource type="Resource" uid="uid://cbuabhth6b5ve" path="res://_Stages/Strata_1_Resources/wave_3_spawn.tres" id="8_ftdeg"]
@@ -29,7 +28,7 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 2000, 2000, 2000, 2000, 0)])
 agent_radius = 5.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_yr4g7"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dn8i1"]
 shader = ExtResource("18_83gyf")
 shader_parameter/rect_size = Vector2(2000, 2000)
 shader_parameter/strength = 10.0
@@ -39,8 +38,6 @@ shader_parameter/pixel_size = 1.0
 [node name="Strata_1" type="Node2D" unique_id=899957748]
 script = ExtResource("1_5e7mj")
 debug = true
-
-[node name="CityBackdropFlat" parent="." unique_id=156200139 instance=ExtResource("2_83gyf")]
 
 [node name="Background" type="ColorRect" parent="." unique_id=1282846206]
 offset_left = -4700.0
@@ -149,7 +146,7 @@ position = Vector2(359, 121)
 texture = ExtResource("18_dn8i1")
 
 [node name="Border" type="ColorRect" parent="." unique_id=337410161]
-material = SubResource("ShaderMaterial_yr4g7")
+material = SubResource("ShaderMaterial_dn8i1")
 offset_right = 2000.0
 offset_bottom = 2000.0
 mouse_filter = 2
