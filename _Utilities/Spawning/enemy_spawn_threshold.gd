@@ -1,11 +1,11 @@
-class_name Enemy_Spawn_Threshold
+class_name EnemySpawnThreshold
 extends Resource
 
-signal increment_to_next_threshold
+signal next_threshold_requested
 
-@export var enemy_types_to_die: Array[Global.Enemy_Types] # Spawn Condition 1
+@export var enemy_types_to_die: Array[Global.EnemyType] # Spawn Condition 1
 @export var num_enemies_to_die: Array[int] # Spawn Condition 2
-@export var enemies_to_spawn: Array[Global.Enemy_Types] # To Spawn Data 1
+@export var enemies_to_spawn: Array[Global.EnemyType] # To Spawn Data 1
 @export var num_enemies_to_spawn: Array[int] # To Spawn Data 2
 @export var debug = false
 @export var awaken := false
@@ -46,7 +46,7 @@ func enemy_died(dead_enemy_position: int) -> void:
 					#print(spawn_locations[count])
 					print(num_enemies_to_spawn[count])
 					print("----------------")
-				Global.spawn_enemies.emit(
+				Global.enemies_spawn_requested.emit(
 						Global.enemy_type_dict[enemies_to_spawn[count]],
 						spawn_locations[0],
 						num_enemies_to_spawn[count],
@@ -55,7 +55,7 @@ func enemy_died(dead_enemy_position: int) -> void:
 				count += 1
 			if spawned_enemy_types >= num_enemy_types_to_spawn:
 				has_spawned_enemies = true
-				increment_to_next_threshold.emit()
+				next_threshold_requested.emit()
 
 
 func add_spawn_location_array(new_spawn_locations_array: Array) -> void:

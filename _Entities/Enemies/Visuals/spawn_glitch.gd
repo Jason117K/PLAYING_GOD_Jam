@@ -24,7 +24,7 @@ func _ready() -> void:
 func play() -> void:
 	stop()
 	#AudioManager.create_2d_audio_at_location(sprite.global_position,
-							#SoundEffect.SOUND_EFFECT_TYPE.ENEMY_SPAWN)
+							#SoundEffect.SoundEffectType.ENEMY_SPAWN)
 	_original_material = sprite.material
 	sprite.material = glitch_material
 	sprite.set_instance_shader_parameter(&"glitch_seed", randf() * 100.0)

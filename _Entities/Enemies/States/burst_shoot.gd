@@ -52,7 +52,7 @@ func shoot_projectile(target_position := Vector2(0, 0)) -> void:
 	if debug:
 		print("Enemy Shooting Projectile : ", rounds_shot)
 		print("Projectile Range on State is : ", projectile_range)
-	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENEMY_PROJECTILE_SHOOT)
+	#AudioManager.create_audio(SoundEffect.SoundEffectType.ENEMY_PROJECTILE_SHOOT)
 	var projectile = projectile_scene.instantiate()
 
 	projectile.rotation = enemy.rotation

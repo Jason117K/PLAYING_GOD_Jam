@@ -1,17 +1,17 @@
 extends Node
 
-signal spawn_enemies(
+signal enemies_spawn_requested(
 		enemy_type_to_spawn: PackedScene,
 		spawn_locations: Array[Vector2],
 		num_enemies: int,
 		awaken: bool
 )
 
-enum Enemy_Types {
+enum EnemyType {
 	TELEPORT_SPYDER,
 }
 
-const teleport_spyder_scene := preload(
+const TELEPORT_SPYDER_SCENE := preload(
 		"res://_Entities/Enemies/_TeleportSpyder/Scenes/teleport_spyder.tscn")
 
 var game_controller: GameController
@@ -24,7 +24,7 @@ var camera: PlayerCamera
 var all_enemies := []
 var spawn_manager: Node
 var spawn_points_container: Node
-var enemy_type_dict = { Enemy_Types.TELEPORT_SPYDER: teleport_spyder_scene }
+var enemy_type_dict = { EnemyType.TELEPORT_SPYDER: TELEPORT_SPYDER_SCENE }
 var debug := false
 
 
@@ -39,9 +39,9 @@ func register_enemy(new_enemy: CharacterBody2D) -> void:
 	all_enemies.append(new_enemy)
 
 	new_enemy.lock_on_requested.connect(player.lock_on_to_enemy)
-	new_enemy.break_lock_on.connect(player.disable_lock_on)
+	new_enemy.lock_on_broken.connect(player.disable_lock_on)
 	new_enemy.player = player
-	new_enemy.is_being_executed.connect(execution_started)
+	new_enemy.execution_started.connect(execution_started)
 	new_enemy.execution_finished.connect(execution_finished)
 
 	spawn_manager.add_enemy(new_enemy)
@@ -65,7 +65,7 @@ func register_player_health_bar(new_health_bar: ProgressBar) -> void:
 
 func register_spawn_manager(new_spawn_manager: Node) -> void:
 	spawn_manager = new_spawn_manager
-	spawn_enemies.connect(spawn_manager.spawn_given_enemies)
+	enemies_spawn_requested.connect(spawn_manager.spawn_given_enemies)
 
 
 func register_spawn_points_container(new_spawn_points_container) -> void:

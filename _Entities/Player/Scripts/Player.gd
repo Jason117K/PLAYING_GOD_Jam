@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 signal player_knocked_back
-signal pause_game
+signal pause_requested
 signal player_died
 signal player_won
 
@@ -115,13 +115,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		if event.is_action_pressed("stab"):
 			pile_bunker.play("stab")
-			#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PILEBUNKER_ACTIVATE)
+			#AudioManager.create_audio(SoundEffect.SoundEffectType.PILEBUNKER_ACTIVATE)
 		if event.is_action_pressed("break_lock_on"):
 			if debug:
 				print("Should Break Lock On")
 			disable_lock_on(lock_on_target)
 		if event.is_action_pressed("pause"):
-			pause_game.emit()
+			pause_requested.emit()
 
 
 func take_hit(hit_position: Vector2, direction: Vector2) -> void:

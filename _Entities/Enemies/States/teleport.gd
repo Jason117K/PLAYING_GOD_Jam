@@ -43,7 +43,7 @@ func update(_delta: float) -> void:
 
 
 func teleport() -> void:
-	enemy.break_lock_on.emit(enemy)
+	enemy.lock_on_broken.emit(enemy)
 	if not stand_still_debug:
 		enemy.global_position = teleport_position
 	else:
@@ -98,7 +98,7 @@ func _on_timer_timeout() -> void:
 		exit_state("Shoot")
 
 	else:
-		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENEMY_TELEPORT)
+		#AudioManager.create_audio(SoundEffect.SoundEffectType.ENEMY_TELEPORT)
 		teleported = true
 		var result = _find_teleport_position()
 		if result == null:

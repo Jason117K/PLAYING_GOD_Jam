@@ -1,9 +1,9 @@
 extends Area2D
 
-signal explosion_done
-signal friendly_explode
+signal explosion_completed
+signal friendly_exploded
 signal radius_changed(radius: float, progress: float)
-signal death_from_friendly_explosion
+signal died_from_friendly_explosion
 
 @export var explosion_final_radius: int = 400
 @export var expansion_speed: int = 100
@@ -59,13 +59,13 @@ func parry(_new_direction: Vector2):
 
 
 func explosion_finished() -> void:
-	explosion_done.emit()
+	explosion_completed.emit()
 	is_exploding = false
 	set_deferred("monitoring", false)
 	current_explosion_radius = initial_explosion_radius
 	explosion_collision_circle_shape.radius = current_explosion_radius
 	if is_friendly_explosion:
-		death_from_friendly_explosion.emit()
+		died_from_friendly_explosion.emit()
 
 
 func friendly_explosion() -> void:
@@ -95,4 +95,4 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if is_friendly_explosion:
 		if get_parent().anim_sprite_comp.animation == explode_anim_name:
-			friendly_explode.emit()
+			friendly_exploded.emit()

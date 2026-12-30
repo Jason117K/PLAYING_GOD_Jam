@@ -24,7 +24,7 @@ func update(_delta: float) -> void:
 func fire_laser() -> void:
 	enemy.anim_sprite_comp.play("shoot")
 	#AudioManager.create_return_2d_audio_at_location(
-			#enemy.global_position,SoundEffect.SOUND_EFFECT_TYPE.ENEMY_LASER_SHOOT)
+			#enemy.global_position,SoundEffect.SoundEffectType.ENEMY_LASER_SHOOT)
 	for sprite in all_laser_sprites:
 		sprite.show()
 		sprite.play()

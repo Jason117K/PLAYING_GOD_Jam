@@ -48,7 +48,7 @@ func _ready() -> void:
 	Global.game_controller = self
 	Global.game_music_player = game_music_player
 	Global.menu_music_player = menu_music_player
-	pause_root.return_to_main_menu.connect(return_to_main_menu)
+	pause_root.main_menu_requested.connect(return_to_main_menu)
 	_init_hud()
 
 
@@ -120,10 +120,10 @@ func change_hud_scene(
 	_current_hud_scene = new_hud_packed_scene.instantiate()
 	hud_root.add_child(_current_hud_scene)
 
-	if _current_hud_scene.has_signal("return_to_main_menu"):
+	if _current_hud_scene.has_signal("main_menu_requested"):
 		if debug:
 			print("Connect signal for ", _current_hud_scene)
-		_current_hud_scene.return_to_main_menu.connect(return_to_main_menu)
+		_current_hud_scene.main_menu_requested.connect(return_to_main_menu)
 
 
 func return_to_main_menu() -> void:
@@ -168,11 +168,11 @@ func quit_game() -> void:
 
 func _init_hud() -> void:
 	change_hud_scene(MAIN_MENU_SCENE_UID)
-	_current_hud_scene.start_game.connect(start_level_1)
-	_current_hud_scene.quit.connect(quit_game)
-	_current_hud_scene.credits.connect(go_to_credits)
-	_current_hud_scene.options.connect(go_to_options)
-	_current_hud_scene.go_to_controls.connect(go_to_controls)
+	_current_hud_scene.game_start_requested.connect(start_level_1)
+	_current_hud_scene.quit_requested.connect(quit_game)
+	_current_hud_scene.credits_requested.connect(go_to_credits)
+	_current_hud_scene.options_requested.connect(go_to_options)
+	_current_hud_scene.controls_requested.connect(go_to_controls)
 
 
 func _init_player() -> void:
@@ -187,7 +187,7 @@ func _init_player() -> void:
 	if player == null:
 		push_error("Loaded Player Scene DNE : ", PLAYER_SCENE_UID)
 		return
-	player.pause_game.connect(pause_game)
+	player.pause_requested.connect(pause_game)
 	entity_root.add_child(player)
 	player.player_died.connect(player_died)
 	player.player_won.connect(player_won)

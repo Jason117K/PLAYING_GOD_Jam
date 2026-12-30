@@ -25,11 +25,11 @@ func exit_state(new_state := "Stun") -> void:
 func _on_blink_timer_timeout() -> void:
 	if flipped:
 		enemy.anim_sprite_comp.set_new_base_color(Color.WHITE)
-		#if enemy.enemy_type == Global.Enemy_Types.SAW_CENTIPEDE:
+		#if enemy.enemy_type == Global.EnemyType.SAW_CENTIPEDE:
 			#enemy.turn_white()
 		flipped = not flipped
 	else:
 		enemy.anim_sprite_comp.set_new_base_color(Color.RED)
-		#if enemy.enemy_type == Global.Enemy_Types.SAW_CENTIPEDE:
+		#if enemy.enemy_type == Global.EnemyType.SAW_CENTIPEDE:
 			#enemy.turn_red()
 		flipped = not flipped

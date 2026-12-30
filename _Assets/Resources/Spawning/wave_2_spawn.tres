@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Enemy_Spawn_Threshold" format=3 uid="uid://2w1npo6s1b5"]
+[gd_resource type="Resource" script_class="EnemySpawnThreshold" format=3 uid="uid://2w1npo6s1b5"]
 
 [ext_resource type="Script" uid="uid://hr678jh1ftaw" path="res://_Utilities/Spawning/enemy_spawn_threshold.gd" id="1_8aw0n"]
 

@@ -1,4 +1,4 @@
-class_name Teleport_Spyder
+class_name TeleportSpyder
 extends Enemy
 
 

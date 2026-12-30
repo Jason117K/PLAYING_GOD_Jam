@@ -37,7 +37,7 @@ text = "Master Volume"
 layout_mode = 2
 value = 50.0
 script = ExtResource("2_iwfy2")
-busName = "Master"
+bus_name = "Master"
 
 [node name="Label2" type="Label" parent="VBoxContainer" unique_id=1677543385]
 layout_mode = 2
@@ -47,7 +47,7 @@ text = "Music Volume"
 layout_mode = 2
 value = 50.0
 script = ExtResource("2_iwfy2")
-busName = "music"
+bus_name = "music"
 
 [node name="Label3" type="Label" parent="VBoxContainer" unique_id=1016718847]
 layout_mode = 2
@@ -57,7 +57,7 @@ text = "SFX Volume"
 layout_mode = 2
 value = 50.0
 script = ExtResource("2_iwfy2")
-busName = "sfx"
+bus_name = "sfx"
 
 [node name="BackButton" type="Button" parent="VBoxContainer" unique_id=364057699]
 layout_mode = 2

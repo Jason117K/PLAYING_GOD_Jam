@@ -1,6 +1,6 @@
 extends Node
 
-signal execution_ready
+signal execution_unlocked
 
 @export var debug := false
 @export var is_invulnerable := false
@@ -48,10 +48,10 @@ func take_damage(damage: float, stun_to_add := 0.1) -> void:
 
 	if is_melee:
 		pass
-		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PILE_BUNKER_HIT)
+		#AudioManager.create_audio(SoundEffect.SoundEffectType.PILE_BUNKER_HIT)
 	else:
 		pass
-		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_PROJECTILE_HIT)
+		#AudioManager.create_audio(SoundEffect.SoundEffectType.PLAYER_PROJECTILE_HIT)
 
 	health -= damage
 	health_bar.value = health
@@ -81,7 +81,7 @@ func take_damage(damage: float, stun_to_add := 0.1) -> void:
 			if debug:
 				print("Execution Enabled ", self)
 			execution_enabled = true
-			execution_ready.emit()
+			execution_unlocked.emit()
 		else:
 			print("Execution Disabled :", self)
 			execution_disabled = true

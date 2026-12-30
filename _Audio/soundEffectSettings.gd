@@ -8,14 +8,14 @@ extends Resource
 ## another. Each new SoundEffect resource created should add to this enum, to allow them to be
 ## easily instantiated via [method AudioManager.create_2d_audio_at_location()] and
 ## [method AudioManager.create_audio()].
-enum SOUND_EFFECT_TYPE {
+enum SoundEffectType {
 }
 
 ## Maximum number of this SoundEffect to play simultaneously before culled.
 @export_range(0, 40) var limit: int = 5
-## The unique sound effect in the [enum SOUND_EFFECT_TYPE] to associate with this effect. Each
-## SoundEffect resource should have it's own unique [enum SOUND_EFFECT_TYPE] setting.
-@export var type: SOUND_EFFECT_TYPE
+## The unique sound effect in the [enum SoundEffectType] to associate with this effect. Each
+## SoundEffect resource should have it's own unique [enum SoundEffectType] setting.
+@export var type: SoundEffectType
 ## The [AudioStreamMP3] audio resource to play.
 @export var sound_effect: AudioStream
 ## The volume of the [member sound_effect].

@@ -3,8 +3,8 @@ extends CharacterBody2D
 
 signal this_enemy_died(dead_enemy: CharacterBody2D)
 signal lock_on_requested(requesting_enemy: CharacterBody2D)
-signal break_lock_on(requesting_enemy: CharacterBody2D)
-signal is_being_executed
+signal lock_on_broken(requesting_enemy: CharacterBody2D)
+signal execution_started
 signal execution_finished
 
 @export var blood_profile: BloodProfile
@@ -16,7 +16,7 @@ signal execution_finished
 @export var speed_mult := 1.0
 @export var stun_amount := 0.0
 @export var stun_threshold := 1.0
-@export var enemy_type: Global.Enemy_Types
+@export var enemy_type: Global.EnemyType
 @export var debug := false
 @export var death_anim_sfx_frame: int = 2
 
@@ -36,7 +36,7 @@ var spawn_finished := false
 @onready var anim_sprite_comp: EnhancedAnimatedSprite2D = $AnimatedSprite2D
 @onready var execute_threshold := max_health * execute_threshold_percent
 @onready var execute_comp := $FiniteStateMachine/Execute
-@onready var this_FSM: FiniteStateMachine = $FiniteStateMachine
+@onready var this_fsm: FiniteStateMachine = $FiniteStateMachine
 @onready var death_anim: AnimatedSprite2D = $Death
 @onready var play_execution := false
 @onready var slow_death_timer: Timer = $SlowDeath
@@ -58,7 +58,7 @@ func _ready() -> void:
 	Global.register_enemy(self)
 	lock_on_sprite.visibility_changed.connect(adjust_health_bar_visibility)
 	lock_on_sprite.hide()
-	health_comp.execution_ready.connect(enter_execution_state)
+	health_comp.execution_unlocked.connect(enter_execution_state)
 
 	health_comp.set_health_bar(health_bar)
 	death_anim.hide()
@@ -168,13 +168,13 @@ func reset_stun() -> void:
 
 
 func enter_execution_state() -> void:
-	this_FSM.current_state.exit_state("Execute")
+	this_fsm.current_state.exit_state("Execute")
 
 
 func execute_death() -> void:
-	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
+	#AudioManager.create_audio(SoundEffect.SoundEffectType.EXECUTION_SQUELCH)
 	health_comp.is_invulnerable = true
-	is_being_executed.emit()
+	execution_started.emit()
 	anim_sprite_comp.hide()
 	death_anim.show()
 	death_anim.animation_finished.connect(finish_execute_death)
@@ -185,7 +185,7 @@ func execute_death() -> void:
 func play_execution_sfx() -> void:
 	if death_anim.frame == death_anim_sfx_frame:
 		pass
-		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
+		#AudioManager.create_audio(SoundEffect.SoundEffectType.EXECUTION_SQUELCH)
 	pass
 
 
@@ -200,7 +200,7 @@ func take_hit(hit_position: Vector2, direction: Vector2) -> void:
 
 
 func die(play_death_blood := true) -> void:
-	break_lock_on.emit(self)
+	lock_on_broken.emit(self)
 	if debug:
 		print(self, " : is dying should emit signal")
 	this_enemy_died.emit(self)
@@ -221,7 +221,7 @@ func blood_death() -> void:
 
 
 func slow_die() -> void:
-	break_lock_on.emit(self)
+	lock_on_broken.emit(self)
 	if debug:
 		print(self, " : is slow dying should emit signal")
 	this_enemy_died.emit(self)

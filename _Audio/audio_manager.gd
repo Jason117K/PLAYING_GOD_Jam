@@ -3,7 +3,7 @@ extends Node2D
 ## [method create_2d_audio_at_location()] and [method create_audio()] to handle the playback
 ## and culling of simultaneous sound effects.
 ##
-## To properly use, define [enum SoundEffect.SOUND_EFFECT_TYPE] for each unique sound effect,
+## To properly use, define [enum SoundEffect.SoundEffectType] for each unique sound effect,
 ## create a Node2D scene for this AudioManager script add those SoundEffect resources to this
 ## globally loaded script's [member sound_effects], and setup your individual SoundEffect
 ## resources. Then, use [method create_2d_audio_at_location()] and [method create_audio()] to play
@@ -34,58 +34,58 @@ func _ready() -> void:
 ## Creates a sound effect at a specific location if the limit has not been reached. Pass
 ## [param location] for the global position of the audio effect, and [param type] for the
 ## SoundEffect to be queued.
-func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
+func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SoundEffectType) -> void:
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		#print("AA Sound Effectr is ", sound_effect)
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
-			var new_2D_audio := AudioStreamPlayer2D.new()
-			add_child(new_2D_audio)
-			#print("AA Creating Audio, Child is ", new_2D_audio,
-					#" parent is ", new_2D_audio.get_parent())
-			new_2D_audio.bus = "sfx"
-			new_2D_audio.position = location
-			new_2D_audio.stream = sound_effect.sound_effect
+			var new_2d_audio := AudioStreamPlayer2D.new()
+			add_child(new_2d_audio)
+			#print("AA Creating Audio, Child is ", new_2d_audio,
+					#" parent is ", new_2d_audio.get_parent())
+			new_2d_audio.bus = "sfx"
+			new_2d_audio.position = location
+			new_2d_audio.stream = sound_effect.sound_effect
 			#print("AASound Effect.sound effect is ", sound_effect.sound_effect)
-			new_2D_audio.volume_db = sound_effect.volume
-			new_2D_audio.pitch_scale = sound_effect.pitch_scale
-			#new_2D_audio.pitch_scale += Global.rng.randf_range(
+			new_2d_audio.volume_db = sound_effect.volume
+			new_2d_audio.pitch_scale = sound_effect.pitch_scale
+			#new_2d_audio.pitch_scale += Global.rng.randf_range(
 					#-sound_effect.pitch_randomness, sound_effect.pitch_randomness)
-			new_2D_audio.finished.connect(sound_effect.on_audio_finished)
-			new_2D_audio.finished.connect(new_2D_audio.queue_free)
-			new_2D_audio.play()
+			new_2d_audio.finished.connect(sound_effect.on_audio_finished)
+			new_2d_audio.finished.connect(new_2d_audio.queue_free)
+			new_2d_audio.play()
 	else:
 		push_error("Audio Manager failed to find setting for type ", type)
 
 
 func create_return_2d_audio_at_location(
-		location: Vector2, type: SoundEffect.SOUND_EFFECT_TYPE
+		location: Vector2, type: SoundEffect.SoundEffectType
 ) -> AudioStreamPlayer2D:
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
-			var new_2D_audio := AudioStreamPlayer2D.new()
-			add_child(new_2D_audio)
-			new_2D_audio.bus = "sfx"
-			new_2D_audio.position = location
-			new_2D_audio.stream = sound_effect.sound_effect
-			new_2D_audio.volume_db = sound_effect.volume
-			new_2D_audio.pitch_scale = sound_effect.pitch_scale
-			#new_2D_audio.pitch_scale += Global.rng.randf_range(
+			var new_2d_audio := AudioStreamPlayer2D.new()
+			add_child(new_2d_audio)
+			new_2d_audio.bus = "sfx"
+			new_2d_audio.position = location
+			new_2d_audio.stream = sound_effect.sound_effect
+			new_2d_audio.volume_db = sound_effect.volume
+			new_2d_audio.pitch_scale = sound_effect.pitch_scale
+			#new_2d_audio.pitch_scale += Global.rng.randf_range(
 					#-sound_effect.pitch_randomness, sound_effect.pitch_randomness)
-			new_2D_audio.finished.connect(sound_effect.on_audio_finished)
-			#new_2D_audio.finished.connect(new_2D_audio.queue_free)
-			new_2D_audio.play()
-			return new_2D_audio
+			new_2d_audio.finished.connect(sound_effect.on_audio_finished)
+			#new_2d_audio.finished.connect(new_2d_audio.queue_free)
+			new_2d_audio.play()
+			return new_2d_audio
 		return null
 	else:
 		push_error("Audio Manager failed to find setting for type ", type)
 		return null
 
 
-func get_audio_length(type: SoundEffect.SOUND_EFFECT_TYPE) -> float:
+func get_audio_length(type: SoundEffect.SoundEffectType) -> float:
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		var sfx_length: float = sound_effect.sound_effect.get_length()
@@ -95,7 +95,7 @@ func get_audio_length(type: SoundEffect.SOUND_EFFECT_TYPE) -> float:
 
 ## Creates a sound effect if the limit has not been reached. Pass [param type] for the SoundEffect
 ## to be queued.
-func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE):
+func create_audio(type: SoundEffect.SoundEffectType):
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		if sound_effect.has_open_limit():
@@ -117,7 +117,7 @@ func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE):
 		push_error("Audio Manager failed to find setting for type ", type)
 
 
-func set_looping_audio(type: SoundEffect.SOUND_EFFECT_TYPE):
+func set_looping_audio(type: SoundEffect.SoundEffectType):
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		if sound_effect.has_open_limit():

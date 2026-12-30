@@ -88,7 +88,7 @@ func play_anim(anim_name: String, anim_sprite: AnimatedSprite2D) -> void:
 
 func _start_dash() -> void:
 	#AudioManager.create_2d_audio_at_location(
-			#player.global_position, SoundEffect.SOUND_EFFECT_TYPE.PLAYER_BOOST_DASH)
+			#player.global_position, SoundEffect.SoundEffectType.PLAYER_BOOST_DASH)
 	var boosted: bool = player.will_boost_dash
 	if boosted:
 		dash_dir = player.knockback_direction.normalized()

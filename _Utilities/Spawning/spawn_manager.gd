@@ -1,9 +1,9 @@
 extends Node
 
 @export var debug := false
-@export var all_spawn_thresholds: Array[Enemy_Spawn_Threshold]
+@export var all_spawn_thresholds: Array[EnemySpawnThreshold]
 
-var current_spawn_threshold: Enemy_Spawn_Threshold
+var current_spawn_threshold: EnemySpawnThreshold
 var current_spawn_threshold_index: int = 0
 var all_enemies := []
 var spawn_points_container
@@ -23,12 +23,12 @@ func initial_spawn() -> void:
 	if debug:
 		print("Global Spawn Initial Enemies Args are : ")
 		print("----------------")
-		print(Global.teleport_spyder_scene)
+		print(Global.TELEPORT_SPYDER_SCENE)
 		print(spawn_points_container.initial_spider_spawn)
 		print(2)
 		print("----------------")
-	Global.spawn_enemies.emit(
-			Global.teleport_spyder_scene,
+	Global.enemies_spawn_requested.emit(
+			Global.TELEPORT_SPYDER_SCENE,
 			spawn_points_container.initial_spider_spawn,
 			2,
 			false)
@@ -37,7 +37,7 @@ func initial_spawn() -> void:
 
 
 func setup_threshold_spawn_locations() -> void:
-	var fresh_thresholds: Array[Enemy_Spawn_Threshold] = []
+	var fresh_thresholds: Array[EnemySpawnThreshold] = []
 	for threshold in all_spawn_thresholds:
 		fresh_thresholds.append(threshold.duplicate(true))
 	all_spawn_thresholds = fresh_thresholds
@@ -46,7 +46,7 @@ func setup_threshold_spawn_locations() -> void:
 	for threshold in all_spawn_thresholds:
 		set_threshold_spawn_locations(
 				threshold, spawn_points_container.wave_2_spider_spawn_locations)
-		threshold.increment_to_next_threshold.connect(increment_to_next_threshold)
+		threshold.next_threshold_requested.connect(increment_to_next_threshold)
 
 
 func increment_to_next_threshold() -> void:

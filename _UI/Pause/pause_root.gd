@@ -1,6 +1,6 @@
 extends Control
 
-signal return_to_main_menu
+signal main_menu_requested
 
 
 func _ready() -> void:
@@ -25,5 +25,5 @@ func _on_resume_pressed() -> void:
 func _on_return_to_main_pressed() -> void:
 	hide()
 	get_tree().paused = false
-	return_to_main_menu.emit()
+	main_menu_requested.emit()
 	print("Emit Return to Main")

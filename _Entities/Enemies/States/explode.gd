@@ -1,6 +1,6 @@
 extends State
 
-signal explode
+signal exploded
 
 @export var explode_anim_name := "explode"
 
@@ -11,7 +11,7 @@ func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Explode State")
 	enemy.anim_sprite_comp.play(explode_anim_name)
-	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BOMB_SPIDER_EXPLODE)
+	#AudioManager.create_audio(SoundEffect.SoundEffectType.BOMB_SPIDER_EXPLODE)
 
 
 func update(_delta: float) -> void:
@@ -24,4 +24,4 @@ func exit_state(new_state := "Idle") -> void:
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if enemy.anim_sprite_comp.animation == explode_anim_name:
-		explode.emit()
+		exploded.emit()

@@ -24,7 +24,7 @@ func take_damage(dmg_amount: int) -> void:
 		return
 	if health <= 0:
 		return
-	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_TAKE_DAMAGE)
+	#AudioManager.create_audio(SoundEffect.SoundEffectType.PLAYER_TAKE_DAMAGE)
 	health = health - dmg_amount
 	damaged.emit()
 	player_health_bar.value = health
@@ -33,7 +33,7 @@ func take_damage(dmg_amount: int) -> void:
 
 
 func heal(amount: int) -> void:
-	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_HEAL)
+	#AudioManager.create_audio(SoundEffect.SoundEffectType.PLAYER_HEAL)
 
 	health = mini(health + amount, max_health)
 	player_health_bar.value = health
