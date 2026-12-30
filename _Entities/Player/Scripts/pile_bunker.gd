@@ -2,7 +2,8 @@ extends EnhancedAnimatedSprite2D
 
 @export var return_tween_duration: float = 1
 
-var stab_positions := [
+var hit_successful := false
+var _stab_positions := [
 	Vector2(0, 0),
 	Vector2(-4, -28),
 	Vector2(-11, -27),
@@ -11,38 +12,37 @@ var stab_positions := [
 	Vector2(10, -17),
 	Vector2(10, -17),
 ]
-var stab_rotations := [180.0, 180.0, 174.7, -160.0, -160.0, -160.0, -160.0] # -141.8,-141.8
-var hit_successful := false
+var _stab_rotations := [180.0, 180.0, 174.7, -160.0, -160.0, -160.0, -160.0] # -141.8,-141.8
 var _tween: Tween
 
-@onready var default_position := Vector2(-4, -28) #position
-@onready var default_rotation: float = deg_to_rad(180)
-@onready var impact_fx := $ImpactFX
-@onready var hitbox := $"../PB_Hitbox"
-@onready var disable_hitbox_timer: Timer = $DisableHitbox
+@onready var _default_position := Vector2(-4, -28) #position
+@onready var _default_rotation: float = deg_to_rad(180)
+@onready var _impact_fx := $ImpactFX
+@onready var _hitbox := $"../PB_Hitbox"
+@onready var _disable_hitbox_timer: Timer = $DisableHitbox
 
 
 func _ready() -> void:
 	super()
-	default_rotation = rad_to_deg(default_rotation)
-	impact_fx.hide()
-	disable_hitbox_timer.timeout.connect(deactivate_hitbox)
+	_default_rotation = rad_to_deg(_default_rotation)
+	_impact_fx.hide()
+	_disable_hitbox_timer.timeout.connect(_deactivate_hitbox)
 	material = material.duplicate()
 
 
-func activate_hitbox() -> void:
-	hitbox.monitoring = true
-	hitbox.monitorable = true
+func _activate_hitbox() -> void:
+	_hitbox.monitoring = true
+	_hitbox.monitorable = true
 
-	disable_hitbox_timer.start()
-
-
-func deactivate_hitbox() -> void:
-	hitbox.monitoring = false
-	hitbox.monitorable = false
+	_disable_hitbox_timer.start()
 
 
-func set_tween() -> void:
+func _deactivate_hitbox() -> void:
+	_hitbox.monitoring = false
+	_hitbox.monitorable = false
+
+
+func _set_tween() -> void:
 	_tween = create_tween()
 	_tween.set_parallel(true)
 	_tween.set_trans(Tween.TRANS_SINE)
@@ -53,46 +53,46 @@ func _on_frame_changed() -> void:
 	if animation != "stab":
 		return
 
-	position = stab_positions[frame]
-	rotation_degrees = stab_rotations[frame]
+	position = _stab_positions[frame]
+	rotation_degrees = _stab_rotations[frame]
 
 	if _tween:
 		_tween.kill()
 
 	if frame == 4:
-		activate_hitbox()
+		_activate_hitbox()
 	if frame == 5:
 		if hit_successful:
-			impact_fx.show()
+			_impact_fx.show()
 
 	if frame == 6:
 		#print("non impact frame was , " , frame)
-		impact_fx.hide()
+		_impact_fx.hide()
 		hit_successful = false
 
 	var next: int = frame + 1
-	#print("Next Is ", next, " stab_positions.size is ", stab_positions.size(),
+	#print("Next Is ", next, " stab_positions.size is ", _stab_positions.size(),
 			#" frame is ", frame)
-	if next >= stab_positions.size():
+	if next >= _stab_positions.size():
 		var return_duration := return_tween_duration
-		set_tween()
-		_tween.tween_property(self, "position", default_position, return_duration)
-		var return_delta := wrapf(default_rotation - rotation_degrees, -180.0, 180.0)
+		_set_tween()
+		_tween.tween_property(self, "position", _default_position, return_duration)
+		var return_delta := wrapf(_default_rotation - rotation_degrees, -180.0, 180.0)
 		_tween.tween_property(
 				self, "rotation_degrees", rotation_degrees + return_delta, return_duration)
 		play("idle")
-		impact_fx.hide()
+		_impact_fx.hide()
 		hit_successful = false
 		return
 
 	var duration: float = _frame_time(frame)
 
-	set_tween()
+	_set_tween()
 
-	_tween.tween_property(self, "position", stab_positions[next], duration)
+	_tween.tween_property(self, "position", _stab_positions[next], duration)
 
 	# Rotate the short way round (e.g. 174.7 -> -141.8 is +43.5°, not -316.5°)
-	var delta := wrapf(stab_rotations[next] - rotation_degrees, -180.0, 180.0)
+	var delta := wrapf(_stab_rotations[next] - rotation_degrees, -180.0, 180.0)
 	_tween.tween_property(self, "rotation_degrees", rotation_degrees + delta, duration)
 
 

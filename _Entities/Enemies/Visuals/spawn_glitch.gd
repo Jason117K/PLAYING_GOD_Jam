@@ -11,11 +11,11 @@ signal finished
 var _original_material: Material
 var _tween: Tween
 
-@onready var enemy: Enemy = get_parent()
+@onready var _enemy: Enemy = get_parent()
 
 
 func _ready() -> void:
-	self.finished.connect(enemy.finish_spawn)
+	self.finished.connect(_enemy.finish_spawn)
 	sprite.show()
 	if autoplay:
 		play()

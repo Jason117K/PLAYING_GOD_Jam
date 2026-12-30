@@ -5,10 +5,10 @@ signal main_menu_requested
 
 func _ready() -> void:
 	hide()
-	self.visibility_changed.connect(switch_menu_music)
+	self.visibility_changed.connect(_switch_menu_music)
 
 
-func switch_menu_music() -> void:
+func _switch_menu_music() -> void:
 	if self.visible == true:
 		Global.menu_music_player.volume_db = -20.0
 		Global.menu_music_player.play()

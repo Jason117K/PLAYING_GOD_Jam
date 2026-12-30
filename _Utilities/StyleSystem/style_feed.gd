@@ -6,7 +6,7 @@ extends Control
 
 var _lines: Array[StyleLine] = []
 
-@onready var combo_label: Label = $ComboLabel
+@onready var _combo_label: Label = $ComboLabel
 
 
 func _ready() -> void:
@@ -24,8 +24,8 @@ func _on_action_performed(action: StyleManager.Action) -> void:
 
 
 func _on_combo_changed(combo: int) -> void:
-	combo_label.visible = combo > 0
-	combo_label.text = "COMBO %d" % combo
+	_combo_label.visible = combo > 0
+	_combo_label.text = "COMBO %d" % combo
 
 
 func _take_line(action: StyleManager.Action) -> StyleLine:

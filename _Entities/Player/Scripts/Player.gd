@@ -32,32 +32,32 @@ const MOVE_ANIMS := [
 
 @export var screen_margin := 32.0
 
-var knockback := Vector2.ZERO
-var knockback_timer := 0.0
 var knockback_active := false
 var facing := Vector2.RIGHT
-var facing_side := SIDEWAYS
 var dash_cooldown_left := 0.0
-var is_lock_on := false
-var lock_on_target
 var will_boost_dash := false
 var knockback_direction: Vector2
 var is_executing := false
+var _knockback := Vector2.ZERO
+var _knockback_timer := 0.0
+var _facing_side := SIDEWAYS
+var _is_lock_on := false
+var _lock_on_target
 
-@onready var hit_flash_timer: Timer = $HitFlashTimer
-
-@onready var move_audio_player := $MoveAudio
-@onready var pile_bunker := $PileBunker
 @onready var dash_anim_sprite_comp := $Visuals/Dash_Sprites
-@onready var fsm = $FiniteStateMachine
-@onready var shoot_comp := $ShootComponent
-@onready var gun_anim_sprite_comp := $Visuals/Gun
-@onready var teleport_area: CollisionShape2D = $TeleportArea/TeleportCollision
 @onready var health_comp: PlayerHealthComp = $HealthComponent
-@onready var lock_on_area: Area2D = $LockOnArea
-@onready var pilebunker_hitbox: Area2D = $PB_Hitbox
-@onready var body_sprite := $Visuals/Body_Sprite
-@onready var backwards_marker := $Marker2D
+@onready var _hit_flash_timer: Timer = $HitFlashTimer
+
+@onready var _move_audio_player := $MoveAudio
+@onready var _pile_bunker := $PileBunker
+@onready var _fsm = $FiniteStateMachine
+@onready var _shoot_comp := $ShootComponent
+@onready var _gun_anim_sprite_comp := $Visuals/Gun
+@onready var _teleport_area: CollisionShape2D = $TeleportArea/TeleportCollision
+@onready var _lock_on_area: Area2D = $LockOnArea
+@onready var _pilebunker_hitbox: Area2D = $PB_Hitbox
+@onready var _body_sprite := $Visuals/Body_Sprite
+@onready var _backwards_marker := $Marker2D
 #@onready var
 
 
@@ -66,30 +66,30 @@ func _ready() -> void:
 		print("alt knockback_force: ", knockback_force_val)
 		print("knockback_force: ", knockback_force)
 	Global.register_player(self)
-	gun_anim_sprite_comp.player = self
-	health_comp.health_depleted.connect(die)
-	hit_flash_timer.timeout.connect(stop_hit_flash)
+	_gun_anim_sprite_comp.player = self
+	health_comp.health_depleted.connect(_die)
+	_hit_flash_timer.timeout.connect(_stop_hit_flash)
 
 
 func _physics_process(delta: float) -> void:
 	if is_executing:
 		return
 	dash_cooldown_left = maxf(dash_cooldown_left - delta, 0.0)
-	if not is_lock_on:
+	if not _is_lock_on:
 		look_at(get_global_mouse_position())
 	else:
-		if lock_on_target != null:
-			look_at(lock_on_target.global_position)
-			if not _is_on_screen(lock_on_target.global_position):
-				disable_lock_on(lock_on_target)
+		if _lock_on_target != null:
+			look_at(_lock_on_target.global_position)
+			if not _is_on_screen(_lock_on_target.global_position):
+				disable_lock_on(_lock_on_target)
 
-	if knockback_active and knockback_timer > 0.0:
-		velocity = knockback
+	if knockback_active and _knockback_timer > 0.0:
+		velocity = _knockback
 		#rint("KNOCKBACK IS ACTIVE MOVE AND SLIDE")
 		move_and_slide()
-		knockback_timer -= delta
-		if knockback_timer <= 0.0:
-			knockback = Vector2.ZERO
+		_knockback_timer -= delta
+		if _knockback_timer <= 0.0:
+			_knockback = Vector2.ZERO
 			knockback_active = false
 			will_boost_dash = false
 
@@ -98,10 +98,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_executing:
 		return
 	if event is InputEventMouseButton:
-		var all_enemies_in_lock_on_range = lock_on_area.get_overlapping_bodies()
+		var all_enemies_in_lock_on_range = _lock_on_area.get_overlapping_bodies()
 		if debug:
 			print("All Enemies In Lock on :", all_enemies_in_lock_on_range)
-		if not is_lock_on:
+		if not _is_lock_on:
 			if event.is_action_pressed("lock_on"):
 				var closest_enemy: CharacterBody2D
 				var min_distance: float = INF
@@ -114,12 +114,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	else:
 		if event.is_action_pressed("stab"):
-			pile_bunker.play("stab")
+			_pile_bunker.play("stab")
 			#AudioManager.create_audio(SoundEffect.SoundEffectType.PILEBUNKER_ACTIVATE)
 		if event.is_action_pressed("break_lock_on"):
 			if debug:
 				print("Should Break Lock On")
-			disable_lock_on(lock_on_target)
+			disable_lock_on(_lock_on_target)
 		if event.is_action_pressed("pause"):
 			pause_requested.emit()
 
@@ -129,38 +129,33 @@ func take_hit(hit_position: Vector2, direction: Vector2) -> void:
 
 
 func shoot_projectile() -> void:
-	if is_lock_on:
-		if lock_on_target != null:
-			shoot_comp.shoot_projectile(lock_on_target.global_position)
+	if _is_lock_on:
+		if _lock_on_target != null:
+			_shoot_comp.shoot_projectile(_lock_on_target.global_position)
 	else:
-		shoot_comp.shoot_projectile()
+		_shoot_comp.shoot_projectile()
 
 
-func update_animation(_move_dir: Vector2) -> void:
-	if _move_dir == Vector2.ZERO:
-		play_anim("idle", dash_anim_sprite_comp)
+func update_animation(move_dir: Vector2) -> void:
+	if move_dir == Vector2.ZERO:
+		_play_anim("idle", dash_anim_sprite_comp)
 		return
 	var current_facing = (get_global_mouse_position() - global_position).normalized()
-	var relative := current_facing.angle_to(_move_dir)
+	var relative := current_facing.angle_to(move_dir)
 	# Snap to one of 8 slices of 45° (PI/4) each.
 	var index := posmod(roundi(relative / (PI / 4.0)), 8)
-	play_anim(MOVE_ANIMS[index], dash_anim_sprite_comp)
-
-
-func play_anim(anim_name: String, anim_sprite: AnimatedSprite2D) -> void:
-	if anim_sprite.animation != anim_name:
-		anim_sprite.play(anim_name)
+	_play_anim(MOVE_ANIMS[index], dash_anim_sprite_comp)
 
 
 func lock_on_to_enemy(enemy_target) -> void:
 	if debug:
 		print("Lock on to : ", enemy_target.get_name())
-	if is_lock_on == true:
-		disable_lock_on(lock_on_target)
+	if _is_lock_on == true:
+		disable_lock_on(_lock_on_target)
 	if enemy_target != null:
 		enemy_target.add_lock_on_reticle()
-		lock_on_target = enemy_target
-		is_lock_on = true
+		_lock_on_target = enemy_target
+		_is_lock_on = true
 
 
 func disable_lock_on(enemy_target) -> void:
@@ -168,12 +163,12 @@ func disable_lock_on(enemy_target) -> void:
 		if debug:
 			print("Disable lock on to : ", enemy_target.get_name())
 		enemy_target.remove_lock_on_reticle()
-		is_lock_on = false
-		lock_on_target = null
+		_is_lock_on = false
+		_lock_on_target = null
 
 
 func get_teleport_area() -> CollisionShape2D:
-	return teleport_area
+	return _teleport_area
 
 
 func get_pb_damage() -> float:
@@ -189,7 +184,7 @@ func hit(knockback_source) -> void:
 		return
 	player_knocked_back.emit()
 	knockback_direction = (knockback_source.global_position - global_position).normalized()
-	apply_knockback(-1 * knockback_direction, knockback_force_val, knockback_duration)
+	_apply_knockback(-1 * knockback_direction, knockback_force_val, knockback_duration)
 
 
 func knockback_hit(knockback_source, this_knockback_force_val, this_knockback_direction) -> void:
@@ -197,7 +192,7 @@ func knockback_hit(knockback_source, this_knockback_force_val, this_knockback_di
 		return
 	player_knocked_back.emit()
 	knockback_direction = (knockback_source.global_position - global_position).normalized()
-	apply_knockback(this_knockback_direction, this_knockback_force_val, knockback_duration)
+	_apply_knockback(this_knockback_direction, this_knockback_force_val, knockback_duration)
 
 
 func boost_hit(knockback_source) -> void:
@@ -205,26 +200,15 @@ func boost_hit(knockback_source) -> void:
 		return
 	will_boost_dash = true
 	player_knocked_back.emit()
-	knockback_direction = body_sprite.global_position.direction_to(backwards_marker.global_position)
-	apply_knockback(knockback_direction, pb_boost_force_val, pb_boost_duration)
-
-
-func apply_knockback(direction: Vector2, force: float, current_knockback_duration: float) -> void:
-	if debug:
-		print("Knock back force is ", force)
-	knockback_active = true
-	knockback = direction * force
-	knockback_timer = current_knockback_duration
+	knockback_direction = _body_sprite.global_position.direction_to(
+			_backwards_marker.global_position)
+	_apply_knockback(knockback_direction, pb_boost_force_val, pb_boost_duration)
 
 
 func take_damage(damage) -> void:
-	body_sprite.set_new_base_color(Color.WHITE)
-	hit_flash_timer.start()
+	_body_sprite.set_new_base_color(Color.WHITE)
+	_hit_flash_timer.start()
 	health_comp.take_damage(damage)
-
-
-func stop_hit_flash() -> void:
-	body_sprite.set_new_base_color(body_sprite.new_base_color)
 
 
 func set_health_bar(new_health_bar: ProgressBar) -> void:
@@ -236,15 +220,15 @@ func heal() -> void:
 
 
 func start_execution() -> void:
-	#pilebunker_hitbox.call_deferred("set_monitoring",false)
-	#pilebunker_hitbox.call_deferred("set_monitorable",false)
+	#_pilebunker_hitbox.call_deferred("set_monitoring",false)
+	#_pilebunker_hitbox.call_deferred("set_monitorable",false)
 	hide()
 	is_executing = true
 	health_comp.is_invulnerable = true
 	if debug:
 		print("PLAYER IS EXECUTING IS TRUE")
-	#pilebunker_hitbox.monitoring = false
-	#pilebunker_hitbox.monitoring.call_deferred(false)
+	#_pilebunker_hitbox.monitoring = false
+	#_pilebunker_hitbox.monitoring.call_deferred(false)
 
 
 func finish_execution() -> void:
@@ -252,18 +236,35 @@ func finish_execution() -> void:
 	heal()
 	is_executing = false
 	health_comp.is_invulnerable = false
-	#pilebunker_hitbox.monitoring = true
+	#_pilebunker_hitbox.monitoring = true
 
 
 func set_jetpack_sound(is_moving: bool) -> void:
-	move_audio_player.set_jetpack_sound(is_moving)
+	_move_audio_player.set_jetpack_sound(is_moving)
 
 
 func win() -> void:
 	player_won.emit()
 
 
-func die() -> void:
+func _play_anim(anim_name: String, anim_sprite: AnimatedSprite2D) -> void:
+	if anim_sprite.animation != anim_name:
+		anim_sprite.play(anim_name)
+
+
+func _apply_knockback(direction: Vector2, force: float, current_knockback_duration: float) -> void:
+	if debug:
+		print("Knock back force is ", force)
+	knockback_active = true
+	_knockback = direction * force
+	_knockback_timer = current_knockback_duration
+
+
+func _stop_hit_flash() -> void:
+	_body_sprite.set_new_base_color(_body_sprite.new_base_color)
+
+
+func _die() -> void:
 	player_died.emit()
 
 

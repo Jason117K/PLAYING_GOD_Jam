@@ -26,21 +26,21 @@ enum SoundEffectType {
 @export_range(0.0, 1.0, 0.01) var pitch_randomness := 0.0
 
 ## The instances of this [AudioStreamMP3] currently playing.
-var audio_count: int = 0
+var _audio_count: int = 0
 
 
-## Takes [param amount] to change the [member audio_count].
+## Takes [param amount] to change the [member _audio_count].
 func change_audio_count(amount: int) -> void:
-	audio_count = max(0, audio_count + amount)
+	_audio_count = max(0, _audio_count + amount)
 
 
-## Checkes whether the audio limit is reached. Returns true if the [member audio_count] is less
+## Checkes whether the audio limit is reached. Returns true if the [member _audio_count] is less
 ## than the [member limit].
 func has_open_limit() -> bool:
-	return audio_count < limit
+	return _audio_count < limit
 
 
-## Connected to the [member sound_effect]'s finished signal to decrement the [member audio_count].
+## Connected to the [member sound_effect]'s finished signal to decrement the [member _audio_count].
 func on_audio_finished() -> void:
 	#print("AADUIO  GYHBKLO<*IKM( )")
 	change_audio_count(-1)

@@ -3,23 +3,26 @@ extends State
 @export var speed: int = 100
 @export var explode_trigger_distance: int = 200
 
-var direction: Vector2
+var _direction: Vector2
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
+@onready var _enemy: Enemy = _finite_state_machine.get_parent()
 
 
 func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Hunt State")
-	enemy.anim_sprite_comp.play("walk")
+	_enemy.anim_sprite_comp.play("walk")
 
 
 func update(_delta: float) -> void:
-	enemy.look_at(enemy.player.global_position)
-	direction = enemy.global_position.direction_to(enemy.player.global_position)
-	enemy.velocity = direction * speed
-	enemy.move_and_slide()
-	if enemy.global_position.distance_to(enemy.player.global_position) < explode_trigger_distance:
+	_enemy.look_at(_enemy.player.global_position)
+	_direction = _enemy.global_position.direction_to(_enemy.player.global_position)
+	_enemy.velocity = _direction * speed
+	_enemy.move_and_slide()
+	if (
+			_enemy.global_position.distance_to(_enemy.player.global_position)
+			< explode_trigger_distance
+	):
 		exit_state("PrimeExplosion")
 
 

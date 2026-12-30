@@ -6,8 +6,8 @@ const PADDING := 1.25
 @export var debug := false
 @export var art_pixel_size := 4.0
 
-var quad_half_size := 1.0
-var tween: Tween
+var _quad_half_size := 1.0
+var _tween: Tween
 
 
 func _ready() -> void:
@@ -27,8 +27,8 @@ func _ready() -> void:
 
 
 func set_max_radius(max_radius: float) -> void:
-	quad_half_size = max_radius * PADDING
-	var quad_size := quad_half_size * 2.0
+	_quad_half_size = max_radius * PADDING
+	var quad_size := _quad_half_size * 2.0
 	scale = Vector2.ONE * quad_size / texture.get_size()
 	material.set_shader_parameter("pixels", roundi(quad_size / art_pixel_size))
 
@@ -41,7 +41,7 @@ func activate_shockwave() -> void:
 
 
 func update_shockwave(radius: float, progress: float) -> void:
-	material.set_shader_parameter("ring_radius", radius / quad_half_size)
+	material.set_shader_parameter("ring_radius", radius / _quad_half_size)
 	material.set_shader_parameter("progress", progress)
 
 

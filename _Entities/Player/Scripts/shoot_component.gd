@@ -29,23 +29,23 @@ extends Node
 ## Seconds a casing stays on the floor before fading.
 @export var casing_rest_time := 6.0
 
-var projectile_scene := preload("res://_Entities/Player/Scenes/player_projectile.tscn")
+var _projectile_scene := preload("res://_Entities/Player/Scenes/player_projectile.tscn")
 # How far away from aiming bullets can deviate
-var bullet_spread_amount
+var _bullet_spread_amount
 # How often that deviation occurs
-var bullet_spread_intensity
+var _bullet_spread_intensity
 
-@onready var player := get_parent()
-@onready var projectile_spawn_point := $"../Visuals/Body_Sprite/ProjectileSpawnPoint"
-@onready var visuals: DashVisuals = $"../Visuals"
+@onready var _player := get_parent()
+@onready var _projectile_spawn_point := $"../Visuals/Body_Sprite/ProjectileSpawnPoint"
+@onready var _visuals: DashVisuals = $"../Visuals"
 
 
 func shoot_projectile(target_position := Vector2(0, 0)) -> void:
 	#AudioManager.create_audio(SoundEffect.SoundEffectType.PLAYER_PROJECTILE_SHOOT)
 	Global.camera.screen_shake(3, 3)
-	var projectile = projectile_scene.instantiate()
-	projectile.rotation = player.rotation
-	projectile.global_position = projectile_spawn_point.global_position
+	var projectile = _projectile_scene.instantiate()
+	projectile.rotation = _player.rotation
+	projectile.global_position = _projectile_spawn_point.global_position
 	projectile.velocity = bullet_velocity
 	projectile.damage = damage
 	projectile.projectile_range = projectile_range
@@ -60,7 +60,7 @@ func shoot_projectile(target_position := Vector2(0, 0)) -> void:
 	if use_casings:
 		_eject_casing(shot_dir)
 	if use_recoil:
-		visuals.kick(shot_dir, randf_range(recoil_distance.x, recoil_distance.y), recoil_stretch)
+		_visuals.kick(shot_dir, randf_range(recoil_distance.x, recoil_distance.y), recoil_stretch)
 
 
 func _eject_casing(shot_dir: Vector2) -> void:
@@ -74,7 +74,7 @@ func _eject_casing(shot_dir: Vector2) -> void:
 	# Draw underneath the other entities.
 	entity_root.move_child(casing, 0)
 	var eject_point: Vector2 = (
-			projectile_spawn_point.global_position - shot_dir * casing_back_offset
+			_projectile_spawn_point.global_position - shot_dir * casing_back_offset
 	)
 
 	# Out to the side and slightly backward.

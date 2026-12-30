@@ -7,13 +7,13 @@ signal all_spawn_points_set
 
 var wave_2_spider_spawn_locations: Array[Vector2]
 
-@onready var spawn_manager := get_parent()
+@onready var _spawn_manager := get_parent()
 
 
 func _ready() -> void:
-	spawn_manager.spawn_points_container = self
+	_spawn_manager.spawn_points_container = self
 	Global.register_spawn_points_container(self)
-	all_spawn_points_set.connect(spawn_manager.setup_threshold_spawn_locations)
+	all_spawn_points_set.connect(_spawn_manager.setup_threshold_spawn_locations)
 	for marker in wave_2_spider_spawn_markers:
 		wave_2_spider_spawn_locations.append(marker.global_position)
 

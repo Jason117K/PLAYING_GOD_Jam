@@ -17,26 +17,26 @@ extends Node2D
 @export var sound_effects: Array[SoundEffect]
 
 ## Loads all registered SoundEffects on ready as a reference.
-var sound_effect_dict: Dictionary = {}
-var new_looping_audio_player: AudioStreamPlayer
+var _sound_effect_dict: Dictionary = {}
+var _new_looping_audio_player: AudioStreamPlayer
 
 
 func _ready() -> void:
 	#print("SFX IS", sound_effects)
 	for sound_effect: SoundEffect in sound_effects:
 		#print("Should Add ", sound_effect)
-		sound_effect_dict[sound_effect.type] = sound_effect
+		_sound_effect_dict[sound_effect.type] = sound_effect
 	#print("SFX IS NOW ", sound_effects)
-	new_looping_audio_player = AudioStreamPlayer.new()
-	add_child(new_looping_audio_player)
+	_new_looping_audio_player = AudioStreamPlayer.new()
+	add_child(_new_looping_audio_player)
 
 
 ## Creates a sound effect at a specific location if the limit has not been reached. Pass
 ## [param location] for the global position of the audio effect, and [param type] for the
 ## SoundEffect to be queued.
 func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SoundEffectType) -> void:
-	if sound_effect_dict.has(type):
-		var sound_effect: SoundEffect = sound_effect_dict[type]
+	if _sound_effect_dict.has(type):
+		var sound_effect: SoundEffect = _sound_effect_dict[type]
 		#print("AA Sound Effectr is ", sound_effect)
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
@@ -62,8 +62,8 @@ func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SoundEffec
 func create_return_2d_audio_at_location(
 		location: Vector2, type: SoundEffect.SoundEffectType
 ) -> AudioStreamPlayer2D:
-	if sound_effect_dict.has(type):
-		var sound_effect: SoundEffect = sound_effect_dict[type]
+	if _sound_effect_dict.has(type):
+		var sound_effect: SoundEffect = _sound_effect_dict[type]
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
 			var new_2d_audio := AudioStreamPlayer2D.new()
@@ -86,8 +86,8 @@ func create_return_2d_audio_at_location(
 
 
 func get_audio_length(type: SoundEffect.SoundEffectType) -> float:
-	if sound_effect_dict.has(type):
-		var sound_effect: SoundEffect = sound_effect_dict[type]
+	if _sound_effect_dict.has(type):
+		var sound_effect: SoundEffect = _sound_effect_dict[type]
 		var sfx_length: float = sound_effect.sound_effect.get_length()
 		return sfx_length
 	return 1
@@ -96,8 +96,8 @@ func get_audio_length(type: SoundEffect.SoundEffectType) -> float:
 ## Creates a sound effect if the limit has not been reached. Pass [param type] for the SoundEffect
 ## to be queued.
 func create_audio(type: SoundEffect.SoundEffectType):
-	if sound_effect_dict.has(type):
-		var sound_effect: SoundEffect = sound_effect_dict[type]
+	if _sound_effect_dict.has(type):
+		var sound_effect: SoundEffect = _sound_effect_dict[type]
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
 			var new_audio := AudioStreamPlayer.new()
@@ -118,16 +118,16 @@ func create_audio(type: SoundEffect.SoundEffectType):
 
 
 func set_looping_audio(type: SoundEffect.SoundEffectType):
-	if sound_effect_dict.has(type):
-		var sound_effect: SoundEffect = sound_effect_dict[type]
+	if _sound_effect_dict.has(type):
+		var sound_effect: SoundEffect = _sound_effect_dict[type]
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
-			#new_looping_audio_player
-			new_looping_audio_player.bus = "music"
-			new_looping_audio_player.stream = sound_effect.sound_effect
-			new_looping_audio_player.volume_db = sound_effect.volume
-			new_looping_audio_player.pitch_scale = sound_effect.pitch_scale
-			new_looping_audio_player.play()
-			return new_looping_audio_player
+			#_new_looping_audio_player
+			_new_looping_audio_player.bus = "music"
+			_new_looping_audio_player.stream = sound_effect.sound_effect
+			_new_looping_audio_player.volume_db = sound_effect.volume
+			_new_looping_audio_player.pitch_scale = sound_effect.pitch_scale
+			_new_looping_audio_player.play()
+			return _new_looping_audio_player
 	else:
 		push_error("Audio Manager failed to find setting for type ", type)

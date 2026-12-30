@@ -4,7 +4,7 @@ extends EnhancedAnimatedSprite2D
 @export var default_anim_speed = 5
 @export var animations_to_speed_up: Array[AnimatedSprite2D]
 
-@onready var normal_anim_speed = self.sprite_frames.get_animation_speed(animation)
+@onready var _normal_anim_speed = self.sprite_frames.get_animation_speed(animation)
 
 
 func _ready() -> void:

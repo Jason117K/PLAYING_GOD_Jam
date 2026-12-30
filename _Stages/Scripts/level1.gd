@@ -3,12 +3,12 @@ extends Node2D
 
 @export var debug := false
 
-@onready var intro_music: AudioStream #= preload("res://_Audio/Music/godflesh_ascent_intro.ogg")
-@onready var loop_music: AudioStream #= preload("res://_Audio/Music/godflesh_ascent_loop.ogg")
-@onready var outro_music: AudioStream #= preload("res://_Audio/Music/godflesh_ascent_outro.ogg")
+@onready var _intro_music: AudioStream #= preload("res://_Audio/Music/godflesh_ascent_intro.ogg")
+@onready var _loop_music: AudioStream #= preload("res://_Audio/Music/godflesh_ascent_loop.ogg")
+@onready var _outro_music: AudioStream #= preload("res://_Audio/Music/godflesh_ascent_outro.ogg")
 
-@onready var player_spawn_point: Marker2D = $PlayerSpawnPoint
-@onready var border := $Border
+@onready var _player_spawn_point: Marker2D = $PlayerSpawnPoint
+@onready var _border := $Border
 
 
 func _ready() -> void:
@@ -18,22 +18,22 @@ func _ready() -> void:
 
 	Global.menu_music_player.stop()
 
-	Global.game_music_player.finished.connect(play_looping_music)
-	Global.game_music_player.stream = intro_music
+	Global.game_music_player.finished.connect(_play_looping_music)
+	Global.game_music_player.stream = _intro_music
 	Global.game_music_player.play()
 
 
 func get_default_player_spawn() -> Vector2:
-	return player_spawn_point.global_position
+	return _player_spawn_point.global_position
 
 
-func play_looping_music() -> void:
-	Global.game_music_player.stream = loop_music
+func flash_on_kill(flash_color: Color = _border.default_flash_color) -> void:
+	_border.flash_border(flash_color, 15, 0.5)
+
+
+func _play_looping_music() -> void:
+	Global.game_music_player.stream = _loop_music
 	Global.game_music_player.play()
-
-
-func flash_on_kill(flash_color: Color = border.default_flash_color) -> void:
-	border.flash_border(flash_color, 15, 0.5)
 
 
 func _on_inital_spawn_timer_timeout() -> void:

@@ -22,8 +22,8 @@ var damage
 var stun_value
 var velocity: float
 var projectile_range
-var distance_travelled := 0.0
-var is_ready = false
+var _distance_travelled := 0.0
+var _is_ready = false
 
 var _streak: PixelStreak
 var _screen_check: VisibleOnScreenNotifier2D
@@ -35,17 +35,17 @@ var _trail_end := 0.0
 
 func _ready() -> void:
 	_create_streak()
-	is_ready = true
+	_is_ready = true
 	#print(self, " Projectile Spawned")
 
 
 func _physics_process(delta: float) -> void:
-	if is_ready:
+	if _is_ready:
 		var step = velocity * delta
 		position += transform.x * step
-		distance_travelled += step
+		_distance_travelled += step
 		_update_visuals(delta)
-		if distance_travelled >= projectile_range:
+		if _distance_travelled >= projectile_range:
 			#print("Travelled too far will queue free ", self)
 			queue_free()
 
@@ -101,14 +101,14 @@ func _create_streak() -> void:
 
 func _update_visuals(delta: float) -> void:
 	# Grow out of the muzzle, so the streak never overlaps the player.
-	var visible_length := minf(_streak_length, distance_travelled)
+	var visible_length := minf(_streak_length, _distance_travelled)
 	_streak.set_length(maxi(roundi(visible_length / PixelFX.PIXEL_SIZE), 1))
 	_streak.place(global_position)
 
 	_trail_timer -= delta
 	if _trail_timer <= 0.0:
 		_trail_timer = trail_interval
-		_spawn_trail(distance_travelled - visible_length)
+		_spawn_trail(_distance_travelled - visible_length)
 
 
 # Fills the gap between the last trail piece and the back of the streak.
@@ -128,4 +128,4 @@ func _spawn_trail(streak_back: float) -> void:
 	trail.lifetime = trail_fade_time
 	get_parent().add_child(trail)
 	trail.z_index = z_index
-	trail.place(global_position - trail.direction * (distance_travelled - streak_back))
+	trail.place(global_position - trail.direction * (_distance_travelled - streak_back))

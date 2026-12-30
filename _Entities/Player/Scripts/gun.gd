@@ -5,8 +5,8 @@ extends EnhancedAnimatedSprite2D
 @export var debug := false
 
 var player: CharacterBody2D
-var is_shooting := false
-var fire_rate = 500
+var _is_shooting := false
+var _fire_rate = 500
 
 
 func _ready() -> void:
@@ -20,20 +20,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("shoot"):
 			if debug:
 				print("Should Shoot")
-			if is_shooting:
+			if _is_shooting:
 				return
 			else:
-				is_shooting = true
-				var length: float = get_animation_length("shoot")
-				var speed = length / (60.0 / fire_rate)
+				_is_shooting = true
+				var length: float = _get_animation_length("shoot")
+				var speed = length / (60.0 / _fire_rate)
 				play("shoot", speed)
 			#print("Shoooting")
 		else:
 			#print("NOT Shoooting")
-			is_shooting = false
+			_is_shooting = false
 
 
-func get_animation_length(anim: StringName) -> float:
+func _get_animation_length(anim: StringName) -> float:
 	var total_relative := 0.0
 	for i in sprite_frames.get_frame_count(anim):
 		total_relative += sprite_frames.get_frame_duration(anim, i)
@@ -47,5 +47,5 @@ func _on_frame_changed() -> void:
 
 
 func _on_animation_looped() -> void:
-	if not is_shooting:
+	if not _is_shooting:
 		stop()

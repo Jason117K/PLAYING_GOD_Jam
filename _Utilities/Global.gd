@@ -41,22 +41,14 @@ func register_enemy(new_enemy: CharacterBody2D) -> void:
 	new_enemy.lock_on_requested.connect(player.lock_on_to_enemy)
 	new_enemy.lock_on_broken.connect(player.disable_lock_on)
 	new_enemy.player = player
-	new_enemy.execution_started.connect(execution_started)
-	new_enemy.execution_finished.connect(execution_finished)
+	new_enemy.execution_started.connect(_execution_started)
+	new_enemy.execution_finished.connect(_execution_finished)
 
 	spawn_manager.add_enemy(new_enemy)
 
 
 func register_camera(new_camera: PlayerCamera) -> void:
 	camera = new_camera
-
-
-func execution_started() -> void:
-	player.start_execution()
-
-
-func execution_finished() -> void:
-	player.finish_execution()
 
 
 func register_player_health_bar(new_health_bar: ProgressBar) -> void:
@@ -70,3 +62,11 @@ func register_spawn_manager(new_spawn_manager: Node) -> void:
 
 func register_spawn_points_container(new_spawn_points_container) -> void:
 	spawn_points_container = new_spawn_points_container
+
+
+func _execution_started() -> void:
+	player.start_execution()
+
+
+func _execution_finished() -> void:
+	player.finish_execution()

@@ -7,52 +7,52 @@ var all_laser_sprites: Array
 var laser_sprite: AnimatedSprite2D
 var laser_hitbox: Area2D
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-@onready var hold_laser_timer: Timer = $HoldLaserTimer
+@onready var _enemy: Enemy = _finite_state_machine.get_parent()
+@onready var _hold_laser_timer: Timer = $HoldLaserTimer
 
 
 func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Laser State")
-	fire_laser()
+	_fire_laser()
 
 
 func update(_delta: float) -> void:
 	pass
 
 
-func fire_laser() -> void:
-	enemy.anim_sprite_comp.play("shoot")
-	#AudioManager.create_return_2d_audio_at_location(
-			#enemy.global_position,SoundEffect.SoundEffectType.ENEMY_LASER_SHOOT)
-	for sprite in all_laser_sprites:
-		sprite.show()
-		sprite.play()
-
-
 func exit_state(new_state := "Idle") -> void:
-	deactivate_laser_hitbox()
+	_deactivate_laser_hitbox()
 	for sprite in all_laser_sprites:
 		sprite.hide()
 	transition(new_state)
 
 
-func activate_laser_hitbox() -> void:
+func _fire_laser() -> void:
+	_enemy.anim_sprite_comp.play("shoot")
+	#AudioManager.create_return_2d_audio_at_location(
+			#_enemy.global_position,SoundEffect.SoundEffectType.ENEMY_LASER_SHOOT)
+	for sprite in all_laser_sprites:
+		sprite.show()
+		sprite.play()
+
+
+func _activate_laser_hitbox() -> void:
 	laser_hitbox.monitoring = true
 
 
-func deactivate_laser_hitbox() -> void:
+func _deactivate_laser_hitbox() -> void:
 	laser_hitbox.monitoring = false
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
-	if enemy.anim_sprite_comp.frame == laser_frame:
+	if _enemy.anim_sprite_comp.frame == laser_frame:
 
 		for sprite in all_laser_sprites:
 			sprite.show()
 			sprite.play()
 			sprite.frame = 3
-		activate_laser_hitbox()
+		_activate_laser_hitbox()
 
 
 func _on_laser_animation_finished() -> void:

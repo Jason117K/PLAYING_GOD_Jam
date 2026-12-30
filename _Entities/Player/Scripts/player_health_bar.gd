@@ -1,6 +1,6 @@
 extends ProgressBar
 
-@onready var label: Label = $HealthLabel
+@onready var _label: Label = $HealthLabel
 
 
 func _ready() -> void:
@@ -10,4 +10,4 @@ func _ready() -> void:
 
 
 func _update_label(new_value: float) -> void:
-	label.text = str(int(new_value))
+	_label.text = str(int(new_value))

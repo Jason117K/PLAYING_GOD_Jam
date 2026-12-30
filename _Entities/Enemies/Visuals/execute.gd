@@ -1,17 +1,17 @@
 extends State
 
-var flipped := true
+var _flipped := true
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-@onready var blink_timer: Timer = $BlinkTimer
+@onready var _enemy: Enemy = _finite_state_machine.get_parent()
+@onready var _blink_timer: Timer = $BlinkTimer
 
 
 func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Execute State")
-	blink_timer.start()
-	enemy.anim_sprite_comp.set_new_base_color(Color.RED)
-	enemy.play_execution = true
+	_blink_timer.start()
+	_enemy.anim_sprite_comp.set_new_base_color(Color.RED)
+	_enemy.play_execution = true
 
 
 func update(_delta: float) -> void:
@@ -23,13 +23,13 @@ func exit_state(new_state := "Stun") -> void:
 
 
 func _on_blink_timer_timeout() -> void:
-	if flipped:
-		enemy.anim_sprite_comp.set_new_base_color(Color.WHITE)
-		#if enemy.enemy_type == Global.EnemyType.SAW_CENTIPEDE:
-			#enemy.turn_white()
-		flipped = not flipped
+	if _flipped:
+		_enemy.anim_sprite_comp.set_new_base_color(Color.WHITE)
+		#if _enemy.enemy_type == Global.EnemyType.SAW_CENTIPEDE:
+			#_enemy.turn_white()
+		_flipped = not _flipped
 	else:
-		enemy.anim_sprite_comp.set_new_base_color(Color.RED)
-		#if enemy.enemy_type == Global.EnemyType.SAW_CENTIPEDE:
-			#enemy.turn_red()
-		flipped = not flipped
+		_enemy.anim_sprite_comp.set_new_base_color(Color.RED)
+		#if _enemy.enemy_type == Global.EnemyType.SAW_CENTIPEDE:
+			#_enemy.turn_red()
+		_flipped = not _flipped

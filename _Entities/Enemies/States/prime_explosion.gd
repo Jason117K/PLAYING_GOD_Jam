@@ -8,24 +8,29 @@ var _shake_tween: Tween
 var _shake_base_x: float
 var _shake_initialized := false
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-@onready var priming_timer: Timer = $PrimingTimer
+@onready var _enemy: Enemy = _finite_state_machine.get_parent()
+@onready var _priming_timer: Timer = $PrimingTimer
 
 
 func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Prime Explosion State")
-	priming_timer.wait_time = priming_wait_time
-	priming_timer.start()
-	shake_sprite(priming_wait_time)
-	enemy.is_priming = true
+	_priming_timer.wait_time = priming_wait_time
+	_priming_timer.start()
+	_shake_sprite(priming_wait_time)
+	_enemy.is_priming = true
 
 
 func update(_delta: float) -> void:
 	pass
 
 
-func shake_sprite(shake_duration: float) -> void:
+func exit_state(new_state := "Idle") -> void:
+	_enemy.is_priming = false
+	transition(new_state)
+
+
+func _shake_sprite(shake_duration: float) -> void:
 	if not _shake_initialized:
 		_shake_base_x = enemy_sprite.position.x
 		_shake_initialized = true
@@ -49,11 +54,6 @@ func shake_sprite(shake_duration: float) -> void:
 		_shake_tween.tween_property(enemy_sprite, "position:x", target_x, step_time)
 
 	_shake_tween.tween_property(enemy_sprite, "position:x", _shake_base_x, step_time)
-
-
-func exit_state(new_state := "Idle") -> void:
-	enemy.is_priming = false
-	transition(new_state)
 
 
 func _on_priming_timer_timeout() -> void:

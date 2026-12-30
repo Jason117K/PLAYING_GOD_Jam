@@ -3,16 +3,16 @@ extends State
 @export var enemy_sprite_comp: AnimatedSprite2D
 @export var stun_time := 4.0
 
-@onready var enemy: Enemy = _finite_state_machine.get_parent()
-@onready var stun_timer: Timer = $Stun
+@onready var _enemy: Enemy = _finite_state_machine.get_parent()
+@onready var _stun_timer: Timer = $Stun
 
 
 func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Stun State")
 	enemy_sprite_comp.stop()
-	stun_timer.wait_time = stun_time
-	stun_timer.start()
+	_stun_timer.wait_time = stun_time
+	_stun_timer.start()
 
 
 func update(_delta: float) -> void:
@@ -24,5 +24,5 @@ func exit_state(new_state := "Idle") -> void:
 
 
 func _on_stun_timeout() -> void:
-	enemy.reset_stun()
+	_enemy.reset_stun()
 	exit_state(_finite_state_machine.initial_state.id)
