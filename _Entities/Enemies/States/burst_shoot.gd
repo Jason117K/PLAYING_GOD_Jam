@@ -14,7 +14,7 @@ extends State
 var bullet_spread_amount     # How far away from aiming bullets can deviate
 var bullet_spread_intensity  # How often that deviation occurs
 
-@onready var enemy : MechEnemy = _finite_state_machine.get_parent()
+@onready var enemy : Enemy = _finite_state_machine.get_parent()
 @onready var burst_delay_timer : Timer = $BurstDelay
 
 

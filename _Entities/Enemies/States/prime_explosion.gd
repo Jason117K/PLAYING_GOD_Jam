@@ -2,7 +2,7 @@ extends State
 
 @export var priming_wait_time := 1
 
-@onready var enemy : MechEnemy = _finite_state_machine.get_parent()
+@onready var enemy : Enemy = _finite_state_machine.get_parent()
 @onready var priming_timer : Timer = $PrimingTimer
 var enemy_sprite : AnimatedSprite2D
 

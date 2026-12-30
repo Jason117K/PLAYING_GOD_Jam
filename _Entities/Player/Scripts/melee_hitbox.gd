@@ -26,7 +26,7 @@ func _on_body_entered(body: Node2D) -> void:
 				body.hit(player,death_knockback_val)
 				player.boost_hit(body)
 
-func _register_hit(enemy: MechEnemy) -> void:
+func _register_hit(enemy: Enemy) -> void:
 	if enemy.is_executable():
 		StyleManager.register(StyleManager.Action.EXECUTION)
 	elif enemy.can_take_damage():

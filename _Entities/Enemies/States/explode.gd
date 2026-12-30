@@ -3,7 +3,7 @@ extends State
 
 @export var explode_anim_name := "explode"
 
-@onready var enemy : MechEnemy = _finite_state_machine.get_parent()
+@onready var enemy : Enemy = _finite_state_machine.get_parent()
 
 signal explode
 

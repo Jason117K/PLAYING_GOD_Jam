@@ -3,7 +3,7 @@ extends State
 @export var speed := 100
 @export var explode_trigger_distance := 200 
 
-@onready var enemy :MechEnemy= _finite_state_machine.get_parent()
+@onready var enemy :Enemy= _finite_state_machine.get_parent()
 
 var direction : Vector2
 

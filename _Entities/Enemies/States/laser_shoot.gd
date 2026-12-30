@@ -3,7 +3,7 @@ extends State
 @export var damage := 30 
 @export var laser_frame := 6 
 
-@onready var enemy : MechEnemy = _finite_state_machine.get_parent()
+@onready var enemy : Enemy = _finite_state_machine.get_parent()
 @onready var hold_laser_timer : Timer = $HoldLaserTimer
 
 var all_laser_sprites : Array

@@ -1,4 +1,4 @@
-class_name Teleport_Spyder extends MechEnemy
+class_name Teleport_Spyder extends Enemy
 
 
 

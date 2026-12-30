@@ -4,7 +4,7 @@ extends State
 @export var max_charge := 100 
 @export var charge_per_second := 1
 
-@onready var enemy :MechEnemy= _finite_state_machine.get_parent()
+@onready var enemy :Enemy= _finite_state_machine.get_parent()
 @onready var charge_timer := $ChargeTimer
 
 var current_charge := 0 

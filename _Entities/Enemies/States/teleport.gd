@@ -6,7 +6,7 @@ extends State
 @export var screen_margin : float = 32.0 
 @export var stand_still_debug := false 
 
-@onready var enemy : MechEnemy = _finite_state_machine.get_parent()
+@onready var enemy : Enemy = _finite_state_machine.get_parent()
 @onready var teleport_timer : Timer = $Timer
 
 var can_rotate := true 

@@ -108,7 +108,7 @@ func spawn_given_enemies(enemy_type_to_spawn : PackedScene,
 		print("Num Enemies is : ",num_enemies)
 	
 	for x in num_enemies:
-		var new_enemy :MechEnemy= enemy_type_to_spawn.instantiate()
+		var new_enemy :Enemy= enemy_type_to_spawn.instantiate()
 		
 		if spawn_locations[x] is Marker2D:
 			new_enemy.global_position = spawn_locations[x].global_position 
