@@ -85,8 +85,9 @@ func _spawn_streaks(dir: Vector2) -> void:
 		streak.damping = 2500.0
 		_player.get_parent().add_child(streak)
 		streak.z_index = _player.z_index
-		streak.place(_player.global_position \
-				+ dir * randf_range(4.0, 10.0) \
+		streak.place(
+				_player.global_position
+				+ dir * randf_range(4.0, 10.0)
 				+ side * randf_range(-streak_half_width, streak_half_width))
 
 
@@ -95,7 +96,8 @@ func _spawn_ghost() -> void:
 	var ghost := visuals.duplicate(0) as Node2D
 	var world := _player.get_parent()
 	world.add_child(ghost)
-	world.move_child(ghost, _player.get_index())  # Draw behind the player.
+	# Draw behind the player.
+	world.move_child(ghost, _player.get_index())
 	ghost.z_index = _player.z_index
 	ghost.global_transform = visuals.global_transform
 	ghost.modulate = Color(color, ghost_alpha)

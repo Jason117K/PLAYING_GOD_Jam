@@ -38,7 +38,7 @@ func _ready() -> void:
 	clear_points()
 
 	joint_mode = LINE_JOINT_ROUND
-	end_cap_mode = LINE_CAP_ROUND   # the head end, under the orb
+	end_cap_mode = LINE_CAP_ROUND # the head end, under the orb
 
 	# Taper: 0 width at the tail (offset 0), full width at the head (offset 1).
 	# If you've assigned a curve in the Inspector, that one is kept.
@@ -60,7 +60,8 @@ func _ready() -> void:
 		_core.joint_mode = joint_mode
 		_core.end_cap_mode = end_cap_mode
 		_core.use_parent_material = true
-		add_child(_core)   # drawn on top of the outer trail
+		# drawn on top of the outer trail
+		add_child(_core)
 
 	_rebuild_gradients()
 	antialiased = false
@@ -70,9 +71,11 @@ func _ready() -> void:
 	if root:
 		reparent.call_deferred(root, false)
 
+
 func _process(delta: float) -> void:
 	if not _dying and not is_instance_valid(_target):
-		_dying = true   # projectile was freed without calling detach()
+		# projectile was freed without calling detach()
+		_dying = true
 	_time += delta
 
 	# Remove points older than `lifetime`
@@ -102,12 +105,15 @@ func detach() -> void:
 	if _dying:
 		return
 	_dying = true
-	if get_parent() == _target:   # only reparent if we're still on the projectile
+	# only reparent if we're still on the projectile
+	if get_parent() == _target:
 		reparent(_target.get_parent())
+
 
 func _rebuild_gradients() -> void:
 	if not is_inside_tree():
-		return   # still loading; _ready() will call this again
+		# still loading; _ready() will call this again
+		return
 	gradient = _fade(trail_color)
 	if _core:
 		_core.gradient = _fade(trail_color.lerp(Color.WHITE, core_whiteness))
@@ -115,6 +121,6 @@ func _rebuild_gradients() -> void:
 
 func _fade(c: Color) -> Gradient:
 	var g := Gradient.new()
-	g.set_color(0, Color(c, 0.0))   # tail: transparent
-	g.set_color(1, c)               # head: full color
+	g.set_color(0, Color(c, 0.0)) # tail: transparent
+	g.set_color(1, c) # head: full color
 	return g

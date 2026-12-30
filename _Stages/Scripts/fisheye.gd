@@ -2,8 +2,11 @@ extends ColorRect
 
 @export var player: Node2D
 
+
 func _ready() -> void:
-	process_priority = 100  # run after the player and camera have moved
+	# run after the player and camera have moved
+	process_priority = 100
+
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(player):

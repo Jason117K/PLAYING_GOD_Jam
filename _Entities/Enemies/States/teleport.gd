@@ -1,36 +1,37 @@
 extends State
 
-@export var enemy_sprite_comp : AnimatedSprite2D
-@export var before_teleport_wait_time : float = 2
-@export var after_teleport_wait_time : float = 2
-@export var screen_margin : float = 32.0 
-@export var stand_still_debug := false 
+@export var enemy_sprite_comp: AnimatedSprite2D
+@export var before_teleport_wait_time: float = 2
+@export var after_teleport_wait_time: float = 2
+@export var screen_margin: float = 32.0
+@export var stand_still_debug := false
 
-@onready var enemy : Enemy = _finite_state_machine.get_parent()
-@onready var teleport_timer : Timer = $Timer
+@onready var enemy: Enemy = _finite_state_machine.get_parent()
+@onready var teleport_timer: Timer = $Timer
 
-var can_rotate := true 
+var can_rotate := true
 
 const MAX_ATTEMPTS := 30
 
-var teleport_area : CollisionShape2D
-var teleport_position : Vector2
+var teleport_area: CollisionShape2D
+var teleport_position: Vector2
 var teleported := false
-var region : NavigationRegion2D
+var region: NavigationRegion2D
+
 
 func enter() -> void:
 	if debug:
 		print(self, " : Enemy Entering Teleport State")
-		
+
 	#enemy.laser_warning.show()
-	can_rotate = true 
+	can_rotate = true
 	teleported = false
 	region = get_tree().get_first_node_in_group("nav_region") as NavigationRegion2D
 	teleport_area = enemy.player.get_teleport_area()
-	
+
 	if debug:
-		print("Teleport Position Is ",teleport_position)
-		
+		print("Teleport Position Is ", teleport_position)
+
 	teleport_timer.one_shot = true
 	teleport_timer.wait_time = (before_teleport_wait_time * enemy.speed_mult)
 	teleport_timer.start()
@@ -40,7 +41,7 @@ func enter() -> void:
 func _on_timer_timeout() -> void:
 	if teleported:
 		exit_state("Shoot")
-		
+
 	else:
 		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENEMY_TELEPORT)
 		teleported = true
@@ -57,16 +58,16 @@ func _on_timer_timeout() -> void:
 		#enemy.look_at(enemy.player.global_position)
 
 
-func teleport()->void:
+func teleport() -> void:
 	enemy.break_lock_on.emit(enemy)
-	if !stand_still_debug:
+	if not stand_still_debug:
 		enemy.global_position = teleport_position
 	else:
 		pass
-	
-	teleport_timer.wait_time = (after_teleport_wait_time  * enemy.speed_mult)
+
+	teleport_timer.wait_time = (after_teleport_wait_time * enemy.speed_mult)
 	teleport_timer.start()
-	
+
 
 func update(_delta: float) -> void:
 	if can_rotate:
@@ -83,20 +84,23 @@ func _find_teleport_position() -> Variant:
 	return null
 
 
-func check_point(point_to_check : Vector2)->bool:
-	if !_is_on_screen(point_to_check):
+func check_point(point_to_check: Vector2) -> bool:
+	if not _is_on_screen(point_to_check):
 		return false
-	if  _overlaps_character_or_terrain(point_to_check):
+	if _overlaps_character_or_terrain(point_to_check):
 		return false
-		
-	if is_point_inside_navigation_region(region,point_to_check):
+
+	if is_point_inside_navigation_region(region, point_to_check):
 		pass
 	else:
-		return false 
-		
-	return true 
+		return false
 
-func is_point_inside_navigation_region(given_region: NavigationRegion2D, global_point: Vector2) -> bool:
+	return true
+
+
+func is_point_inside_navigation_region(
+		given_region: NavigationRegion2D, global_point: Vector2
+) -> bool:
 	var nav_poly := given_region.navigation_polygon
 	if nav_poly == null:
 		return false
@@ -113,6 +117,7 @@ func is_point_inside_navigation_region(given_region: NavigationRegion2D, global_
 			return true
 
 	return false
+
 
 # Returns a random point, in global coordinates, inside the CollisionShape2D.
 func _random_point_in_shape(area: CollisionShape2D) -> Vector2:
@@ -131,12 +136,11 @@ func _random_point_in_shape(area: CollisionShape2D) -> Vector2:
 
 	# Applies the node's global position, rotation and scale.
 	return area.global_transform * local_point
-	
+
 
 # True if the enemy's collision shape, placed at `point`, would touch a CharacterBody2D.
 func _overlaps_character_or_terrain(point: Vector2) -> bool:
 	var enemy_shape: CollisionShape2D = enemy.get_hurtbox_collision()
-	
 
 	# Move the enemy's shape so the enemy's origin sits on `point`.
 	var xform := enemy_shape.global_transform
@@ -147,7 +151,8 @@ func _overlaps_character_or_terrain(point: Vector2) -> bool:
 	query.transform = xform
 	query.collide_with_bodies = true
 	query.collide_with_areas = false
-	query.exclude = [enemy.get_rid()]  # don't count the enemy itself
+	# don't count the enemy itself
+	query.exclude = [enemy.get_rid()]
 
 	var space := get_viewport().world_2d.direct_space_state
 	var hits: Array[Dictionary] = space.intersect_shape(query, 8)
@@ -157,7 +162,7 @@ func _overlaps_character_or_terrain(point: Vector2) -> bool:
 		if hit.collider is StaticBody2D:
 			return true
 	return false
-	
+
 
 func _is_on_screen(point: Vector2) -> bool:
 	var viewport := get_viewport()
@@ -166,6 +171,6 @@ func _is_on_screen(point: Vector2) -> bool:
 	return screen_rect.has_point(screen_pos)
 
 
-func exit_state(new_state : String = "Shoot")->void:
+func exit_state(new_state: String = "Shoot") -> void:
 	teleport_timer.stop()
 	transition(new_state)

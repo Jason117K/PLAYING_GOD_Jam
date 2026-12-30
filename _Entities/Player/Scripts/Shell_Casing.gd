@@ -77,5 +77,7 @@ func _rest() -> void:
 
 func _draw() -> void:
 	var grow := 1 if _drawn_high else 0
-	var bands : Array[Color] = [color, color, color.darkened(0.4)]
-	PixelFX.draw_pixel_line(self, Vector2.from_angle(_drawn_angle * PI / 4.0), size.x + grow, size.y + grow, bands)
+	var bands: Array[Color] = [color, color, color.darkened(0.4)]
+	PixelFX.draw_pixel_line(
+			self, Vector2.from_angle(_drawn_angle * PI / 4.0),
+			size.x + grow, size.y + grow, bands)

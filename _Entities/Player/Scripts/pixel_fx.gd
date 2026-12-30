@@ -5,7 +5,7 @@ class_name PixelFX
 ## If your sprites are scaled up in the scene (say 3x), set this to 3.
 const PIXEL_SIZE := 1.0
 
-static var _glow_material : CanvasItemMaterial
+static var _glow_material: CanvasItemMaterial
 
 
 static func snap(point: Vector2) -> Vector2:
@@ -22,7 +22,9 @@ static func glow_material() -> CanvasItemMaterial:
 ## Draws a stair-stepped pixel line. The front sits at the canvas item's origin
 ## and the line extends backward from dir. Sizes are in art pixels.
 ## Colors are solid bands, ordered from front to back.
-static func draw_pixel_line(canvas: CanvasItem, dir: Vector2, length: int, thickness: int, colors: Array[Color]) -> void:
+static func draw_pixel_line(
+		canvas: CanvasItem, dir: Vector2, length: int, thickness: int, colors: Array[Color]
+) -> void:
 	var along_x := absf(dir.x) >= absf(dir.y)
 	var major := dir.x if along_x else dir.y
 	var minor := dir.y if along_x else dir.x

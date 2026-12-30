@@ -1,10 +1,11 @@
 extends State
 
-@export var enemy_sprite_comp : AnimatedSprite2D
+@export var enemy_sprite_comp: AnimatedSprite2D
 @export var stun_time := 4.0
- 
-@onready var enemy : Enemy = _finite_state_machine.get_parent()
-@onready var stun_timer : Timer = $Stun
+
+@onready var enemy: Enemy = _finite_state_machine.get_parent()
+@onready var stun_timer: Timer = $Stun
+
 
 func enter() -> void:
 	if debug:
@@ -18,7 +19,7 @@ func update(_delta: float) -> void:
 	pass
 
 
-func exit_state(new_state : String = "Idle")->void:
+func exit_state(new_state: String = "Idle") -> void:
 	transition(new_state)
 
 

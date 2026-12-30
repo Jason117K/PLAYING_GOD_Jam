@@ -23,7 +23,7 @@ var _flash_tween: Tween
 		pixel_size = value
 		_update_shader()
 
-@export var default_flash_color : Color = Color.WHITE
+@export var default_flash_color: Color = Color.WHITE
 
 var _shader_material := ShaderMaterial.new()
 
@@ -43,7 +43,9 @@ func _update_shader() -> void:
 	_shader_material.set_shader_parameter(&"pixel_size", pixel_size)
 
 
-func flash_border(flash_color: Color = default_flash_color, peak_strength := 15.0, duration := 0.5) -> void:
+func flash_border(
+		flash_color: Color = default_flash_color, peak_strength := 15.0, duration := 0.5
+) -> void:
 	if _flash_tween:
 		_flash_tween.kill()
 	_flash_tween = create_tween().set_parallel()

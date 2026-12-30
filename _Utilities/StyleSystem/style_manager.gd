@@ -10,12 +10,12 @@ enum Action {
 }
 
 const ACTIONS := {
-	Action.PROJECTILE_HIT: {"label": "HIT", "points": 10},
-	Action.MELEE_HIT: {"label": "MELEE", "points": 50},
-	Action.EXECUTION: {"label": "EXECUTION", "points": 200},
-	Action.PARRY: {"label": "PARRY", "points": 100},
-	Action.PARRIED_HIT: {"label": "RETURN TO SENDER", "points": 150},
-	Action.EXPLOSION_DISRUPTED: {"label": "DISRUPT", "points": 150},
+	Action.PROJECTILE_HIT: { "label": "HIT", "points": 10 },
+	Action.MELEE_HIT: { "label": "MELEE", "points": 50 },
+	Action.EXECUTION: { "label": "EXECUTION", "points": 200 },
+	Action.PARRY: { "label": "PARRY", "points": 100 },
+	Action.PARRIED_HIT: { "label": "RETURN TO SENDER", "points": 150 },
+	Action.EXPLOSION_DISRUPTED: { "label": "DISRUPT", "points": 150 },
 }
 
 signal action_performed(action: Action)

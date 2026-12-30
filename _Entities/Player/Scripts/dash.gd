@@ -1,7 +1,7 @@
 extends State
 
-@onready var player : CharacterBody2D = _finite_state_machine.get_parent()
-@onready var dash_fx : DashFX = player.get_node("Dash_FX")
+@onready var player: CharacterBody2D = _finite_state_machine.get_parent()
+@onready var dash_fx: DashFX = player.get_node("Dash_FX")
 
 @export var dash_distance: float = 200.0
 @export_range(0.01, 2.0, 0.01, "suffix:s") var dash_time: float = 0.2
@@ -19,18 +19,16 @@ extends State
 # near-parallel contact, like brushing a wall you're hugging, does not.
 const WALL_HIT_THRESHOLD := -0.1
 
-
 const DASH_ANIMS := [
-	"dash_up",        # 0: rear thrusters fire
-	"dash_up_right",  # 1
-	"dash_right",          # 2: left-side thrusters fire
-	"dash_down_right",     # 3
-	"dash_down",           # 4: front thrusters fire
-	"dash_down_left",      # 5
-	"dash_left",           # 6: right-side thrusters fire
-	"dash_up_left",   # 7
+	"dash_up", # 0: rear thrusters fire
+	"dash_up_right", # 1
+	"dash_right", # 2: left-side thrusters fire
+	"dash_down_right", # 3
+	"dash_down", # 4: front thrusters fire
+	"dash_down_left", # 5
+	"dash_left", # 6: right-side thrusters fire
+	"dash_up_left", # 7
 ]
-
 
 var dash_dir := Vector2.ZERO
 var dash_total := 0.0
@@ -48,13 +46,14 @@ func _ready() -> void:
 func enter() -> void:
 	if debug:
 		print("Player Should Dash")
-	player.set_collision_mask_value(5,false)
+	player.set_collision_mask_value(5, false)
 	_start_dash()
 
 
 func _start_dash() -> void:
-	#AudioManager.create_2d_audio_at_location(player.global_position,SoundEffect.SOUND_EFFECT_TYPE.PLAYER_BOOST_DASH)
-	var boosted : bool = player.will_boost_dash
+	#AudioManager.create_2d_audio_at_location(
+			#player.global_position, SoundEffect.SOUND_EFFECT_TYPE.PLAYER_BOOST_DASH)
+	var boosted: bool = player.will_boost_dash
 	if boosted:
 		dash_dir = player.knockback_direction.normalized()
 		dash_total = dash_distance * boost_dash_mult
@@ -76,10 +75,10 @@ func play_dash_animation(_move_dir: Vector2) -> void:
 	var relative := player.global_transform.x.angle_to(_move_dir)
 	# Snap to one of 8 slices of 45° (PI/4) each.
 	var index := posmod(roundi(relative / (PI / 4.0)), 8)
-	play_anim(DASH_ANIMS[index],player.dash_anim_sprite_comp)
+	play_anim(DASH_ANIMS[index], player.dash_anim_sprite_comp)
 
 
-func play_anim(anim_name: String,anim_sprite : AnimatedSprite2D) -> void:
+func play_anim(anim_name: String, anim_sprite: AnimatedSprite2D) -> void:
 	# Only switch when it changes, so the animation doesn't restart every frame.
 	if anim_sprite.animation != anim_name:
 		anim_sprite.play(anim_name)
@@ -94,7 +93,7 @@ func update(delta: float) -> void:
 	var step := target - dash_travelled
 	dash_travelled = target
 
-	var collision : KinematicCollision2D = player.move_and_collide(dash_dir * step)
+	var collision: KinematicCollision2D = player.move_and_collide(dash_dir * step)
 
 	if collision:
 		var normal := collision.get_normal()
@@ -115,4 +114,4 @@ func _end_dash() -> void:
 		transition("Idle")
 		player.dash_cooldown_left = dash_cooldown
 		player.velocity = Vector2.ZERO
-		player.set_collision_mask_value(5,true)
+		player.set_collision_mask_value(5, true)

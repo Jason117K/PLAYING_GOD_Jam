@@ -1,8 +1,9 @@
 extends State
 
-@onready var enemy : Enemy = _finite_state_machine.get_parent()
+@onready var enemy: Enemy = _finite_state_machine.get_parent()
 
 @export var primary_state := "Shoot"
+
 
 func enter() -> void:
 	if debug:
@@ -14,6 +15,6 @@ func update(_delta: float) -> void:
 		exit_state(primary_state)
 
 
-func exit_state(new_state : String = "Stun")->void:
+func exit_state(new_state: String = "Stun") -> void:
 	if enemy.spawn_finished:
 		transition(new_state)

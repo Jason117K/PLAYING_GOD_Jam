@@ -1,4 +1,5 @@
-class_name StyleLine extends Label
+class_name StyleLine
+extends Label
 
 signal expired(line: StyleLine)
 
@@ -32,8 +33,11 @@ func snap_to(target_y: float) -> void:
 func slide_to(target_y: float) -> void:
 	_kill(_slide_tween)
 	_slide_tween = create_tween()
-	_slide_tween.tween_property(self, "position:y", target_y, slide_duration)\
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	(
+			_slide_tween.tween_property(self, "position:y", target_y, slide_duration)
+			.set_trans(Tween.TRANS_QUAD)
+			.set_ease(Tween.EASE_OUT)
+	)
 
 
 func _pop() -> void:
@@ -41,8 +45,11 @@ func _pop() -> void:
 	pivot_offset = Vector2(size.x, size.y / 2.0)
 	scale = Vector2.ONE * pop_scale
 	_pop_tween = create_tween()
-	_pop_tween.tween_property(self, "scale", Vector2.ONE, pop_duration)\
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	(
+			_pop_tween.tween_property(self, "scale", Vector2.ONE, pop_duration)
+			.set_trans(Tween.TRANS_QUAD)
+			.set_ease(Tween.EASE_OUT)
+	)
 
 
 func _restart_lifetime() -> void:

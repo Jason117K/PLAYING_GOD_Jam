@@ -32,9 +32,11 @@ func _process(delta: float) -> void:
 	var angle := _world_dir.angle() - parent_rotation
 	var stretch := Vector2(_amount, 2.0 - _amount)
 	# Recoil moves in whole pixels.
-	transform = Transform2D(0.0, PixelFX.snap(_recoil).rotated(-parent_rotation)) \
-			* Transform2D(angle, Vector2.ZERO) \
-			* Transform2D(0.0, stretch, 0.0, Vector2.ZERO) \
+	transform = (
+			Transform2D(0.0, PixelFX.snap(_recoil).rotated(-parent_rotation))
+			* Transform2D(angle, Vector2.ZERO)
+			* Transform2D(0.0, stretch, 0.0, Vector2.ZERO)
 			* Transform2D(-angle, Vector2.ZERO)
+	)
 	_amount = lerpf(1.0, _amount, pow(stretch_keep, delta * 60.0))
 	_recoil *= pow(recoil_keep, delta * 60.0)

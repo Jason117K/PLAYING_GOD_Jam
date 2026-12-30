@@ -23,9 +23,10 @@ extends SubViewportContainer
 func _ready() -> void:
 	stretch = true
 	stretch_shrink = pixel_scale
-	texture_filter = TEXTURE_FILTER_NEAREST  # sharp, blocky enlargement
-	mouse_filter = MOUSE_FILTER_IGNORE       # never block clicks
-	set_anchors_preset(PRESET_TOP_LEFT)      # size and position are set in code
+	texture_filter = TEXTURE_FILTER_NEAREST # sharp, blocky enlargement
+	mouse_filter = MOUSE_FILTER_IGNORE # never block clicks
+	# size and position are set in code
+	set_anchors_preset(PRESET_TOP_LEFT)
 	_sub.transparent_bg = true
 
 	_resize()

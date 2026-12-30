@@ -1,13 +1,13 @@
 extends Node
 
-# firing variables, can be read from stats, or set my other node, but have the variables 
+# firing variables, can be read from stats, or set my other node, but have the variables
 
 @onready var player := get_parent()
 @onready var projectile_spawn_point := $"../Visuals/Body_Sprite/ProjectileSpawnPoint"
-@onready var visuals : DashVisuals = $"../Visuals"
+@onready var visuals: DashVisuals = $"../Visuals"
 
-@export var fire_rate : int = 180
-@export var damage : int = 4
+@export var fire_rate: int = 180
+@export var damage: int = 4
 @export var bullet_velocity = 100
 @export var projectile_range = 9001
 @export var stun_value := 0.1
@@ -34,25 +34,27 @@ extends Node
 @export var casing_rest_time := 6.0
 
 var projectile_scene := preload("res://_Entities/Player/Scenes/player_projectile.tscn")
-var bullet_spread_amount     # How far away from aiming bullets can deviate
-var bullet_spread_intensity  # How often that deviation occurs
+# How far away from aiming bullets can deviate
+var bullet_spread_amount
+# How often that deviation occurs
+var bullet_spread_intensity
 
 
-func shoot_projectile(target_position := Vector2(0,0))->void:
+func shoot_projectile(target_position := Vector2(0, 0)) -> void:
 	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_PROJECTILE_SHOOT)
-	Global.camera.screen_shake(3,3)
+	Global.camera.screen_shake(3, 3)
 	var projectile = projectile_scene.instantiate()
-	projectile.rotation = player.rotation 
+	projectile.rotation = player.rotation
 	projectile.global_position = projectile_spawn_point.global_position
 	projectile.velocity = bullet_velocity
-	projectile.damage = damage 
+	projectile.damage = damage
 	projectile.projectile_range = projectile_range
 	projectile.stun_value = stun_value
-	if target_position: 
+	if target_position:
 		projectile.rotation = (target_position - projectile.global_position).angle()
 	#get_tree().current_scene.add_child(projectile)
 	Global.game_controller.entity_root.add_child(projectile)
-	
+
 	# Visual effects. These run last so recoil can't move this shot's spawn point.
 	var shot_dir := Vector2.from_angle(projectile.rotation)
 	if use_casings:
@@ -66,12 +68,15 @@ func _eject_casing(shot_dir: Vector2) -> void:
 	casing.size = casing_size
 	casing.color = casing_color
 	casing.rest_time = casing_rest_time
-	
-	var entity_root : Node = Global.game_controller.entity_root
+
+	var entity_root: Node = Global.game_controller.entity_root
 	entity_root.add_child(casing)
-	entity_root.move_child(casing, 0)  # Draw underneath the other entities.
-	var eject_point : Vector2 = projectile_spawn_point.global_position - shot_dir * casing_back_offset
-	
+	# Draw underneath the other entities.
+	entity_root.move_child(casing, 0)
+	var eject_point: Vector2 = (
+			projectile_spawn_point.global_position - shot_dir * casing_back_offset
+	)
+
 	# Out to the side and slightly backward.
 	var side := -1.0 if casing_eject_left else 1.0
 	var eject_dir := shot_dir.rotated(side * randf_range(PI * 0.5, PI * 0.75))

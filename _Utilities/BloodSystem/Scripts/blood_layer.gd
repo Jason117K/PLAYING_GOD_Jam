@@ -15,8 +15,8 @@ func _ready() -> void:
 	centered = false
 	global_position = bounds.position
 	_canvas.setup(
-		bounds.size.x, bounds.size.y,
-		DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT
+			bounds.size.x, bounds.size.y,
+			DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT
 	)
 	texture = _canvas
 

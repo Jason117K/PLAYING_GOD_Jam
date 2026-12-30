@@ -8,7 +8,7 @@ const FADE_STEPS := 3
 var direction := Vector2.RIGHT
 var length := 8
 var thickness := 2
-var colors : Array[Color] = [Color.WHITE]
+var colors: Array[Color] = [Color.WHITE]
 
 ## Seconds until it disappears. 0 = stays until freed.
 var lifetime := 0.0

@@ -3,10 +3,12 @@ extends Node2D
 
 signal droplet_landed(landing_point: Vector2)
 
+
 class Droplet:
 	var landing_offset: Vector2
 	var flight_time: float
 	var size: Vector2
+
 
 var _profile: BloodProfile
 var _droplets: Array[Droplet]
@@ -49,7 +51,7 @@ func _create_droplet(direction: Vector2) -> Droplet:
 
 func _stop_at_wall(travel: Vector2) -> Vector2:
 	var query := PhysicsRayQueryParameters2D.create(
-		global_position, global_position + travel, _profile.wall_mask
+			global_position, global_position + travel, _profile.wall_mask
 	)
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	return hit.position - global_position if hit else travel

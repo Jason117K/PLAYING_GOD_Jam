@@ -1,8 +1,8 @@
-class_name Teleport_Spyder extends Enemy
+class_name Teleport_Spyder
+extends Enemy
 
 
-
-func projectile_knockback(knockback_source,supplied_knockback_force)->void:
+func projectile_knockback(knockback_source, supplied_knockback_force) -> void:
 	if not is_instance_valid(knockback_source):
 		return
 	var knockback_direction = (knockback_source.global_position - global_position).normalized()

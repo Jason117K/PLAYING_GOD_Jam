@@ -1,7 +1,6 @@
 extends Label
 
-@export var debug := true 
-
+@export var debug := true
 
 
 func _process(_delta: float) -> void:

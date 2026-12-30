@@ -3,7 +3,7 @@ extends Area2D
 @onready var trail := $Trail
 
 var debug := false
-var damage 
+var damage
 var velocity
 var projectile_range
 var distance_travelled := 0.0
@@ -12,8 +12,8 @@ var is_parried := false
 
 
 func _ready() -> void:
-	is_ready = true 
-	
+	is_ready = true
+
 	#print("Current Direction of Projectile is ", self.global_transform.x)
 	#print(self, " Projectile Spawned")
 
@@ -42,7 +42,7 @@ func _on_body_entered(body: Node2D) -> void:
 	queue_free()
 
 
-func parry(new_direction : Vector2):
+func parry(new_direction: Vector2):
 	if not is_parried:
 		is_parried = true
 		StyleManager.register(StyleManager.Action.PARRY)
@@ -51,7 +51,5 @@ func parry(new_direction : Vector2):
 	#self.look_at(new_direction)
 	self.global_transform.x = new_direction
 	velocity = velocity * 2
-	self.set_collision_mask_value(5,true)
-	self.set_collision_mask_value(1,false)
-	
-	
+	self.set_collision_mask_value(5, true)
+	self.set_collision_mask_value(1, false)
