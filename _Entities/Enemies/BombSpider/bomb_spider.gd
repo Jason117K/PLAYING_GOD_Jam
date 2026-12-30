@@ -35,9 +35,10 @@ func _ready() -> void:
 
 
 func take_damage(damage : float, stun_value := 0.1)->void:
-	health_comp.take_damage(damage,stun_value)
-	if is_priming:
-		pass
+	super(damage,stun_value)
+	#health_comp.take_damage(damage,stun_value)
+	#if is_priming:
+		#pass
 	
 func hit(knockback_source, this_knockback_force_val = knockback_force_val)->void:
 	if not is_instance_valid(knockback_source):

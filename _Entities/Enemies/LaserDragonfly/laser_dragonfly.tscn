@@ -38,7 +38,7 @@ shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enfal"]
-size = Vector2(33, 37)
+size = Vector2(97, 35)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6cgmn"]
 shader = ExtResource("1_opy87")
@@ -559,17 +559,19 @@ collision_mask = 0
 input_pickable = true
 script = ExtResource("2_aaipj")
 blood_profile = ExtResource("3_8bknq")
-health = 200.0
-max_health = 200.0
+health = 800.0
+execute_threshold_percent = 0.8
+max_health = 800.0
+stun_threshold = 4.0
 enemy_type = 1
 death_anim_sfx_frame = 6
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("3_sktou")
+execution_chance = 1.0
 
 [node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1929287173]
-visible = false
-position = Vector2(-0.5, 0.5)
+position = Vector2(11.5, 1.5)
 shape = SubResource("RectangleShape2D_enfal")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834635314]
@@ -647,6 +649,7 @@ material = SubResource("ShaderMaterial_6sa5f")
 position = Vector2(10, -4)
 sprite_frames = SubResource("SpriteFrames_ee0eg")
 script = ExtResource("12_yek84")
+new_base_color = Color(0.003921569, 1, 1, 1)
 ignore_swap = true
 metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
 
@@ -676,7 +679,7 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Charge" type="Node" parent="FiniteStateMachine" unique_id=664891966]
 script = ExtResource("17_lcy0o")
-charge_per_second = 34
+charge_per_second = 100
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="ChargeTimer" type="Timer" parent="FiniteStateMachine/Charge" unique_id=300097147]
@@ -685,8 +688,8 @@ one_shot = true
 [node name="Teleport" type="Node" parent="FiniteStateMachine" unique_id=1953213989 node_paths=PackedStringArray("enemy_sprite_comp")]
 script = ExtResource("18_cyliy")
 enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
-before_teleport_wait_time = 1.0
-after_teleport_wait_time = 0.3
+before_teleport_wait_time = 0.5
+after_teleport_wait_time = 0.75
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Timer" type="Timer" parent="FiniteStateMachine/Teleport" unique_id=1472033604]
@@ -727,7 +730,7 @@ wait_time = 2.0
 one_shot = true
 
 [node name="HitFlashTimer" type="Timer" parent="." unique_id=1014007833]
-wait_time = 0.5
+wait_time = 0.1
 one_shot = true
 
 [node name="DeathBlood" type="AnimatedSprite2D" parent="." unique_id=695053983]
@@ -746,6 +749,7 @@ texture = ExtResource("26_tp41j")
 script = ExtResource("26_0ooto")
 sprite = NodePath("../GlitchSpawn")
 glitch_material = ExtResource("25_u5jve")
+duration = 2.0
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="FiniteStateMachine/Shoot" method="_on_animated_sprite_2d_frame_changed"]

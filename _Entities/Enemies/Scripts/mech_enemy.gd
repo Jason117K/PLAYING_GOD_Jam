@@ -59,7 +59,7 @@ func _ready() -> void:
 	lock_on_sprite.hide()
 	health_comp.execution_ready.connect(enter_execution_state)
 	
-	health_comp.health_bar = health_bar
+	health_comp.set_health_bar(health_bar)
 	death_anim.hide()
 	death_anim.play()
 	health_comp.set_execution_threshold()
@@ -108,6 +108,14 @@ func take_damage(damage : float,stun_value := 0.1)->void:
 	anim_sprite_comp.set_new_base_color(Color("EA027E"))
 	hit_flash_timer.start()
 	health_comp.take_damage(damage,stun_value)
+
+
+func can_take_damage()->bool:
+	return not health_comp.is_invulnerable
+
+
+func is_executable()->bool:
+	return can_take_damage() and health_comp.execution_enabled
 
 
 func stop_hit_flash()->void:

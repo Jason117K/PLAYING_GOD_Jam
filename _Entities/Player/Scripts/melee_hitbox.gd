@@ -15,6 +15,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		pile_bunker.hit_successful = true
 		Global.camera.screen_shake(4,0.5)
+		_register_hit(body)
 		body.take_damage(player.get_pb_damage(),player.get_pb_stun())
 		#player.boost_hit(body)
 		if body.get_health()>0:
@@ -24,6 +25,13 @@ func _on_body_entered(body: Node2D) -> void:
 			if body.play_execution == false:
 				body.hit(player,death_knockback_val)
 				player.boost_hit(body)
+
+func _register_hit(enemy: MechEnemy) -> void:
+	if enemy.is_executable():
+		StyleManager.register(StyleManager.Action.EXECUTION)
+	elif enemy.can_take_damage():
+		StyleManager.register(StyleManager.Action.MELEE_HIT)
+
 
 #Counters Enemy Attacks
 func _on_area_entered(area: Area2D) -> void:

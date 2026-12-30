@@ -53,6 +53,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if debug:
 		print(self, " entered by body ", body)
 	if body.has_method("take_damage"):
+		_register_hit(body)
 		body.take_damage(damage,stun_value)
 	if body.has_method(&"take_hit"):
 		body.take_hit(global_position, global_transform.x.normalized())
@@ -64,8 +65,14 @@ func _on_area_entered(area: Area2D) -> void:
 	if debug:
 		print(self, " entered by body ", area)
 	if area.has_method("take_damage"):
+		_register_hit(area)
 		area.take_damage(damage,stun_value)
 		queue_free()
+
+
+func _register_hit(target: Node2D) -> void:
+	if target.can_take_damage():
+		StyleManager.register(StyleManager.Action.PROJECTILE_HIT)
 
 
 # --- Visuals only: nothing below affects movement or hits ---

@@ -37,6 +37,8 @@ signal spawn_enemies(enemy_type_to_spawn : PackedScene,
 func register_player(new_player : CharacterBody2D)->void:
 	player = new_player
 	player.set_health_bar(player_health_bar)
+	player.health_comp.damaged.connect(StyleManager.reset_combo)
+	StyleManager.start_run()
 
 
 func register_enemy(new_enemy : CharacterBody2D)->void:

@@ -13,6 +13,7 @@ script = ExtResource("1_ccf0t")
 bus = &"music"
 
 [node name="MenuMusicPlayer" type="AudioStreamPlayer" parent="Systems" unique_id=2000161674]
+process_mode = 3
 stream = ExtResource("2_0jexa")
 autoplay = true
 bus = &"music"

@@ -2,16 +2,17 @@ class_name PlayerHealthComp extends Node
 
 
 signal health_depleted
+signal damaged
 
 
 @export var max_health : int = 100
-@export var feeding_fill_color := Color(0.75, 0.05, 0.05)
 @export var is_invulnerable := false
+@export var execution_heal_amount := 50
+
 
 @onready var health : int = max_health
 
 var player_health_bar : ProgressBar
-var execution_heal_amount := 20
 
 func setup_health(new_health_bar:ProgressBar) -> void:
 	player_health_bar = new_health_bar
@@ -26,6 +27,7 @@ func take_damage(dmg_amount : int)->void:
 		return
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_TAKE_DAMAGE)
 	health = health - dmg_amount
+	damaged.emit()
 	player_health_bar.value = health
 	if health <= 0:
 		health_depleted.emit()

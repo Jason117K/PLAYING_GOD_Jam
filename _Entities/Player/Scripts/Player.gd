@@ -9,8 +9,11 @@ extends CharacterBody2D
 @export var pilebunker_damage := 9
 @export var pilebunker_stun := 20
 @export var debug := false
+@export var blood_profile: BloodProfile
 
 @export var screen_margin : float = 32.0 
+@onready var hit_flash_timer : Timer = $HitFlashTimer
+
 @onready var move_audio_player := $MoveAudio
 @onready var pile_bunker := $PileBunker
 @onready var dash_anim_sprite_comp := $Visuals/Dash_Sprites
@@ -56,6 +59,7 @@ const MOVE_ANIMS := [
 signal player_knocked_back
 signal pause_game
 signal player_died 
+signal player_won
 
 func _ready() -> void:
 	if debug:
@@ -64,8 +68,12 @@ func _ready() -> void:
 	Global.register_player(self)
 	gun_anim_sprite_comp.player = self
 	health_comp.health_depleted.connect(die)
+	hit_flash_timer.timeout.connect(stop_hit_flash)
 
-
+func take_hit(hit_position: Vector2, direction: Vector2) -> void:
+	get_tree().call_group(BloodLayer.GROUP, &"splatter", hit_position, direction, blood_profile)
+	
+	
 func _unhandled_input(event: InputEvent) -> void:
 	if is_executing:
 		return 
@@ -99,7 +107,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func shoot_projectile()->void:
 	if is_lock_on:
-		shoot_comp.shoot_projectile(lock_on_target.global_position)
+		if lock_on_target != null:
+			shoot_comp.shoot_projectile(lock_on_target.global_position)
 	else:
 		shoot_comp.shoot_projectile()
 	
@@ -208,8 +217,13 @@ func apply_knockback(direction : Vector2, force : float, current_knockback_durat
 
 
 func take_damage(damage)->void:
+	body_sprite.set_new_base_color(Color.WHITE)
+	hit_flash_timer.start()
 	health_comp.take_damage(damage)
 	
+func stop_hit_flash()->void:
+	body_sprite.set_new_base_color(body_sprite.new_base_color)
+
 
 func set_health_bar(new_health_bar:ProgressBar)->void:
 	health_comp.setup_health(new_health_bar) 
@@ -248,6 +262,8 @@ func finish_execution()->void:
 func set_jetpack_sound(is_moving : bool )->void:
 	move_audio_player.set_jetpack_sound(is_moving)
 
+func win()->void:
+	player_won.emit()
 
 func die()->void:
 	player_died.emit()

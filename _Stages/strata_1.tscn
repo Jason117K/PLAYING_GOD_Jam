@@ -29,7 +29,7 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 2000, 2000, 2000, 2000, 0)])
 agent_radius = 5.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_85eyu"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yr4g7"]
 shader = ExtResource("18_83gyf")
 shader_parameter/rect_size = Vector2(2000, 2000)
 shader_parameter/strength = 10.0
@@ -52,24 +52,28 @@ color = Color(0, 0, 0, 0.8509804)
 
 [node name="SpawnManager" type="Node" parent="." unique_id=1283617633]
 script = ExtResource("11_pcajk")
+debug = true
 all_spawn_thresholds = Array[ExtResource("3_sficf")]([ExtResource("4_ecnxk"), ExtResource("8_ftdeg"), ExtResource("9_sficf"), ExtResource("10_sficf"), ExtResource("11_mljcj"), ExtResource("12_dn8i1"), ExtResource("13_yr4g7"), ExtResource("14_83gyf"), ExtResource("15_dn8i1")])
 
 [node name="AllSpawnPoints" type="Node" parent="SpawnManager" unique_id=1537884046 node_paths=PackedStringArray("initial_spider_spawn", "wave_2_spider_spawn_markers")]
 script = ExtResource("9_x4brg")
 initial_spider_spawn = [NodePath("SpawnPoint1"), NodePath("SpawnPoint2")]
-wave_2_spider_spawn_markers = [NodePath("SpawnPoint1"), NodePath("SpawnPoint2"), NodePath("SpawnPoint3"), NodePath("SpawnPoint4")]
+wave_2_spider_spawn_markers = [NodePath("SpawnPoint1"), NodePath("SpawnPoint2"), NodePath("SpawnPoint3"), NodePath("SpawnPoint4"), NodePath("SpawnPoint5")]
 
 [node name="SpawnPoint1" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=257592176]
-position = Vector2(410, 510)
+position = Vector2(640, 500)
 
 [node name="SpawnPoint2" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=1309983194]
-position = Vector2(1560, 510)
+position = Vector2(1450, 500)
 
 [node name="SpawnPoint3" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=360631257]
-position = Vector2(410, 1460)
+position = Vector2(410, 1300)
 
 [node name="SpawnPoint4" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=1946690539]
-position = Vector2(1560, 1510)
+position = Vector2(1650, 1350)
+
+[node name="SpawnPoint5" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=189526670]
+position = Vector2(1000, 1700)
 
 [node name="Borders" type="Node2D" parent="." unique_id=1630218220]
 
@@ -145,7 +149,7 @@ position = Vector2(359, 121)
 texture = ExtResource("18_dn8i1")
 
 [node name="Border" type="ColorRect" parent="." unique_id=337410161]
-material = SubResource("ShaderMaterial_85eyu")
+material = SubResource("ShaderMaterial_yr4g7")
 offset_right = 2000.0
 offset_bottom = 2000.0
 mouse_filter = 2

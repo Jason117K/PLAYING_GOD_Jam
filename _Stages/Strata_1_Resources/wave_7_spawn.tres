@@ -7,5 +7,5 @@ script = ExtResource("1_m31my")
 enemy_types_to_die = Array[int]([2, 0, 1])
 num_enemies_to_die = Array[int]([2, 2, 2])
 enemies_to_spawn = Array[int]([3])
-num_enemies_to_spawn = Array[int]([0])
+num_enemies_to_spawn = Array[int]([1])
 metadata/_custom_type_script = "uid://hr678jh1ftaw"

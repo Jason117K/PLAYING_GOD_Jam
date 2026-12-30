@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://djvkk4msseq6p" path="res://_Utilities/fps_label.gd" id="3_uxgo2"]
 [ext_resource type="Shader" uid="uid://badxknjp8jg3b" path="res://_Stages/Scripts/pixel_trail.gdshader" id="4_uxgo2"]
 [ext_resource type="Script" uid="uid://b6vmt70horcbt" path="res://_Stages/Scripts/pixel_trail_layer.gd" id="5_eo714"]
+[ext_resource type="PackedScene" path="res://_UI/style_feed.tscn" id="6_style"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eo714"]
 bg_color = Color(0.9143317, 0, 0.3467646, 1)
@@ -58,6 +59,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="FPSLabel" type="Label" parent="." unique_id=1079299885]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -67,6 +69,9 @@ offset_bottom = 38.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 48
 script = ExtResource("3_uxgo2")
+
+[node name="StyleFeed" parent="." unique_id=220183176 instance=ExtResource("6_style")]
+layout_mode = 1
 
 [node name="PixelTrailLayer" type="SubViewportContainer" parent="." unique_id=652208193]
 material = SubResource("ShaderMaterial_2sk00")

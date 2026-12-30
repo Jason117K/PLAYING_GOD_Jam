@@ -528,3 +528,15 @@ func _draw() -> void:
 		local_pts[i] = inv * baked[i]
 
 	draw_polyline(local_pts, Color.YELLOW, 2.0)
+
+
+func turn_white()->void:
+	for given_sprite : EnhancedAnimatedSprite2D in segment_sprites:
+		given_sprite.set_new_base_color(Color.WHITE)
+	head_sprite_visual.set_new_base_color(Color.WHITE)
+
+func turn_red()->void:
+	for given_sprite : EnhancedAnimatedSprite2D in segment_sprites:
+		given_sprite.set_new_base_color(Color.RED)
+	head_sprite_visual.set_new_base_color(Color.RED)
+		

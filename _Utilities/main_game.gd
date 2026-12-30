@@ -29,6 +29,7 @@ const CREDITS_SCENE_UID : String = "uid://yukjg2wbjqs0"
 const CONTROLS_SCENE_UID : String = "uid://bhg423g1q718d"
 const OPTIONS_SCENE_UID : String = "uid://b2jp425hjyeqf"
 const DEATH_SCENE_UID : String = "uid://y5lvjtq56ga0"
+const WIN_SCENE_UID : String = "uid://dr3q1qlixrp6c"
 
 
 const IN_GAME_HUD_SCENE_UID : String = "uid://ce1ti520l1do8"
@@ -92,6 +93,7 @@ func _init_player()->void:
 	player.pause_game.connect(pause_game)
 	entity_root.add_child(player)
 	player.player_died.connect(player_died)
+	player.player_won.connect(player_won)
 
 func pause_game()->void:
 	pause_root.show()
@@ -116,6 +118,8 @@ func change_level_scene(new_scene_uid: String, delete : bool = true, keep_runnin
 	level_root.add_child(_current_level)
 	#await get_tree().process_frame
 	_place_player_at_level_spawn()
+	
+	menu_music_player.stop()
 
 
 func load_level(level_scene : String)->PackedScene:
@@ -192,7 +196,10 @@ func player_died()->void:
 	clear_level_scene()
 	change_hud_scene(DEATH_SCENE_UID)
 	
-
+func player_won()->void:
+	clear_level_scene()
+	change_hud_scene(WIN_SCENE_UID)
+	
 
 func quit_game()->void:
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)

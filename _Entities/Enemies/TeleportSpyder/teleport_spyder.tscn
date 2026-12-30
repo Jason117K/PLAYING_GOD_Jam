@@ -210,7 +210,7 @@ region = Rect2(1314, 0, 146, 112)
 [sub_resource type="SpriteFrames" id="SpriteFrames_g8cve"]
 animations = [{
 "frames": [{
-"duration": 3.0,
+"duration": 2.5,
 "texture": SubResource("AtlasTexture_8vqqq")
 }, {
 "duration": 1.0,
@@ -242,7 +242,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"execution",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6wimc"]
@@ -330,15 +330,16 @@ collision_mask = 0
 input_pickable = true
 script = ExtResource("1_g8cve")
 blood_profile = ExtResource("2_l0t33")
-health = 100.0
-execute_threshold_percent = 0.1
-max_health = 100.0
+health = 400.0
+execute_threshold_percent = 0.5
+max_health = 400.0
 knockback_duration = 0.2
 stun_threshold = 10.0
-death_anim_sfx_frame = 5
+death_anim_sfx_frame = 3
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("2_k13ou")
+execution_chance = 1.0
 
 [node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1929287173]
 position = Vector2(-0.5, 0.5)
@@ -358,6 +359,7 @@ new_base_color = Color(0.003921569, 1, 1, 1)
 material = SubResource("ShaderMaterial_6sa5f")
 sprite_frames = SubResource("SpriteFrames_ee0eg")
 script = ExtResource("6_xt4hn")
+new_base_color = Color(0.003921569, 1, 1, 1)
 metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
 
 [node name="EnemyHealthBar" type="TextureProgressBar" parent="." unique_id=1490631138]
@@ -407,6 +409,8 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 [node name="Stun" type="Node" parent="FiniteStateMachine" unique_id=1926251798 node_paths=PackedStringArray("enemy_sprite_comp")]
 script = ExtResource("13_6wimc")
 enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
+stun_time = 3.0
+debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Stun" type="Timer" parent="FiniteStateMachine/Stun" unique_id=163064257]
@@ -434,7 +438,7 @@ wait_time = 0.3
 one_shot = true
 
 [node name="HitFlashTimer" type="Timer" parent="." unique_id=1091261251]
-wait_time = 0.2
+wait_time = 0.1
 one_shot = true
 
 [node name="DeathBlood" type="AnimatedSprite2D" parent="." unique_id=1884915944]

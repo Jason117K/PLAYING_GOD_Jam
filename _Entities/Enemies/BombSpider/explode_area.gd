@@ -66,6 +66,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func parry(_new_direction : Vector2):
+	if is_exploding and not is_friendly_explosion:
+		StyleManager.register(StyleManager.Action.EXPLOSION_DISRUPTED)
 	explosion_finished()
 
 

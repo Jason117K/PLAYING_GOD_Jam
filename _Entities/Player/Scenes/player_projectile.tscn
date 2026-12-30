@@ -61,6 +61,8 @@ collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_8m0q3")
 knockback_amount = 10
+streak_colors = Array[Color]([Color(0.92, 0.644, 0.79120004, 0.78039217), Color(0.92, 0.46, 0.70533335, 0.9529412), Color(0.92, 0.18399999, 0.5765333, 1)])
+trail_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 
 [node name="PlayerProjSprite" type="AnimatedSprite2D" parent="." unique_id=1865787017]
 material = SubResource("ShaderMaterial_jv647")

@@ -35,6 +35,10 @@ func initial_spawn()->void:
 
 
 func setup_threshold_spawn_locations()->void:
+	var fresh_thresholds : Array[Enemy_Spawn_Threshold] = []
+	for threshold in all_spawn_thresholds:
+		fresh_thresholds.append(threshold.duplicate(true))
+	all_spawn_thresholds = fresh_thresholds
 	if debug:
 		print("Wave 2 Container stuff is ", spawn_points_container.wave_2_spider_spawn_locations)
 	for threshold in all_spawn_thresholds:
@@ -46,8 +50,12 @@ func increment_to_next_threshold()->void:
 	if debug:
 		print("Increment Spawn Threshold")
 	current_spawn_threshold_index += 1 
-	if current_spawn_threshold_index < all_spawn_thresholds.size():
+	if current_spawn_threshold_index < all_spawn_thresholds.size() - 1:
 		current_spawn_threshold = all_spawn_thresholds[current_spawn_threshold_index]
+	else:
+		print("Should Win Game Here in SpawnManager")
+		Global.player.win()
+	#if current_spawn_threshold_index
 	if debug:
 		print("Current Spawn Threshold is ",current_spawn_threshold )
 	
@@ -100,13 +108,18 @@ func spawn_given_enemies(enemy_type_to_spawn : PackedScene,
 		print("Num Enemies is : ",num_enemies)
 	
 	for x in num_enemies:
-		var new_enemy = enemy_type_to_spawn.instantiate()
+		var new_enemy :MechEnemy= enemy_type_to_spawn.instantiate()
 		
 		if spawn_locations[x] is Marker2D:
 			new_enemy.global_position = spawn_locations[x].global_position 
 		else:
 			new_enemy.global_position = spawn_locations[x]
+			
+		if new_enemy.enemy_type == Global.Enemy_Types.SAW_CENTIPEDE:
+			new_enemy.global_position = spawn_locations[3]
+			
 
+			
 		Global.game_controller.spawn_enemy(new_enemy,awaken)
 		
 			

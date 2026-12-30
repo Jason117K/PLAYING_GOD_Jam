@@ -77,6 +77,8 @@ shader_parameter/color_to_change = Color(1, 0, 1, 1)
 shader_parameter/new_color = Color(1, 1, 1, 1)
 shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wu5b7"]
 atlas = ExtResource("4_rmprp")
@@ -113,7 +115,7 @@ new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
 
 [node name="DisableHitbox" type="Timer" parent="." unique_id=1902590014]
-wait_time = 0.75
+wait_time = 0.3
 one_shot = true
 
 [connection signal="frame_changed" from="." to="." method="_on_frame_changed"]

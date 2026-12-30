@@ -186,6 +186,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ooto"]
+size = Vector2(156, 58)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_lfyc8"]
 atlas = ExtResource("18_edc4l")
 region = Rect2(0, 0, 139, 292)
@@ -366,21 +369,24 @@ attack_weave_amplitude = 0.1
 head_sprite = NodePath("HeadSprite")
 segment_sprites = [NodePath("SegementContainer/Segement_0/AnimSegment"), NodePath("SegementContainer/Segement_1/AnimSegment"), NodePath("SegementContainer/Segement_2/AnimSegment"), NodePath("SegementContainer/Segement_3/AnimSegment"), NodePath("SegementContainer/Segement_4/AnimSegment"), NodePath("SegementContainer/Segement_5/AnimSegment"), NodePath("SegementContainer/Segement_6/AnimSegment"), NodePath("SegementContainer/Segement_7/AnimSegment"), NodePath("SegementContainer/Segement_8/AnimSegment"), NodePath("SegementContainer/Segement_9/AnimSegment")]
 blood_profile = ExtResource("3_rgbi7")
-health = 100.0
-max_health = 100.0
+health = 1000.0
+execute_threshold_percent = 0.7
+max_health = 1000.0
 enemy_type = 3
 death_anim_sfx_frame = 8
 
 [node name="HealthComp" type="Node" parent="." unique_id=1315959525]
 script = ExtResource("3_yjmio")
+debug = true
+execution_chance = 1.0
 
 [node name="HurtboxComp" type="CollisionShape2D" parent="." unique_id=1929287173]
 position = Vector2(58, -0.5)
 shape = SubResource("RectangleShape2D_enfal")
-disabled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1834635314 node_paths=PackedStringArray("animations_to_speed_up")]
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 z_index = 1
 material = SubResource("ShaderMaterial_6cgmn")
 rotation = 1.5707964
@@ -398,6 +404,7 @@ visible = false
 material = SubResource("ShaderMaterial_6sa5f")
 sprite_frames = SubResource("SpriteFrames_ee0eg")
 script = ExtResource("12_8bfmr")
+new_base_color = Color(0.003921569, 1, 1, 1)
 ignore_swap = true
 metadata/_custom_type_script = "uid://dcg5m71ibsmgl"
 
@@ -423,7 +430,7 @@ metadata/_custom_type_script = "uid://doejhfgthu4ky"
 
 [node name="Hunt" type="Node" parent="FiniteStateMachine" unique_id=1078746648]
 script = ExtResource("13_o8v61")
-activate_lunge_distance = 400.0
+activate_lunge_distance = 500.0
 lunge_overshoot_distance = 750.0
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
@@ -438,11 +445,13 @@ one_shot = true
 
 [node name="Lunge" type="Node" parent="FiniteStateMachine" unique_id=2002549766]
 script = ExtResource("13_edc4l")
-lunge_speed = 900.0
+lunge_speed = 700.0
+lunge_damage = 10.0
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Execute" type="Node" parent="FiniteStateMachine" unique_id=1222350748]
 script = ExtResource("14_lfyc8")
+debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="BlinkTimer" type="Timer" parent="FiniteStateMachine/Execute" unique_id=1703782474]
@@ -642,8 +651,8 @@ collision_mask = 0
 script = ExtResource("16_o8v61")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HeadSprite/HeadSprite2/HurtboxArea" unique_id=1689651681]
-position = Vector2(58, 0)
-shape = SubResource("RectangleShape2D_aqg6t")
+position = Vector2(-10, -1)
+shape = SubResource("RectangleShape2D_0ooto")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=442448432]
 
@@ -658,7 +667,7 @@ wait_time = 2.0
 one_shot = true
 
 [node name="HitFlashTimer" type="Timer" parent="." unique_id=1682039744]
-wait_time = 0.5
+wait_time = 0.1
 one_shot = true
 
 [node name="DeathBlood" type="AnimatedSprite2D" parent="." unique_id=1749657950]
