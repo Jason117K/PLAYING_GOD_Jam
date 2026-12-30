@@ -27,7 +27,7 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 2000, 2000, 2000, 2000, 0)])
 agent_radius = 5.0
 
-[node name="Level_1" type="Node2D" unique_id=899957748]
+[node name="Level1" type="Node2D" unique_id=899957748]
 script = ExtResource("1_5fh52")
 debug = true
 

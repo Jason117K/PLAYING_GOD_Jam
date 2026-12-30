@@ -36,7 +36,7 @@ var _dash_travelled := 0.0
 var _state_entered := false
 
 @onready var _player: CharacterBody2D = _finite_state_machine.get_parent()
-@onready var _dash_fx: DashFX = _player.get_node("Dash_FX")
+@onready var _dash_fx: DashFX = _player.get_node("DashFX")
 
 
 func _ready() -> void:

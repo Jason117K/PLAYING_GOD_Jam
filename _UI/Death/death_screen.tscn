@@ -39,7 +39,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = " SCORE : "
 
-[node name="RETRY" type="Button" parent="VBoxContainer" unique_id=133761892]
+[node name="Retry" type="Button" parent="VBoxContainer" unique_id=133761892]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
@@ -48,7 +48,7 @@ theme_override_styles/pressed = ExtResource("3_uy76x")
 theme_override_styles/hover = ExtResource("4_nmghp")
 text = "RETRY"
 
-[node name="MAIN" type="Button" parent="VBoxContainer" unique_id=344977531]
+[node name="Main" type="Button" parent="VBoxContainer" unique_id=344977531]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
@@ -57,5 +57,5 @@ theme_override_styles/pressed = ExtResource("3_uy76x")
 theme_override_styles/hover = ExtResource("4_nmghp")
 text = "MAIN MENU"
 
-[connection signal="pressed" from="VBoxContainer/RETRY" to="." method="_on_retry_pressed"]
-[connection signal="pressed" from="VBoxContainer/MAIN" to="." method="_on_main_pressed"]
+[connection signal="pressed" from="VBoxContainer/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="VBoxContainer/Main" to="." method="_on_main_pressed"]

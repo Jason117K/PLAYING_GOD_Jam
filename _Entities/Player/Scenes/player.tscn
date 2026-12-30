@@ -640,7 +640,7 @@ blood_profile = SubResource("Resource_53gkg")
 [node name="Visuals" type="Node2D" parent="." unique_id=1645260282]
 script = ExtResource("2_enftq")
 
-[node name="Body_Sprite" type="AnimatedSprite2D" parent="Visuals" unique_id=1212149004]
+[node name="BodySprite" type="AnimatedSprite2D" parent="Visuals" unique_id=1212149004]
 material = SubResource("ShaderMaterial_pkqft")
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_hbjlh")
@@ -648,15 +648,15 @@ frame_progress = 0.67658657
 script = ExtResource("4_tj0cd")
 new_base_color = Color(0.91764706, 0.007843138, 0.49411765, 1)
 
-[node name="ProjectileSpawnPoint" type="Node2D" parent="Visuals/Body_Sprite" unique_id=296662271]
+[node name="ProjectileSpawnPoint" type="Node2D" parent="Visuals/BodySprite" unique_id=296662271]
 position = Vector2(28.999998, -39)
 rotation = -1.5707964
 
-[node name="Sprite2D" type="Sprite2D" parent="Visuals/Body_Sprite/ProjectileSpawnPoint" unique_id=1400965911]
+[node name="Sprite2D" type="Sprite2D" parent="Visuals/BodySprite/ProjectileSpawnPoint" unique_id=1400965911]
 visible = false
 scale = Vector2(0.06, 0.06)
 
-[node name="ColorRect" type="ColorRect" parent="Visuals/Body_Sprite" unique_id=1661233757]
+[node name="ColorRect" type="ColorRect" parent="Visuals/BodySprite" unique_id=1661233757]
 z_index = -1
 offset_left = -9.982204
 offset_top = -9.948386
@@ -664,7 +664,7 @@ offset_right = 10.033054
 offset_bottom = 10.066873
 color = Color(0, 0, 0, 1)
 
-[node name="Dash_Sprites" type="AnimatedSprite2D" parent="Visuals" unique_id=726861984]
+[node name="DashSprites" type="AnimatedSprite2D" parent="Visuals" unique_id=726861984]
 material = SubResource("ShaderMaterial_u86vj")
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_aqg6t")
@@ -689,7 +689,7 @@ material = SubResource("ShaderMaterial_np7ww")
 position = Vector2(2, -30)
 rotation = -2.815216
 
-[node name="PB_Hitbox" type="Area2D" parent="." unique_id=32894944 node_paths=PackedStringArray("pile_bunker")]
+[node name="PBHitbox" type="Area2D" parent="." unique_id=32894944 node_paths=PackedStringArray("pile_bunker")]
 position = Vector2(6, -2)
 collision_mask = 16
 monitoring = false
@@ -698,7 +698,7 @@ script = ExtResource("6_hjed7")
 pile_bunker = NodePath("../PileBunker")
 death_knockback_val = 5000
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PB_Hitbox" unique_id=159979183]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PBHitbox" unique_id=159979183]
 position = Vector2(25, -4)
 polygon = PackedVector2Array(21, 25, -17, 8, -27, -18, -17, -28, 16, -12, 46, 5)
 
@@ -764,7 +764,7 @@ limit_bottom = 2000
 position_smoothing_enabled = true
 script = ExtResource("18_ep4tu")
 
-[node name="Dash_FX" type="Node" parent="." unique_id=1893416626 node_paths=PackedStringArray("visuals")]
+[node name="DashFX" type="Node" parent="." unique_id=1893416626 node_paths=PackedStringArray("visuals")]
 script = ExtResource("19_bsfyu")
 visuals = NodePath("../Visuals")
 color = Color(0.91764706, 0.007843138, 0.49411765, 1)
@@ -782,5 +782,5 @@ one_shot = true
 
 [connection signal="animation_looped" from="Visuals/Gun" to="Visuals/Gun" method="_on_animation_looped"]
 [connection signal="frame_changed" from="Visuals/Gun" to="Visuals/Gun" method="_on_frame_changed"]
-[connection signal="area_entered" from="PB_Hitbox" to="PB_Hitbox" method="_on_area_entered"]
-[connection signal="body_entered" from="PB_Hitbox" to="PB_Hitbox" method="_on_body_entered"]
+[connection signal="area_entered" from="PBHitbox" to="PBHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="PBHitbox" to="PBHitbox" method="_on_body_entered"]

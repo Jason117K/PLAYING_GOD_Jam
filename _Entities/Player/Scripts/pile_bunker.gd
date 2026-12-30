@@ -18,7 +18,7 @@ var _tween: Tween
 @onready var _default_position := Vector2(-4, -28) #position
 @onready var _default_rotation: float = deg_to_rad(180)
 @onready var _impact_fx := $ImpactFX
-@onready var _hitbox := $"../PB_Hitbox"
+@onready var _hitbox := $"../PBHitbox"
 @onready var _disable_hitbox_timer: Timer = $DisableHitbox
 
 

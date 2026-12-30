@@ -340,7 +340,7 @@ script = ExtResource("4_l0t33")
 original_base_color = Color(0.003921569, 1, 1, 1)
 new_base_color = Color(0.003921569, 1, 1, 1)
 
-[node name="Lock_On_Sprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
+[node name="LockOnSprite" type="AnimatedSprite2D" parent="." unique_id=1782807054]
 material = SubResource("ShaderMaterial_6sa5f")
 sprite_frames = SubResource("SpriteFrames_ee0eg")
 script = ExtResource("6_xt4hn")

@@ -6,7 +6,7 @@
 [ext_resource type="StyleBox" uid="uid://mu4p3kmgrex" path="res://_Assets/Resources/Buttons/Normal_Button.tres" id="4_d67or"]
 [ext_resource type="StyleBox" uid="uid://cj1c5hvo203q2" path="res://_Assets/Resources/Buttons/Pressed_Button.tres" id="5_n7sva"]
 
-[node name="Credits_Scene" type="Control" unique_id=1903314253]
+[node name="CreditsScene" type="Control" unique_id=1903314253]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

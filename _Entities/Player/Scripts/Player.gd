@@ -44,7 +44,7 @@ var _facing_side := SIDEWAYS
 var _is_lock_on := false
 var _lock_on_target
 
-@onready var dash_anim_sprite_comp := $Visuals/Dash_Sprites
+@onready var dash_anim_sprite_comp := $Visuals/DashSprites
 @onready var health_comp: PlayerHealthComp = $HealthComponent
 @onready var _hit_flash_timer: Timer = $HitFlashTimer
 
@@ -55,8 +55,8 @@ var _lock_on_target
 @onready var _gun_anim_sprite_comp := $Visuals/Gun
 @onready var _teleport_area: CollisionShape2D = $TeleportArea/TeleportCollision
 @onready var _lock_on_area: Area2D = $LockOnArea
-@onready var _pilebunker_hitbox: Area2D = $PB_Hitbox
-@onready var _body_sprite := $Visuals/Body_Sprite
+@onready var _pilebunker_hitbox: Area2D = $PBHitbox
+@onready var _body_sprite := $Visuals/BodySprite
 @onready var _backwards_marker := $Marker2D
 #@onready var
 

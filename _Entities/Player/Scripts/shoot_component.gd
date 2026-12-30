@@ -36,7 +36,7 @@ var _bullet_spread_amount
 var _bullet_spread_intensity
 
 @onready var _player := get_parent()
-@onready var _projectile_spawn_point := $"../Visuals/Body_Sprite/ProjectileSpawnPoint"
+@onready var _projectile_spawn_point := $"../Visuals/BodySprite/ProjectileSpawnPoint"
 @onready var _visuals: DashVisuals = $"../Visuals"
 
 
