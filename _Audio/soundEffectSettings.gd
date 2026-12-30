@@ -5,26 +5,6 @@ extends Resource
 
 ## Stores the different types of sounds effects available to be played to distinguish them from another. Each new SoundEffect resource created should add to this enum, to allow them to be easily instantiated via [method AudioManager.create_2d_audio_at_location()] and [method AudioManager.create_audio()].
 enum SOUND_EFFECT_TYPE {
-	UI_CLICK_FORWARD,
-	UI_CLICK_BACKWARD,
-	PLAYER_HEAL,
-	BOMB_SPIDER_EXPLODE,
-	PLAYER_TAKE_DAMAGE,
-	PLAYER_PROJECTILE_SHOOT,
-	PLAYER_PROJECTILE_HIT,
-	PILEBUNKER_ACTIVATE,
-	PILE_BUNKER_HIT,
-	ENEMY_SPAWN,
-	ENEMY_TELEPORT,
-	SPIDER_CRAWL,
-	CENTIPEDE_CRAWL,
-	ENEMY_PROJECTILE_SHOOT,
-	ENEMY_LASER_SHOOT,
-	EXECUTION_SQUELCH,
-	PLAYER_DEATH,
-	PLAYER_VICTORY,
-	PLAYER_BOOST_DASH,
-	PLAYER_MOVE
 }
 
 @export_range(0, 40) var limit: int = 5 ## Maximum number of this SoundEffect to play simultaneously before culled.
