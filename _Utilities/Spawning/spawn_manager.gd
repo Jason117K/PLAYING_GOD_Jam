@@ -109,7 +109,7 @@ func spawn_given_enemies(enemy_type_to_spawn : PackedScene,
 	
 	for x in num_enemies:
 		var new_enemy :Enemy= enemy_type_to_spawn.instantiate()
-		
+		#TODO make work even if not enough spawn locations, add offset or smth
 		if spawn_locations[x] is Marker2D:
 			new_enemy.global_position = spawn_locations[x].global_position 
 		else:

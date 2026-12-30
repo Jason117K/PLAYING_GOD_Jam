@@ -74,7 +74,8 @@ func take_damage(damage: float, stun_to_add: float = 0.1) -> void:
 	# 3. Roll once, the first time health reaches the threshold
 	if health <= execute_threshold and not execution_enabled and not execution_disabled:
 		if randf() < execution_chance:
-			print("Execution Enabled ", self)
+			if debug:
+				print("Execution Enabled ", self)
 			execution_enabled = true
 			execution_ready.emit()
 		else:

@@ -36,7 +36,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("2_ojki6")
 theme_override_styles/focus = ExtResource("3_2aruw")
-text = "Programming : Jason King"
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="VBoxContainer" unique_id=1304108894]
@@ -45,7 +44,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("2_ojki6")
 theme_override_styles/focus = ExtResource("3_2aruw")
-text = "2D Art : Jason King"
 horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="VBoxContainer" unique_id=1444583398]
@@ -54,7 +52,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("2_ojki6")
 theme_override_styles/focus = ExtResource("3_2aruw")
-text = " Blood FX : jasontomlee on Itch.io"
 horizontal_alignment = 1
 
 [node name="Label6" type="Label" parent="VBoxContainer" unique_id=1166775138]
@@ -63,8 +60,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("2_ojki6")
 theme_override_styles/focus = ExtResource("3_2aruw")
-text = " Map Background : ProbableTrain on itch.io 
-Modified by Jason King"
 horizontal_alignment = 1
 
 [node name="Label4" type="Label" parent="VBoxContainer" unique_id=862957516]
@@ -73,8 +68,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("2_ojki6")
 theme_override_styles/focus = ExtResource("3_2aruw")
-text = "SFX : Helton Yan & Beto Bezerra 
-(heltonyan on itch.io)"
 horizontal_alignment = 1
 
 [node name="Label5" type="Label" parent="VBoxContainer" unique_id=231935027]
@@ -83,7 +76,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("2_ojki6")
 theme_override_styles/focus = ExtResource("3_2aruw")
-text = "Music : Zapsplat"
 horizontal_alignment = 1
 
 [node name="BackButton" type="Button" parent="VBoxContainer" unique_id=42215820]

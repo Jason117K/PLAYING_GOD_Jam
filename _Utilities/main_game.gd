@@ -54,6 +54,7 @@ var previous_scenes: Array = []
 
 var new_level_packed_scene : PackedScene 
 
+var debug := false
 
 func _ready() -> void:
 	AudioSettings.apply_saved()
@@ -169,7 +170,8 @@ func change_hud_scene(new_hud_uid: String, delete : bool = true, keep_running:bo
 	hud_root.add_child(_current_hud_scene)
 	
 	if _current_hud_scene.has_signal("return_to_main_menu"):
-		print("Connect signal for ", _current_hud_scene)
+		if debug:
+			print("Connect signal for ", _current_hud_scene)
 		_current_hud_scene.return_to_main_menu.connect(return_to_main_menu)
 
 func return_to_main_menu()->void:

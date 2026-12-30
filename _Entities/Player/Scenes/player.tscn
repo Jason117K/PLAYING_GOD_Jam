@@ -4,18 +4,25 @@
 [ext_resource type="Texture2D" uid="uid://ooxrriwbsya8" path="res://_Entities/Player/Spritesheets/621-Idle.png" id="2_bq2wx"]
 [ext_resource type="Script" uid="uid://cgqvf0bjciyuk" path="res://_Entities/Player/Scenes/dash_visuals.gd" id="2_enftq"]
 [ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="2_fb006"]
-[ext_resource type="Script" uid="uid://duoolyx6games" path="res://_Utilities/BloodSystem/blood_profile.gd" id="2_gvlsh"]
+[ext_resource type="Script" uid="uid://duoolyx6games" path="res://_Utilities/BloodSystem/Scripts/blood_profile.gd" id="2_gvlsh"]
 [ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="2_vphin"]
 [ext_resource type="Texture2D" uid="uid://ciebppqqns6dh" path="res://_Entities/Player/Spritesheets/621-AllBoosts.png" id="3_6l715"]
+[ext_resource type="Texture2D" uid="uid://c68637gxuku3c" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters1.png" id="3_c8mym"]
 [ext_resource type="Script" uid="uid://cn7w6oi66n1rt" path="res://_Entities/Player/Scripts/idle.gd" id="3_n0iyb"]
 [ext_resource type="Script" uid="uid://cf7cysoskq5vd" path="res://_Entities/Player/Scripts/move.gd" id="4_8s5it"]
+[ext_resource type="Texture2D" uid="uid://do46rosicewte" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters2.png" id="4_gvlsh"]
 [ext_resource type="PackedScene" uid="uid://dv53y5b766svq" path="res://_Entities/Player/Scenes/pile_bunker.tscn" id="4_hjed7"]
 [ext_resource type="Script" uid="uid://nwejg350ykrw" path="res://_Entities/Player/Scripts/body_sprite.gd" id="4_tj0cd"]
+[ext_resource type="Texture2D" uid="uid://difmd3u8p2va8" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters3.png" id="5_5rt0a"]
 [ext_resource type="Texture2D" uid="uid://n514h1i3efkn" path="res://_Entities/Player/Spritesheets/621-Shoot.png" id="5_6l715"]
 [ext_resource type="Script" uid="uid://c4bu0yy8u07vb" path="res://_Entities/Player/Scripts/dash.gd" id="5_bq2wx"]
+[ext_resource type="Texture2D" uid="uid://cuxq7rpdccdf" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters4.png" id="6_2dfv6"]
 [ext_resource type="Script" uid="uid://b28mq178bncvb" path="res://_Entities/Player/Scripts/melee_hitbox.gd" id="6_hjed7"]
 [ext_resource type="Script" uid="uid://c5nr7cshh8pr1" path="res://_Entities/Player/Scripts/gun.gd" id="7_5cexd"]
 [ext_resource type="Script" uid="uid://dd2dreujpcl5y" path="res://_Entities/Player/Scripts/dash_sprites.gd" id="7_l0obf"]
+[ext_resource type="Texture2D" uid="uid://g5hkuv7uvxwp" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters5.png" id="7_x545n"]
+[ext_resource type="Texture2D" uid="uid://x6wdqsf5rtul" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters6.png" id="8_yg5as"]
+[ext_resource type="Texture2D" uid="uid://olx56gj443x0" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters7.png" id="9_6vqa6"]
 [ext_resource type="Script" uid="uid://d1butpdymh1o3" path="res://_Entities/Player/Scripts/shoot_component.gd" id="11_hjed7"]
 [ext_resource type="Script" uid="uid://bgc1iths0l45a" path="res://_Entities/Player/Scripts/health_component.gd" id="17_tj0cd"]
 [ext_resource type="Script" uid="uid://b6qntmo051htf" path="res://_Entities/Player/Scripts/camera_2d.gd" id="18_ep4tu"]
@@ -32,6 +39,7 @@ droplet_count = 2
 max_droplet_size = 1
 airborne_color = Color(1, 0.29000002, 0.66866666, 1)
 stain_colors = SubResource("Gradient_fjueu")
+stain_textures = Array[Texture2D]([ExtResource("3_c8mym"), ExtResource("4_gvlsh"), ExtResource("5_5rt0a"), ExtResource("6_2dfv6"), ExtResource("7_x545n"), ExtResource("8_yg5as"), ExtResource("9_6vqa6")])
 metadata/_custom_type_script = "uid://duoolyx6games"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pkqft"]
@@ -627,7 +635,6 @@ script = ExtResource("1_dxi64")
 max_speed = 700.0
 pilebunker_damage = 400
 pilebunker_stun = 6
-debug = true
 blood_profile = SubResource("Resource_53gkg")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1645260282]

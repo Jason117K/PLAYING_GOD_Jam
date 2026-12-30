@@ -247,7 +247,8 @@ func start_execution()->void:
 	hide()
 	is_executing = true 
 	health_comp.is_invulnerable = true 
-	print("PLAYER IS EXECUTING IS TRUE")
+	if debug:
+		print("PLAYER IS EXECUTING IS TRUE")
 	#pilebunker_hitbox.monitoring = false
 	#pilebunker_hitbox.monitoring.call_deferred(false)
 	

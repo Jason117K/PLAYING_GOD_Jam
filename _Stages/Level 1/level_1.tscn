@@ -7,7 +7,7 @@
 [ext_resource type="Resource" uid="uid://cbuabhth6b5ve" path="res://_Assets/Resources/Spawning/wave_3_spawn.tres" id="5_5i1le"]
 [ext_resource type="Resource" uid="uid://46iven7tru4b" path="res://_Assets/Resources/Spawning/wave_4_spawn.tres" id="6_f0sk0"]
 [ext_resource type="Script" uid="uid://b1fabufbqkxff" path="res://_Stages/Level 1/all_spawn_points_stage_1.gd" id="7_2elj4"]
-[ext_resource type="Script" uid="uid://bkoi07v7gjo17" path="res://_Utilities/BloodSystem/blood_layer.gd" id="8_g54go"]
+[ext_resource type="Script" uid="uid://bkoi07v7gjo17" path="res://_Utilities/BloodSystem/Scripts/blood_layer.gd" id="8_g54go"]
 [ext_resource type="Texture2D" uid="uid://ctmd50naeqhpy" path="res://_Entities/Player/Sprites/621.png" id="9_b51gv"]
 [ext_resource type="Shader" uid="uid://quuf1tju8ls0" path="res://_Assets/Shaders/glow_border.gdshader" id="10_mh41o"]
 [ext_resource type="Script" uid="uid://b6id5fpitna6r" path="res://_Stages/VisualFX/glow_border.gd" id="11_brkmf"]
@@ -21,14 +21,14 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 2000, 2000, 2000, 2000, 0)])
 agent_radius = 5.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mljcj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_houag"]
 shader = ExtResource("10_mh41o")
 shader_parameter/rect_size = Vector2(2000, 2000)
 shader_parameter/strength = 10.0
 shader_parameter/thickness = 5.0
 shader_parameter/pixel_size = 1.0
 
-[node name="Strata_1" type="Node2D" unique_id=899957748]
+[node name="Level_1" type="Node2D" unique_id=899957748]
 script = ExtResource("1_fs45e")
 debug = true
 
@@ -42,13 +42,12 @@ color = Color(0, 0, 0, 0.8509804)
 
 [node name="SpawnManager" type="Node" parent="." unique_id=1283617633]
 script = ExtResource("2_p4lvh")
-debug = true
 all_spawn_thresholds = Array[ExtResource("3_evglr")]([ExtResource("4_5nnjd"), ExtResource("5_5i1le"), ExtResource("6_f0sk0")])
 
 [node name="AllSpawnPoints" type="Node" parent="SpawnManager" unique_id=1537884046 node_paths=PackedStringArray("initial_spider_spawn", "wave_2_spider_spawn_markers")]
 script = ExtResource("7_2elj4")
 initial_spider_spawn = [NodePath("SpawnPoint1"), NodePath("SpawnPoint2")]
-wave_2_spider_spawn_markers = [NodePath("SpawnPoint1"), NodePath("SpawnPoint2"), NodePath("SpawnPoint3"), NodePath("SpawnPoint4"), NodePath("SpawnPoint5")]
+wave_2_spider_spawn_markers = [NodePath("SpawnPoint1"), NodePath("SpawnPoint2"), NodePath("SpawnPoint3"), NodePath("SpawnPoint4"), NodePath("SpawnPoint5"), NodePath("SpawnPoint6"), NodePath("SpawnPoint7")]
 
 [node name="SpawnPoint1" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=257592176]
 position = Vector2(640, 500)
@@ -63,7 +62,13 @@ position = Vector2(410, 1300)
 position = Vector2(1650, 1350)
 
 [node name="SpawnPoint5" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=189526670]
-position = Vector2(1000, 1700)
+position = Vector2(841, 1677)
+
+[node name="SpawnPoint6" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=257135800]
+position = Vector2(1362, 1614)
+
+[node name="SpawnPoint7" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=1554258953]
+position = Vector2(405, 880)
 
 [node name="Borders" type="Node2D" parent="." unique_id=1630218220]
 
@@ -119,7 +124,7 @@ position = Vector2(359, 121)
 texture = ExtResource("9_b51gv")
 
 [node name="Border" type="ColorRect" parent="." unique_id=337410161]
-material = SubResource("ShaderMaterial_mljcj")
+material = SubResource("ShaderMaterial_houag")
 offset_right = 2000.0
 offset_bottom = 2000.0
 mouse_filter = 2

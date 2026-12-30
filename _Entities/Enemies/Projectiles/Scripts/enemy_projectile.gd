@@ -2,6 +2,7 @@ extends Area2D
 
 @onready var trail := $Trail
 
+var debug := false
 var damage 
 var velocity
 var projectile_range
@@ -28,10 +29,12 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	#print(self, " entered by body ", body)
+	if debug:
+		print(self, " entered by body ", body)
 	if body.has_method("take_damage"):
-		if is_parried and body.can_take_damage():
-			StyleManager.register(StyleManager.Action.PARRIED_HIT)
+		if body.has_method("can_take_damage"):
+			if is_parried and body.can_take_damage():
+				StyleManager.register(StyleManager.Action.PARRIED_HIT)
 		body.take_damage(damage)
 	if body.has_method(&"take_hit"):
 		body.take_hit(global_position, global_transform.x.normalized())
