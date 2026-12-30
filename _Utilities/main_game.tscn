@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvj13rkakvbu7"]
 
 [ext_resource type="Script" uid="uid://dsvqjeky25hk8" path="res://_Utilities/main_game.gd" id="1_ccf0t"]
-[ext_resource type="PackedScene" uid="uid://dk6ii4gg2860h" path="res://_UI/pause_root.tscn" id="2_unw45"]
+[ext_resource type="PackedScene" uid="uid://dk6ii4gg2860h" path="res://_UI/Pause/pause_root.tscn" id="2_unw45"]
 
 [node name="GameController" type="Node" unique_id=524276745]
 script = ExtResource("1_ccf0t")

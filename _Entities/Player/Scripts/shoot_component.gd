@@ -39,7 +39,7 @@ var bullet_spread_intensity  # How often that deviation occurs
 
 
 func shoot_projectile(target_position := Vector2(0,0))->void:
-	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_PROJECTILE_SHOOT)
+	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_PROJECTILE_SHOOT)
 	Global.camera.screen_shake(3,3)
 	var projectile = projectile_scene.instantiate()
 	projectile.rotation = player.rotation 

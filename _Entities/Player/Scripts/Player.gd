@@ -95,7 +95,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		if event.is_action_pressed("stab"):
 			pile_bunker.play("stab")
-			AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PILEBUNKER_ACTIVATE)
+			#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PILEBUNKER_ACTIVATE)
 		if event.is_action_pressed("break_lock_on"):
 			if debug:
 				print("Should Break Lock On")

@@ -18,9 +18,6 @@ const teleport_spyder_scene := preload("res://_Entities/Enemies/TeleportSpyder/t
 
 enum Enemy_Types{
 	TELEPORT_SPYDER,
-	LASER_DRAGONFLY,
-	BOMB_SPYDER,
-	SAW_CENTIPEDE
 }
 
 signal spawn_enemies(enemy_type_to_spawn : PackedScene, 

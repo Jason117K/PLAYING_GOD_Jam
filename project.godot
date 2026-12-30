@@ -23,7 +23,7 @@ buses/default_bus_layout="uid://c3pdjga8opvi3"
 
 AudioManager="*uid://5xlcueskvbfy"
 Global="*uid://d3y4pcle2gymp"
-StyleManager="*res://_Utilities/style_manager.gd"
+StyleManager="*res://_Utilities/StyleSystem/style_manager.gd"
 
 [display]
 

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://v6hv4bnl6a3p"]
+
+[ext_resource type="Shader" uid="uid://c2k7orloohve" path="res://_Assets/Shaders/spawn_glitch.gdshader" id="1_8xybi"]
+
+[resource]
+shader = ExtResource("1_8xybi")
+shader_parameter/glitches_per_second = 20.0
+shader_parameter/slice_height = 2
+shader_parameter/slice_chance = 0.7
+shader_parameter/max_slice_offset = 6.0
+shader_parameter/max_color_split = 3.0
+shader_parameter/dropout_size = 3
+shader_parameter/dropout_chance = 0.5

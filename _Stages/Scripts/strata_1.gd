@@ -1,11 +1,11 @@
-class_name Strata extends Node2D
+class_name Level extends Node2D
 
 
 @export var debug := false
 
-@onready var intro_music : AudioStream = preload("res://_Audio/Music/godflesh_ascent_intro.ogg")
-@onready var loop_music : AudioStream = preload("res://_Audio/Music/godflesh_ascent_loop.ogg")
-@onready var outro_music : AudioStream = preload("res://_Audio/Music/godflesh_ascent_outro.ogg")
+@onready var intro_music : AudioStream #= preload("res://_Audio/Music/godflesh_ascent_intro.ogg")
+@onready var loop_music : AudioStream #= preload("res://_Audio/Music/godflesh_ascent_loop.ogg")
+@onready var outro_music : AudioStream #= preload("res://_Audio/Music/godflesh_ascent_outro.ogg")
 
 @onready var player_spawn_point : Marker2D = $PlayerSpawnPoint
 @onready var border := $Border

@@ -64,10 +64,9 @@ func _ready() -> void:
 	death_anim.play()
 	health_comp.set_execution_threshold()
 	
-	if self.enemy_type != Global.Enemy_Types.SAW_CENTIPEDE:
-		hurtbox_collision_shape = $HurtboxComp
-	else:
-		hurtbox_collision_shape = $HeadSprite/HeadSprite2/HurtboxArea/CollisionShape2D
+	#TODO Fix This
+	hurtbox_collision_shape = $HurtboxComp
+
 	slow_death_timer.timeout.connect(finish_slow_die)
 	hit_flash_timer.timeout.connect(stop_hit_flash)
 	
@@ -188,7 +187,8 @@ func execute_death()->void:
 
 func play_execution_sfx()->void:
 	if death_anim.frame == death_anim_sfx_frame:
-		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
+		pass
+		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXECUTION_SQUELCH)
 	pass
 	
 
