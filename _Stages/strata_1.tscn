@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://cvj08k303miwe"]
+
+[ext_resource type="Script" uid="uid://d1ojvowwpdhy2" path="res://_Stages/Scripts/strata_1.gd" id="1_5e7mj"]
+[ext_resource type="PackedScene" uid="uid://ddunyqbjdbncu" path="res://city_backdrop/city_backdrop_flat.tscn" id="2_83gyf"]
+[ext_resource type="Script" uid="uid://hr678jh1ftaw" path="res://_Utilities/enemy_spawn_threshold.gd" id="3_sficf"]
+[ext_resource type="Resource" uid="uid://2w1npo6s1b5" path="res://_Stages/Strata_1_Resources/wave_2_spawn.tres" id="4_ecnxk"]
+[ext_resource type="Resource" uid="uid://cbuabhth6b5ve" path="res://_Stages/Strata_1_Resources/wave_3_spawn.tres" id="8_ftdeg"]
+[ext_resource type="Resource" uid="uid://46iven7tru4b" path="res://_Stages/Strata_1_Resources/wave_4_spawn.tres" id="9_sficf"]
+[ext_resource type="Script" uid="uid://b1fabufbqkxff" path="res://_Stages/all_spawn_points_stage_1.gd" id="9_x4brg"]
+[ext_resource type="Resource" uid="uid://dcnifg1u75p01" path="res://_Stages/Strata_1_Resources/wave_5_spawn.tres" id="10_sficf"]
+[ext_resource type="Resource" uid="uid://bhdicxvxhajit" path="res://_Stages/Strata_1_Resources/wave_6_spawn.tres" id="11_mljcj"]
+[ext_resource type="Script" uid="uid://cxqsiu7xer6we" path="res://_Utilities/spawn_manager.gd" id="11_pcajk"]
+[ext_resource type="Resource" uid="uid://bgo6dc2v8p7tv" path="res://_Stages/Strata_1_Resources/wave_7_spawn.tres" id="12_dn8i1"]
+[ext_resource type="Texture2D" uid="uid://rhwb8dvnj3sj" path="res://_Assets/StageAssets/TerrainBlock.png" id="12_ftdeg"]
+[ext_resource type="Resource" uid="uid://c30w76fhrwqgu" path="res://_Stages/Strata_1_Resources/wave_8_spawn.tres" id="13_yr4g7"]
+[ext_resource type="Resource" uid="uid://bqblxy0mjygdp" path="res://_Stages/Strata_1_Resources/wave_9_spawn.tres" id="14_83gyf"]
+[ext_resource type="Resource" uid="uid://qxvj8b7iy4u7" path="res://_Stages/Strata_1_Resources/wave_spawn_10.tres" id="15_dn8i1"]
+[ext_resource type="Shader" uid="uid://quuf1tju8ls0" path="res://_Utilities/glow_border.gdshader" id="18_83gyf"]
+[ext_resource type="Texture2D" uid="uid://ctmd50naeqhpy" path="res://_Entities/Player/Sprites/621.png" id="18_dn8i1"]
+[ext_resource type="Script" uid="uid://b6id5fpitna6r" path="res://_Stages/glow_border.gd" id="18_yr4g7"]
+[ext_resource type="Script" uid="uid://bkoi07v7gjo17" path="res://_Assets/Resources/blood_layer.gd" id="19_yr4g7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_toeny"]
+size = Vector2(5000, 200)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_aqg6t"]
+vertices = PackedVector2Array(1995, 1995, 5, 1995, 5, 5, 1995, 5)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 2000, 2000, 2000, 2000, 0)])
+agent_radius = 5.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yr4g7"]
+shader = ExtResource("18_83gyf")
+shader_parameter/rect_size = Vector2(2000, 2000)
+shader_parameter/strength = 10.0
+shader_parameter/thickness = 5.0
+shader_parameter/pixel_size = 1.0
+
+[node name="Strata_1" type="Node2D" unique_id=899957748]
+script = ExtResource("1_5e7mj")
+debug = true
+
+[node name="CityBackdropFlat" parent="." unique_id=156200139 instance=ExtResource("2_83gyf")]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1282846206]
+offset_left = -4700.0
+offset_top = -2850.0
+offset_right = 5596.0
+offset_bottom = 4019.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8509804)
+
+[node name="SpawnManager" type="Node" parent="." unique_id=1283617633]
+script = ExtResource("11_pcajk")
+debug = true
+all_spawn_thresholds = Array[ExtResource("3_sficf")]([ExtResource("4_ecnxk"), ExtResource("8_ftdeg"), ExtResource("9_sficf"), ExtResource("10_sficf"), ExtResource("11_mljcj"), ExtResource("12_dn8i1"), ExtResource("13_yr4g7"), ExtResource("14_83gyf"), ExtResource("15_dn8i1")])
+
+[node name="AllSpawnPoints" type="Node" parent="SpawnManager" unique_id=1537884046 node_paths=PackedStringArray("initial_spider_spawn", "wave_2_spider_spawn_markers")]
+script = ExtResource("9_x4brg")
+initial_spider_spawn = [NodePath("SpawnPoint1"), NodePath("SpawnPoint2")]
+wave_2_spider_spawn_markers = [NodePath("SpawnPoint1"), NodePath("SpawnPoint2"), NodePath("SpawnPoint3"), NodePath("SpawnPoint4"), NodePath("SpawnPoint5")]
+
+[node name="SpawnPoint1" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=257592176]
+position = Vector2(640, 500)
+
+[node name="SpawnPoint2" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=1309983194]
+position = Vector2(1450, 500)
+
+[node name="SpawnPoint3" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=360631257]
+position = Vector2(410, 1300)
+
+[node name="SpawnPoint4" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=1946690539]
+position = Vector2(1650, 1350)
+
+[node name="SpawnPoint5" type="Marker2D" parent="SpawnManager/AllSpawnPoints" unique_id=189526670]
+position = Vector2(1000, 1700)
+
+[node name="Borders" type="Node2D" parent="." unique_id=1630218220]
+
+[node name="BottomBorder" type="StaticBody2D" parent="Borders" unique_id=554762179 groups=["ContactDMG"]]
+position = Vector2(640, 2100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/BottomBorder" unique_id=1467141707]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_toeny")
+
+[node name="TopBorder" type="StaticBody2D" parent="Borders" unique_id=898873049 groups=["ContactDMG"]]
+position = Vector2(850, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/TopBorder" unique_id=691034465]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_toeny")
+
+[node name="LeftBorder" type="StaticBody2D" parent="Borders" unique_id=1591088273 groups=["ContactDMG"]]
+position = Vector2(-100, 1050)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/LeftBorder" unique_id=1056420616]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_toeny")
+
+[node name="RightBorder" type="StaticBody2D" parent="Borders" unique_id=562814169 groups=["ContactDMG"]]
+position = Vector2(2100, 1050)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/RightBorder" unique_id=433920096]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_toeny")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Borders" unique_id=53000267 groups=["nav_region"]]
+navigation_polygon = SubResource("NavigationPolygon_aqg6t")
+
+[node name="PlayerSpawnPoint" type="Marker2D" parent="." unique_id=872121675]
+position = Vector2(1000, 1000)
+
+[node name="TerrainBlock" type="Sprite2D" parent="." unique_id=302049331]
+visible = false
+position = Vector2(-401, 185)
+texture = ExtResource("12_ftdeg")
+
+[node name="TerrainBlock2" type="Sprite2D" parent="." unique_id=242856006]
+visible = false
+position = Vector2(-399, -230)
+texture = ExtResource("12_ftdeg")
+
+[node name="TerrainBlock3" type="Sprite2D" parent="." unique_id=2118359415]
+visible = false
+position = Vector2(137, -239)
+texture = ExtResource("12_ftdeg")
+
+[node name="TerrainBlock4" type="Sprite2D" parent="." unique_id=702278660]
+visible = false
+position = Vector2(148, 196)
+texture = ExtResource("12_ftdeg")
+
+[node name="BloodLayer" type="Sprite2D" parent="." unique_id=1980116590]
+script = ExtResource("19_yr4g7")
+bounds = Rect2i(-5000, -3500, 10000, 10000)
+metadata/_custom_type_script = "uid://bkoi07v7gjo17"
+
+[node name="InitalSpawnTimer" type="Timer" parent="." unique_id=439234839]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="621" type="Sprite2D" parent="." unique_id=250391272]
+visible = false
+position = Vector2(359, 121)
+texture = ExtResource("18_dn8i1")
+
+[node name="Border" type="ColorRect" parent="." unique_id=337410161]
+material = SubResource("ShaderMaterial_yr4g7")
+offset_right = 2000.0
+offset_bottom = 2000.0
+mouse_filter = 2
+color = Color(0.003921569, 1, 1, 1)
+script = ExtResource("18_yr4g7")
+strength = 10.0
+thickness = 5.0
+default_flash_color = Color(0, 0, 0, 1)
+
+[connection signal="timeout" from="InitalSpawnTimer" to="." method="_on_inital_spawn_timer_timeout"]
