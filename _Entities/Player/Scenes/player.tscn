@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mt60u7ut4dm8"]
 
-[ext_resource type="Script" uid="uid://b7x1577jcmxsy" path="res://_Entities/Player/Scripts/Player.gd" id="1_dxi64"]
+[ext_resource type="Script" uid="uid://b7x1577jcmxsy" path="res://_Entities/Player/Scripts/player.gd" id="1_dxi64"]
 [ext_resource type="Texture2D" uid="uid://ooxrriwbsya8" path="res://_Entities/Player/Spritesheets/621-Idle.png" id="2_bq2wx"]
 [ext_resource type="Script" uid="uid://cgqvf0bjciyuk" path="res://_Entities/Player/Scenes/dash_visuals.gd" id="2_enftq"]
 [ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="2_fb006"]
@@ -24,8 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://x6wdqsf5rtul" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters6.png" id="8_yg5as"]
 [ext_resource type="Texture2D" uid="uid://olx56gj443x0" path="res://_Utilities/BloodSystem/Sprites/BloodSplatters7.png" id="9_6vqa6"]
 [ext_resource type="Script" uid="uid://d1butpdymh1o3" path="res://_Entities/Player/Scripts/shoot_component.gd" id="11_hjed7"]
-[ext_resource type="Script" uid="uid://bgc1iths0l45a" path="res://_Entities/Player/Scripts/health_component.gd" id="17_tj0cd"]
-[ext_resource type="Script" uid="uid://b6qntmo051htf" path="res://_Entities/Player/Scripts/camera_2d.gd" id="18_ep4tu"]
+[ext_resource type="Script" uid="uid://bgc1iths0l45a" path="res://_Entities/Player/Scripts/player_health_comp.gd" id="17_tj0cd"]
+[ext_resource type="Script" uid="uid://b6qntmo051htf" path="res://_Entities/Player/Scripts/player_camera.gd" id="18_ep4tu"]
 [ext_resource type="Script" uid="uid://bg6yhd06172gv" path="res://_Entities/Player/Scripts/dash_fx.gd" id="19_bsfyu"]
 [ext_resource type="AudioStream" uid="uid://da681v2huupuh" path="res://_Audio/SFX/player_move_loop.wav" id="21_53gkg"]
 [ext_resource type="Script" uid="uid://c663c4ctfo2m1" path="res://_Entities/Player/Scripts/move_audio.gd" id="22_53gkg"]

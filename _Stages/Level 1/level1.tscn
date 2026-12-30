@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvj08k303miwe"]
 
-[ext_resource type="Script" uid="uid://d1ojvowwpdhy2" path="res://_Stages/Scripts/level1.gd" id="1_5fh52"]
+[ext_resource type="Script" uid="uid://d1ojvowwpdhy2" path="res://_Stages/Scripts/level.gd" id="1_5fh52"]
 [ext_resource type="Shader" uid="uid://quuf1tju8ls0" path="res://_Assets/Shaders/glow_border.gdshader" id="2_5c33e"]
 [ext_resource type="Script" uid="uid://b6id5fpitna6r" path="res://_Stages/VisualFX/glow_border.gd" id="3_i8sgv"]
 [ext_resource type="Script" uid="uid://cxqsiu7xer6we" path="res://_Utilities/Spawning/spawn_manager.gd" id="4_63yra"]
