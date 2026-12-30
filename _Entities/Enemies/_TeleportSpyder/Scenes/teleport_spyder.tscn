@@ -6,10 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c2cjr6pot8aoc" path="res://_Entities/Enemies/_TeleportSpyder/SpriteSheets/Spydyr-MT-Sheet.png" id="3_8vqqq"]
 [ext_resource type="Shader" uid="uid://c1jria470hqyv" path="res://_Assets/Shaders/color_change.gdshader" id="4_fa87f"]
 [ext_resource type="Script" uid="uid://diwyl517v5g3s" path="res://_Entities/Enemies/Visuals/enemy_sprite_comp.gd" id="4_l0t33"]
-[ext_resource type="Texture2D" path="res://_Entities/Enemies/FX/Lock_On32x32.png" id="5_fa87f"]
 [ext_resource type="Script" uid="uid://ck3jmrtugop87" path="res://_Entities/Enemies/FX/lock_on_sprite.gd" id="6_xt4hn"]
-[ext_resource type="Texture2D" path="res://_Entities/Enemies/HealthBars/HealthBarUnder32x32.png" id="7_63iel"]
-[ext_resource type="Texture2D" path="res://_Entities/Enemies/HealthBars/HealthBarOver32x32.png" id="8_y2nop"]
 [ext_resource type="Script" uid="uid://doejhfgthu4ky" path="res://addons/finite_state_machine/finite_state_machine.gd" id="9_v61wu"]
 [ext_resource type="Script" uid="uid://bbriviqq012u6" path="res://_Entities/Enemies/States/burst_shoot.gd" id="10_g13nd"]
 [ext_resource type="Script" uid="uid://b44o2nexwciwx" path="res://_Entities/Enemies/States/teleport.gd" id="11_obtrj"]
@@ -17,7 +14,6 @@
 [ext_resource type="Script" uid="uid://cbs6u2r2b0q78" path="res://_Entities/Enemies/States/stun.gd" id="13_6wimc"]
 [ext_resource type="Script" uid="uid://lfwydjqqo0k2" path="res://_Entities/Enemies/Visuals/execute.gd" id="14_8vqqq"]
 [ext_resource type="Texture2D" uid="uid://c0lkovurgjuhc" path="res://_Entities/Enemies/_TeleportSpyder/SpriteSheets/Spydyr_Execution-Sheet.png" id="14_k13ou"]
-[ext_resource type="Texture2D" path="res://_Entities/Enemies/Blood_Death_Small-Sheet.png" id="18_xt4hn"]
 [ext_resource type="Script" uid="uid://cj0ch8lm85bce" path="res://_Entities/Enemies/Visuals/spawn_glitch.gd" id="19_63iel"]
 [ext_resource type="Material" uid="uid://v6hv4bnl6a3p" path="res://_Assets/Resources/Glitch_Resources/glitch_material.tres" id="19_y2nop"]
 [ext_resource type="Texture2D" uid="uid://cowm1mw1g3kq1" path="res://_Entities/Enemies/_TeleportSpyder/Spyder_Sprite.png" id="20_v61wu"]
@@ -153,7 +149,6 @@ shader_parameter/tolerance = 0.01
 shader_parameter/enabled = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0jt1q"]
-atlas = ExtResource("5_fa87f")
 region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ee0eg"]
@@ -246,43 +241,33 @@ animations = [{
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6wimc"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(0, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mvb2h"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(110, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_puh5f"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(220, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pomu0"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(330, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g125r"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(440, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gi873"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(550, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rvt2w"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(660, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bb7tu"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(770, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mdncx"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(880, 0, 110, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1e6kt"]
-atlas = ExtResource("18_xt4hn")
 region = Rect2(990, 0, 110, 93)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1qy2i"]
@@ -370,8 +355,6 @@ offset_bottom = 32.0
 mouse_filter = 2
 value = 100.0
 fill_mode = 4
-texture_under = ExtResource("7_63iel")
-texture_progress = ExtResource("8_y2nop")
 
 [node name="ProjectileSpawnPoint" type="Node2D" parent="." unique_id=1089393309]
 position = Vector2(17, 0)

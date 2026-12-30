@@ -13,7 +13,7 @@ var spawn_points_container : Node
 var enemy_type_dict = {Enemy_Types.TELEPORT_SPYDER:teleport_spyder_scene}
 var debug := false
 
-const teleport_spyder_scene := preload("res://_Entities/Enemies/TeleportSpyder/teleport_spyder.tscn")
+const teleport_spyder_scene := preload("res://_Entities/Enemies/_TeleportSpyder/Scenes/teleport_spyder.tscn")
 
 
 enum Enemy_Types{

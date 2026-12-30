@@ -96,7 +96,7 @@ func enemy_died(dead_enemy : CharacterBody2D)->void:
 		
 
 
-
+#TODO Fix Spawning Not Correctly Spreading Multiple Enemy Types Across Available Spawners
 func spawn_given_enemies(enemy_type_to_spawn : PackedScene, 
 							spawn_locations : Array,
 							num_enemies : int,
@@ -115,8 +115,6 @@ func spawn_given_enemies(enemy_type_to_spawn : PackedScene,
 		else:
 			new_enemy.global_position = spawn_locations[x]
 			
-		if new_enemy.enemy_type == Global.Enemy_Types.SAW_CENTIPEDE:
-			new_enemy.global_position = spawn_locations[3]
 			
 
 			

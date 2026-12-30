@@ -2,7 +2,7 @@
 class_name GlowBorder
 extends ColorRect
 
-const GLOW_SHADER := preload("res://_Utilities/glow_border.gdshader")
+const GLOW_SHADER := preload("res://_Assets/Shaders/glow_border.gdshader")
 var _flash_tween: Tween
 
 @onready var _resting_strength := strength
