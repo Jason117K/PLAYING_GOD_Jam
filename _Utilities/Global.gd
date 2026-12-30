@@ -10,16 +10,11 @@ var camera : PlayerCamera
 var all_enemies := []
 var spawn_manager : Node 
 var spawn_points_container : Node
-var enemy_type_dict = {Enemy_Types.TELEPORT_SPYDER:teleport_spyder_scene,
-						Enemy_Types.LASER_DRAGONFLY:laser_dragonfly_scene,
-						Enemy_Types.BOMB_SPYDER:bomb_spyder_scene,
-						Enemy_Types.SAW_CENTIPEDE:saw_centipede_scene}
+var enemy_type_dict = {Enemy_Types.TELEPORT_SPYDER:teleport_spyder_scene}
 var debug := false
 
 const teleport_spyder_scene := preload("res://_Entities/Enemies/TeleportSpyder/teleport_spyder.tscn")
-const laser_dragonfly_scene := preload("res://_Entities/Enemies/LaserDragonfly/laser_dragonfly.tscn")
-const bomb_spyder_scene := preload("res://_Entities/Enemies/BombSpider/bomb_spider.tscn")
-const saw_centipede_scene := preload("res://_Entities/Enemies/SawCentipede/Saw_Centipede.tscn")
+
 
 enum Enemy_Types{
 	TELEPORT_SPYDER,
