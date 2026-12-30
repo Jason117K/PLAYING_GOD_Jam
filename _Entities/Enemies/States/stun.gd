@@ -19,7 +19,7 @@ func update(_delta: float) -> void:
 	pass
 
 
-func exit_state(new_state: String = "Idle") -> void:
+func exit_state(new_state := "Idle") -> void:
 	transition(new_state)
 
 

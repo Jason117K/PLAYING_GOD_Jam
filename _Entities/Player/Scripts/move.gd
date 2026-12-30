@@ -28,7 +28,7 @@ func update(_delta: float) -> void:
 	if player.knockback_active == true:
 		return
 
-	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if debug:
 		#print("Movement vector is ", input)
 		pass
@@ -59,5 +59,5 @@ func transition_to_idle() -> void:
 	exit_state("Idle")
 
 
-func exit_state(new_state: String = "Idle") -> void:
+func exit_state(new_state := "Idle") -> void:
 	transition(new_state)

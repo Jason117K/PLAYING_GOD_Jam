@@ -40,7 +40,7 @@ func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFE
 		#print("AA Sound Effectr is ", sound_effect)
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
-			var new_2D_audio: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+			var new_2D_audio := AudioStreamPlayer2D.new()
 			add_child(new_2D_audio)
 			#print("AA Creating Audio, Child is ", new_2D_audio,
 					#" parent is ", new_2D_audio.get_parent())
@@ -66,7 +66,7 @@ func create_return_2d_audio_at_location(
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
-			var new_2D_audio: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+			var new_2D_audio := AudioStreamPlayer2D.new()
 			add_child(new_2D_audio)
 			new_2D_audio.bus = "sfx"
 			new_2D_audio.position = location
@@ -88,7 +88,7 @@ func create_return_2d_audio_at_location(
 func get_audio_length(type: SoundEffect.SOUND_EFFECT_TYPE) -> float:
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
-		var sfx_length := sound_effect.sound_effect.get_length()
+		var sfx_length: float = sound_effect.sound_effect.get_length()
 		return sfx_length
 	return 1
 
@@ -100,7 +100,7 @@ func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		if sound_effect.has_open_limit():
 			sound_effect.change_audio_count(1)
-			var new_audio: AudioStreamPlayer = AudioStreamPlayer.new()
+			var new_audio := AudioStreamPlayer.new()
 			add_child(new_audio)
 			new_audio.bus = "sfx"
 			new_audio.stream = sound_effect.sound_effect

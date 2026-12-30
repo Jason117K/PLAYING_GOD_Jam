@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var debug := false
-@export var knockback_amount := 25
+@export var knockback_amount: int = 25
 
 @export_group("Streak")
 ## Solid color bands, from the front of the bullet to the back.
@@ -14,7 +14,7 @@ extends Node2D
 @export_group("Trail")
 @export var trail_color := Color("c4261d")
 ## Thickness in art pixels.
-@export var trail_thickness := 2
+@export var trail_thickness: int = 2
 @export var trail_interval := 0.03
 @export var trail_fade_time := 0.25
 

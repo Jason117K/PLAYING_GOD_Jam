@@ -10,7 +10,7 @@ extends SubViewportContainer
 
 ## How many of your current screen units one art pixel covers
 ## (your camera zoom, or how much your sprites are scaled up). Whole numbers only.
-@export_range(1, 16) var pixel_scale := 1:
+@export_range(1, 16) var pixel_scale: int = 1:
 	set(value):
 		pixel_scale = maxi(value, 1)
 		if is_inside_tree():

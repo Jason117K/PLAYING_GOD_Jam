@@ -3,7 +3,7 @@ extends Node
 @export var debug := false
 @export var all_spawn_thresholds: Array[Enemy_Spawn_Threshold]
 var current_spawn_threshold: Enemy_Spawn_Threshold
-var current_spawn_threshold_index := 0
+var current_spawn_threshold_index: int = 0
 
 @onready var level := get_parent()
 

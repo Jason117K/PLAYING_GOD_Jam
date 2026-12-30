@@ -10,7 +10,7 @@ signal expired(line: StyleLine)
 @export var slide_duration := 0.12
 
 var action: StyleManager.Action
-var _count := 0
+var _count: int = 0
 var _pop_tween: Tween
 var _life_tween: Tween
 var _slide_tween: Tween

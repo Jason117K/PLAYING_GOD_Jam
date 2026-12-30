@@ -15,6 +15,6 @@ func update(_delta: float) -> void:
 		exit_state(primary_state)
 
 
-func exit_state(new_state: String = "Stun") -> void:
+func exit_state(new_state := "Stun") -> void:
 	if enemy.spawn_finished:
 		transition(new_state)

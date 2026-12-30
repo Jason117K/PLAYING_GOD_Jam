@@ -23,7 +23,7 @@ var _flash_tween: Tween
 		pixel_size = value
 		_update_shader()
 
-@export var default_flash_color: Color = Color.WHITE
+@export var default_flash_color := Color.WHITE
 
 var _shader_material := ShaderMaterial.new()
 

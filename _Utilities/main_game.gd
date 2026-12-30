@@ -15,16 +15,16 @@ extends Node
 @onready var game_music_player: AudioStreamPlayer = $Systems/GameMusicPlayer
 @onready var menu_music_player: AudioStreamPlayer = $Systems/MenuMusicPlayer
 
-const PLAYER_SCENE_UID: String = "uid://mt60u7ut4dm8"
-const LEVEL_1_SCENE_UID: String = "uid://cvj08k303miwe"
-const MAIN_MENU_SCENE_UID: String = "uid://ba7jwh8x4kowx"
-const CREDITS_SCENE_UID: String = "uid://yukjg2wbjqs0"
-const CONTROLS_SCENE_UID: String = "uid://bhg423g1q718d"
-const OPTIONS_SCENE_UID: String = "uid://b2jp425hjyeqf"
-const DEATH_SCENE_UID: String = "uid://y5lvjtq56ga0"
-const WIN_SCENE_UID: String = "uid://dr3q1qlixrp6c"
+const PLAYER_SCENE_UID := "uid://mt60u7ut4dm8"
+const LEVEL_1_SCENE_UID := "uid://cvj08k303miwe"
+const MAIN_MENU_SCENE_UID := "uid://ba7jwh8x4kowx"
+const CREDITS_SCENE_UID := "uid://yukjg2wbjqs0"
+const CONTROLS_SCENE_UID := "uid://bhg423g1q718d"
+const OPTIONS_SCENE_UID := "uid://b2jp425hjyeqf"
+const DEATH_SCENE_UID := "uid://y5lvjtq56ga0"
+const WIN_SCENE_UID := "uid://dr3q1qlixrp6c"
 
-const IN_GAME_HUD_SCENE_UID: String = "uid://ce1ti520l1do8"
+const IN_GAME_HUD_SCENE_UID := "uid://ce1ti520l1do8"
 
 #var level_1_scene := preload(LEVEL_1_SCENE_UID)
 var level_1_scene_path = ResourceLoader.get_resource_uid("res://_Stages/level1.tscn")
@@ -70,7 +70,7 @@ func start_level_1() -> void:
 
 
 func _init_player() -> void:
-	var player_scene: PackedScene = ResourceLoader.load(PLAYER_SCENE_UID) as PackedScene
+	var player_scene := ResourceLoader.load(PLAYER_SCENE_UID) as PackedScene
 
 	if player_scene == null:
 		push_error("Could not load the player scene : ", PLAYER_SCENE_UID)
@@ -93,7 +93,7 @@ func pause_game() -> void:
 
 
 func change_level_scene(
-		new_scene_uid: String, delete: bool = true, keep_running: bool = false
+		new_scene_uid: String, delete := true, keep_running := false
 ) -> void:
 	if _current_level != null:
 		if delete:
@@ -149,7 +149,7 @@ func _setup_level_camera() -> void:
 
 
 func change_hud_scene(
-		new_hud_uid: String, delete: bool = true, keep_running: bool = false
+		new_hud_uid: String, delete := true, keep_running := false
 ) -> void:
 	if _current_hud_scene != null:
 		if delete:

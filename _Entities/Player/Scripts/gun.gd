@@ -1,7 +1,7 @@
 extends EnhancedAnimatedSprite2D
 
 #@onready var player = get_parent()
-@export var shoot_frame := 7
+@export var shoot_frame: int = 7
 @export var debug := false
 
 var player: CharacterBody2D
@@ -24,7 +24,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			else:
 				is_shooting = true
-				var length := get_animation_length("shoot")
+				var length: float = get_animation_length("shoot")
 				var speed = length / (60.0 / fire_rate)
 				play("shoot", speed)
 			#print("Shoooting")

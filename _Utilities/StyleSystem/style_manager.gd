@@ -21,8 +21,8 @@ const ACTIONS := {
 signal action_performed(action: Action)
 signal combo_changed(combo: int)
 
-var score := 0
-var combo := 0
+var score: int = 0
+var combo: int = 0
 
 
 func start_run() -> void:

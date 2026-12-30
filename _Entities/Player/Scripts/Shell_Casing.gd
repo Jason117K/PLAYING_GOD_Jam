@@ -4,7 +4,7 @@ extends Node2D
 ## then fades out. Purely visual: it has no collision.
 
 const GRAVITY := 500.0
-const FADE_STEPS := 3
+const FADE_STEPS: int = 3
 
 ## Length and thickness in art pixels.
 var size := Vector2i(5, 2)
@@ -18,7 +18,7 @@ var _angle := 0.0
 var _height := 0.0
 var _rise_speed := 0.0
 var _exact_position := Vector2.ZERO
-var _drawn_angle := 0
+var _drawn_angle: int = 0
 var _drawn_high := false
 
 
@@ -76,7 +76,7 @@ func _rest() -> void:
 
 
 func _draw() -> void:
-	var grow := 1 if _drawn_high else 0
+	var grow: int = 1 if _drawn_high else 0
 	var bands: Array[Color] = [color, color, color.darkened(0.4)]
 	PixelFX.draw_pixel_line(
 			self, Vector2.from_angle(_drawn_angle * PI / 4.0),

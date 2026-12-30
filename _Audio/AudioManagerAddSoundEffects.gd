@@ -5,11 +5,11 @@ extends EditorScript
 ## they can be called via the AudioManager.
 
 ## The path to the audio manager scene.
-var audio_manager_path: String = "res://_Audio/audio_manager.tscn"
+var audio_manager_path := "res://_Audio/audio_manager.tscn"
 ## Loads the audio manage scene so the tool can modify it.
 var audio_manage_scene: PackedScene = load(audio_manager_path)
 ## The path to your folder containing your SoundEffect resources.
-var folder_path: String = "res://_Audio/SFX/"
+var folder_path := "res://_Audio/SFX/"
 ## Get a list of all files in the [member folder_path].
 var files: PackedStringArray = DirAccess.get_files_at(folder_path)
 ## Stores if the audio manager scene is updated, we only need to resave if updated.

@@ -4,11 +4,11 @@ extends Camera2D
 @export_range(0.5, 0.99, 0.01) var bump_keep := 0.85
 @export_range(0.5, 0.99, 0.01) var zoom_keep := 0.9
 
-@export var shake_intensity: float = 2.0
-@export var active_shake_time: float = 0.0
-@export var shake_decay: float = 5.0
-@export var shake_time: float = 0.0
-@export var shake_time_speed: float = 20.0
+@export var shake_intensity := 2.0
+@export var active_shake_time := 0.0
+@export var shake_decay := 5.0
+@export var shake_time := 0.0
+@export var shake_time_speed := 20.0
 @export var noise := FastNoiseLite.new()
 
 @onready var _base_offset := offset

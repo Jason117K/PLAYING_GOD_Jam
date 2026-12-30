@@ -6,12 +6,12 @@ extends CharacterBody2D
 @export var knockback_force_val = 150.0
 @export var pb_boost_duration = 0.12
 @export var knockback_duration = 0.12
-@export var pilebunker_damage := 9
-@export var pilebunker_stun := 20
+@export var pilebunker_damage: int = 9
+@export var pilebunker_stun: int = 20
 @export var debug := false
 @export var blood_profile: BloodProfile
 
-@export var screen_margin: float = 32.0
+@export var screen_margin := 32.0
 @onready var hit_flash_timer: Timer = $HitFlashTimer
 
 @onready var move_audio_player := $MoveAudio
@@ -32,9 +32,9 @@ const SIDEWAYS := &"sideways"
 const DOWN := &"down"
 const UP := &"up"
 
-var knockback: Vector2 = Vector2.ZERO
-var knockback_timer: float = 0.0
-var knockback_active: bool = false
+var knockback := Vector2.ZERO
+var knockback_timer := 0.0
+var knockback_active := false
 var facing := Vector2.RIGHT
 var facing_side := SIDEWAYS
 var dash_cooldown_left := 0.0

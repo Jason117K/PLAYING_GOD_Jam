@@ -2,7 +2,7 @@ extends EnhancedAnimatedSprite2D
 
 @export var return_tween_duration: float = 1
 
-@onready var default_position: Vector2 = Vector2(-4, -28) #position
+@onready var default_position := Vector2(-4, -28) #position
 @onready var default_rotation: float = deg_to_rad(180)
 @onready var impact_fx := $ImpactFX
 @onready var hitbox := $"../PB_Hitbox"
@@ -51,7 +51,7 @@ func _on_frame_changed() -> void:
 		impact_fx.hide()
 		hit_successful = false
 
-	var next := frame + 1
+	var next: int = frame + 1
 	#print("Next Is ", next, " stab_positions.size is ", stab_positions.size(),
 			#" frame is ", frame)
 	if next >= stab_positions.size():
@@ -66,7 +66,7 @@ func _on_frame_changed() -> void:
 		hit_successful = false
 		return
 
-	var duration := _frame_time(frame)
+	var duration: float = _frame_time(frame)
 
 	set_tween()
 

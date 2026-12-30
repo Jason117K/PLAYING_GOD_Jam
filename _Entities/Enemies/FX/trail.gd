@@ -88,7 +88,7 @@ func _process(delta: float) -> void:
 			queue_free()
 	else:
 		var pos := _target.global_position
-		var n := get_point_count()
+		var n: int = get_point_count()
 		if n < 2 or pos.distance_to(get_point_position(n - 2)) >= min_distance:
 			add_point(pos)
 			_times.append(_time)

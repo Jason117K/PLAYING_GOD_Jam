@@ -23,7 +23,7 @@ func update(_delta: float) -> void:
 		else:
 			print("Player Dash Cool Down is ", player.dash_cooldown_left)
 
-	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if input != Vector2.ZERO:
 		transition("Move")
 

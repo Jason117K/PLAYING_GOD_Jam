@@ -10,10 +10,10 @@ extends Resource
 
 var spawn_locations: Array[Array] # To Spawn Data 3 (Vector2's)
 var has_spawned_enemies := false
-var spawned_enemy_types := 0
+var spawned_enemy_types: int = 0
 var num_enemy_types_to_spawn = enemy_types_to_die.size()
 
-var sets_of_dead_enemies := 0
+var sets_of_dead_enemies: int = 0
 
 signal increment_to_next_threshold
 

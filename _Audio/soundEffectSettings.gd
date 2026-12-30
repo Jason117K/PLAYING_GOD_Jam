@@ -21,9 +21,9 @@ enum SOUND_EFFECT_TYPE {
 ## The volume of the [member sound_effect].
 @export_range(-40, 20) var volume: float = 0
 ## The pitch scale of the [member sound_effect].
-@export_range(0.0, 5.0, 0.01) var pitch_scale: float = 1.0
+@export_range(0.0, 5.0, 0.01) var pitch_scale := 1.0
 ## The pitch randomness setting of the [member sound_effect].
-@export_range(0.0, 1.0, 0.01) var pitch_randomness: float = 0.0
+@export_range(0.0, 1.0, 0.01) var pitch_randomness := 0.0
 
 ## The instances of this [AudioStreamMP3] currently playing.
 var audio_count: int = 0

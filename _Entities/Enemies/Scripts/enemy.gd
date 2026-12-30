@@ -14,7 +14,7 @@ extends CharacterBody2D
 @export var stun_threshold := 1.0
 @export var enemy_type: Global.Enemy_Types
 @export var debug := false
-@export var death_anim_sfx_frame := 2
+@export var death_anim_sfx_frame: int = 2
 
 @onready var health_comp := $HealthComp
 @onready var lock_on_sprite := $Lock_On_Sprite
@@ -33,10 +33,10 @@ var slow_death_timer_started := false
 var hurtbox_collision_shape: CollisionShape2D
 
 var player
-var knockback: Vector2 = Vector2.ZERO
-var knockback_timer: float = 0.0
-var knockback_active: bool = false
-var spawn_finished: bool = false
+var knockback := Vector2.ZERO
+var knockback_timer := 0.0
+var knockback_active := false
+var spawn_finished := false
 
 signal this_enemy_died(dead_enemy: CharacterBody2D)
 signal lock_on_requested(requesting_enemy: CharacterBody2D)
@@ -206,7 +206,7 @@ func take_hit(hit_position: Vector2, direction: Vector2) -> void:
 	get_tree().call_group(BloodLayer.GROUP, &"splatter", hit_position, direction, blood_profile)
 
 
-func die(play_death_blood: bool = true) -> void:
+func die(play_death_blood := true) -> void:
 	break_lock_on.emit(self)
 	if debug:
 		print(self, " : is dying should emit signal")

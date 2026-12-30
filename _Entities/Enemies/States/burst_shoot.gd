@@ -2,13 +2,13 @@ extends State
 
 @export var enemy_sprite_comp: AnimatedSprite2D
 @export var projectile_spawn_point: Node2D
-@export var rounds_per_volley := 3
-@export var max_volleys := 3
+@export var rounds_per_volley: int = 3
+@export var max_volleys: int = 3
 @export var fire_rate: int = 180
 @export var damage: int = 1
 @export var bullet_velocity = 100
 @export var projectile_range = 9001
-@export var shoot_frame := 2
+@export var shoot_frame: int = 2
 @export var burst_delay_amount := 0.35
 
 # How far away from aiming bullets can deviate
@@ -20,8 +20,8 @@ var bullet_spread_intensity
 @onready var burst_delay_timer: Timer = $BurstDelay
 
 var projectile_scene := preload("res://_Entities/Enemies/Projectiles/Scenes/enemy_projectile.tscn")
-var rounds_shot := 0
-var volleys_shot := 0
+var rounds_shot: int = 0
+var volleys_shot: int = 0
 
 
 func enter() -> void:
@@ -101,7 +101,7 @@ func get_animation_length(anim: StringName) -> float:
 	return total_relative / enemy_sprite_comp.sprite_frames.get_animation_speed(anim) # FPS
 
 
-func exit_state(new_state: String = "Teleport") -> void:
+func exit_state(new_state := "Teleport") -> void:
 	enemy_sprite_comp.stop()
 	burst_delay_timer.stop()
 	enemy_sprite_comp.animation_looped.disconnect(_on_animated_sprite_2d_animation_looped)

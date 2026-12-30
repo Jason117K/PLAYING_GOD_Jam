@@ -1,7 +1,7 @@
 extends State
 
-@export var damage := 30
-@export var laser_frame := 6
+@export var damage: int = 30
+@export var laser_frame: int = 6
 
 @onready var enemy: Enemy = _finite_state_machine.get_parent()
 @onready var hold_laser_timer: Timer = $HoldLaserTimer
@@ -40,7 +40,7 @@ func update(_delta: float) -> void:
 	pass
 
 
-func exit_state(new_state: String = "Idle") -> void:
+func exit_state(new_state := "Idle") -> void:
 	deactivate_laser_hitbox()
 	for sprite in all_laser_sprites:
 		sprite.hide()

@@ -1,7 +1,7 @@
 extends State
 
-@export var speed := 100
-@export var explode_trigger_distance := 200
+@export var speed: int = 100
+@export var explode_trigger_distance: int = 200
 
 @onready var enemy: Enemy = _finite_state_machine.get_parent()
 
@@ -23,5 +23,5 @@ func update(_delta: float) -> void:
 		exit_state("PrimeExplosion")
 
 
-func exit_state(new_state: String = "Stun") -> void:
+func exit_state(new_state := "Stun") -> void:
 	transition(new_state)

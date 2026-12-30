@@ -53,7 +53,7 @@ func _stop_at_wall(travel: Vector2) -> Vector2:
 	var query := PhysicsRayQueryParameters2D.create(
 			global_position, global_position + travel, _profile.wall_mask
 	)
-	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(query)
 	return hit.position - global_position if hit else travel
 
 

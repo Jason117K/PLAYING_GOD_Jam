@@ -4,7 +4,7 @@ extends Sprite2D
 const GROUP := &"blood_layer"
 
 @export var bounds := Rect2i(0, 0, 2048, 2048)
-@export var spray_z_index := 10
+@export var spray_z_index: int = 10
 @export var debug := false
 
 var _canvas := DrawableTexture2D.new()

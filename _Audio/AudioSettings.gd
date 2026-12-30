@@ -11,7 +11,7 @@ static func volume(bus: String) -> float:
 
 
 static func apply(bus: String, linear: float) -> void:
-	var index := AudioServer.get_bus_index(bus)
+	var index: int = AudioServer.get_bus_index(bus)
 	if index < 0:
 		push_error("AudioSettings: no audio bus named %s" % bus)
 		return

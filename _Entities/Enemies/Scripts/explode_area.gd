@@ -1,8 +1,8 @@
 extends Area2D
 
-@export var explosion_final_radius := 400
-@export var expansion_speed := 100
-@export var explosion_damage := 25
+@export var explosion_final_radius: int = 400
+@export var expansion_speed: int = 100
+@export var explosion_damage: int = 25
 @export var explode_anim_name := "explode"
 @export var debug := false
 

@@ -3,11 +3,11 @@ extends State
 @onready var player: CharacterBody2D = _finite_state_machine.get_parent()
 @onready var dash_fx: DashFX = player.get_node("Dash_FX")
 
-@export var dash_distance: float = 200.0
-@export_range(0.01, 2.0, 0.01, "suffix:s") var dash_time: float = 0.2
-@export_range(0.0, 30.0, 0.1, "suffix:s") var dash_cooldown: float = 5.0
+@export var dash_distance := 200.0
+@export_range(0.01, 2.0, 0.01, "suffix:s") var dash_time := 0.2
+@export_range(0.0, 30.0, 0.1, "suffix:s") var dash_cooldown := 5.0
 ## 1 = constant speed. Higher = harder launch and softer stop.
-@export_range(1.0, 4.0, 0.1) var dash_ease: float = 1.6
+@export_range(1.0, 4.0, 0.1) var dash_ease := 1.6
 
 @export var boost_dash = false
 @export var boost_dash_mult := 2.0
@@ -96,7 +96,7 @@ func update(delta: float) -> void:
 	var collision: KinematicCollision2D = player.move_and_collide(dash_dir * step)
 
 	if collision:
-		var normal := collision.get_normal()
+		var normal: Vector2 = collision.get_normal()
 		if normal.dot(dash_dir) < WALL_HIT_THRESHOLD:
 			_end_dash()
 			return

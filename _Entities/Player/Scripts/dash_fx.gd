@@ -14,7 +14,7 @@ extends Node
 
 @export_group("Streaks")
 @export var color := Color("4f7dff")
-@export var streak_count := 16
+@export var streak_count: int = 16
 @export var streak_half_width := 14.0
 ## Shortest and longest streak, in art pixels.
 @export var streak_length := Vector2i(10, 24)
@@ -38,7 +38,7 @@ extends Node
 @export var slow_mo_time := 0.3
 
 var _ghost_timer := 0.0
-var _slow_mo_id := 0
+var _slow_mo_id: int = 0
 
 @onready var _player: Node2D = get_parent()
 

@@ -17,11 +17,11 @@ func get_animation_length(anim: StringName) -> float:
 	return total_relative / sprite_frames.get_animation_speed(anim) # FPS
 
 
-func speed_up_animations(anim_name: String = "default") -> void:
+func speed_up_animations(anim_name := "default") -> void:
 	for sprite in animations_to_speed_up:
 		sprite.sprite_frames.set_animation_speed(anim_name, attack_anim_speed)
 
 
-func reset_animation_speed(anim_name: String = "default") -> void:
+func reset_animation_speed(anim_name := "default") -> void:
 	for sprite in animations_to_speed_up:
 		sprite.sprite_frames.set_animation_speed(anim_name, default_anim_speed)

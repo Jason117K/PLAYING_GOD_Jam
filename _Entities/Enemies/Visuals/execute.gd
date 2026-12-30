@@ -18,7 +18,7 @@ func update(_delta: float) -> void:
 	pass
 
 
-func exit_state(new_state: String = "Stun") -> void:
+func exit_state(new_state := "Stun") -> void:
 	transition(new_state)
 
 

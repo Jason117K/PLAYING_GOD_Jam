@@ -2,8 +2,8 @@ extends Area2D
 
 @export var pile_bunker: AnimatedSprite2D
 @export var debug := false
-@export var normal_knockback_val := 200
-@export var death_knockback_val := 1000
+@export var normal_knockback_val: int = 200
+@export var death_knockback_val: int = 1000
 
 @onready var player := get_parent()
 

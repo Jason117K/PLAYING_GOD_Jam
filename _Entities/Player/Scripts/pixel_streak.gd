@@ -3,11 +3,11 @@ extends Node2D
 ## A glowing streak drawn on the pixel grid at any angle.
 ## Used for bullets, bullet trails and dash streaks.
 
-const FADE_STEPS := 3
+const FADE_STEPS: int = 3
 
 var direction := Vector2.RIGHT
-var length := 8
-var thickness := 2
+var length: int = 8
+var thickness: int = 2
 var colors: Array[Color] = [Color.WHITE]
 
 ## Seconds until it disappears. 0 = stays until freed.
@@ -17,7 +17,7 @@ var velocity := Vector2.ZERO
 var damping := 0.0
 
 var _age := 0.0
-var _fade_step := 0
+var _fade_step: int = 0
 var _exact_position := Vector2.ZERO
 
 

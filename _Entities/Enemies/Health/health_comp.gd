@@ -10,8 +10,8 @@ var health_bar: TextureProgressBar
 var health: float
 var max_health: float
 var execute_threshold: float
-var execution_disabled: bool = false
-var execution_enabled: bool = false
+var execution_disabled := false
+var execution_enabled := false
 
 signal execution_ready
 
@@ -36,7 +36,7 @@ func set_execution_threshold() -> void:
 		print(enemy_root.get_name(), " has execute threshold of : ", execute_threshold)
 
 
-func take_damage(damage: float, stun_to_add: float = 0.1) -> void:
+func take_damage(damage: float, stun_to_add := 0.1) -> void:
 	if is_invulnerable:
 		return
 	var is_melee

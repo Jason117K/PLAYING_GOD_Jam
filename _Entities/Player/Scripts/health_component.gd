@@ -6,7 +6,7 @@ signal damaged
 
 @export var max_health: int = 100
 @export var is_invulnerable := false
-@export var execution_heal_amount := 50
+@export var execution_heal_amount: int = 50
 
 @onready var health: int = max_health
 

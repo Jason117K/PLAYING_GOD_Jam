@@ -3,7 +3,7 @@ extends State
 @export var enemy_sprite_comp: AnimatedSprite2D
 @export var before_teleport_wait_time: float = 2
 @export var after_teleport_wait_time: float = 2
-@export var screen_margin: float = 32.0
+@export var screen_margin := 32.0
 @export var stand_still_debug := false
 
 @onready var enemy: Enemy = _finite_state_machine.get_parent()
@@ -11,7 +11,7 @@ extends State
 
 var can_rotate := true
 
-const MAX_ATTEMPTS := 30
+const MAX_ATTEMPTS: int = 30
 
 var teleport_area: CollisionShape2D
 var teleport_position: Vector2
@@ -76,7 +76,7 @@ func update(_delta: float) -> void:
 
 func _find_teleport_position() -> Variant:
 	for i in MAX_ATTEMPTS:
-		var point := _random_point_in_shape(teleport_area)
+		var point: Vector2 = _random_point_in_shape(teleport_area)
 		if check_point(point):
 			return point
 		#if _is_on_screen(point) and not _overlaps_character_or_terrain(point):
@@ -101,13 +101,13 @@ func check_point(point_to_check: Vector2) -> bool:
 func is_point_inside_navigation_region(
 		given_region: NavigationRegion2D, global_point: Vector2
 ) -> bool:
-	var nav_poly := given_region.navigation_polygon
+	var nav_poly: NavigationPolygon = given_region.navigation_polygon
 	if nav_poly == null:
 		return false
 
 	# NavigationPolygon vertices are in the region's local space
 	var local_point := given_region.to_local(global_point)
-	var vertices := nav_poly.get_vertices()
+	var vertices: PackedVector2Array = nav_poly.get_vertices()
 
 	for i in nav_poly.get_polygon_count():
 		var polygon := PackedVector2Array()
@@ -121,7 +121,7 @@ func is_point_inside_navigation_region(
 
 # Returns a random point, in global coordinates, inside the CollisionShape2D.
 func _random_point_in_shape(area: CollisionShape2D) -> Vector2:
-	var shape := area.shape
+	var shape: Shape2D = area.shape
 	var local_point := Vector2.ZERO
 
 	if shape is RectangleShape2D:
@@ -154,7 +154,7 @@ func _overlaps_character_or_terrain(point: Vector2) -> bool:
 	# don't count the enemy itself
 	query.exclude = [enemy.get_rid()]
 
-	var space := get_viewport().world_2d.direct_space_state
+	var space: PhysicsDirectSpaceState2D = get_viewport().world_2d.direct_space_state
 	var hits: Array[Dictionary] = space.intersect_shape(query, 8)
 	for hit in hits:
 		if hit.collider is CharacterBody2D:
@@ -171,6 +171,6 @@ func _is_on_screen(point: Vector2) -> bool:
 	return screen_rect.has_point(screen_pos)
 
 
-func exit_state(new_state: String = "Shoot") -> void:
+func exit_state(new_state := "Shoot") -> void:
 	teleport_timer.stop()
 	transition(new_state)

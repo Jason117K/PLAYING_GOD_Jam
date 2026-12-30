@@ -1,7 +1,7 @@
 extends Control
 
 @export var line_scene: PackedScene
-@export var max_lines := 4
+@export var max_lines: int = 4
 @export var line_height := 24.0
 
 @onready var combo_label: Label = $ComboLabel
@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func _on_action_performed(action: StyleManager.Action) -> void:
-	var line := _take_line(action)
+	var line: StyleLine = _take_line(action)
 	_lines.append(line)
 	if _lines.size() > max_lines:
 		_lines.pop_front().queue_free()
@@ -51,7 +51,7 @@ func _remove_line(line: StyleLine) -> void:
 
 
 func _layout_lines() -> void:
-	var first_slot := max_lines - _lines.size()
+	var first_slot: int = max_lines - _lines.size()
 	for i in _lines.size() - 1:
 		_lines[i].slide_to((first_slot + i) * line_height)
 	_lines.back().snap_to((max_lines - 1) * line_height)
