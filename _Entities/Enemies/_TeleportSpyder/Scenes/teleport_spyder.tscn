@@ -393,7 +393,6 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 script = ExtResource("13_6wimc")
 enemy_sprite_comp = NodePath("../../AnimatedSprite2D")
 stun_time = 3.0
-debug = true
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
 
 [node name="Stun" type="Timer" parent="FiniteStateMachine/Stun" unique_id=163064257]

@@ -13,17 +13,7 @@ const WIN_SCENE_UID := "uid://dr3q1qlixrp6c"
 const IN_GAME_HUD_SCENE_UID := "uid://ce1ti520l1do8"
 
 var debug := false
-
-#var level_1_scene := preload(LEVEL_1_SCENE_UID)
-var _level_1_scene_path = ResourceLoader.get_resource_uid("res://_Stages/level1.tscn")
-#var all_level_scenes := [level_1_scene]
-
-var _level_uid_dict: Dictionary = {}
-
 var _player: CharacterBody2D = null
-var _current_scenes: Array = []
-var _previous_scenes: Array = []
-
 var _new_level_packed_scene: PackedScene
 var _current_level = null
 var _current_hud_scene = null
@@ -32,12 +22,15 @@ var _current_hud_scene = null
 
 # Game World Root Nodes
 @onready var _level_root: Node2D = $World/LevelRoot
+@warning_ignore("unused_private_class_variable")
 @onready var _effects_root: Node2D = $World/EffectsRoot
 
 # UI Root Nodes
 @onready var _hud_root: Control = $HUDLayer/HudRoot
 @onready var _pause_root: Control = $PauseLayer/PauseRoot
+@warning_ignore("unused_private_class_variable")
 @onready var _transition_root: Control = $TransitionLayer/TransitionRoot
+@warning_ignore("unused_private_class_variable")
 @onready var _debug_root: Control = $DebugLayer/DebugRoot
 
 @onready var _game_music_player: AudioStreamPlayer = $Systems/GameMusicPlayer
@@ -89,16 +82,11 @@ func _change_level_scene(
 		else:
 			_level_root.remove_child(_current_level)
 
-	#for level in all_level_scenes:
-	#	if new_scene_uid ==
 
 	var new_scene_packed = await _load_level(new_scene_uid)
 	_current_level = new_scene_packed.instantiate()
-	#await get_tree().process_frame
 	_level_root.add_child(_current_level)
-	#await get_tree().process_frame
 	_place_player_at_level_spawn()
-
 	_menu_music_player.stop()
 
 
